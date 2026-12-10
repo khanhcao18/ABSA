@@ -9,7 +9,18 @@ from pathlib import Path
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
 import gradio as gr
 
-from inference import MAX_CHARACTERS, MODELS, InferenceError, predict
+from analysis_tools import (
+    COMPARISON_HEADERS,
+    compare_records,
+    comparison_rows,
+    comparison_status,
+    distribution_plot,
+    export_records,
+    export_single,
+    percent,
+)
+from inference import MAX_CHARACTERS, MODELS, InferenceError, canonical_model, predict
+from ui_sections import add_sections, refresh_availability
 
 logger = logging.getLogger(__name__)
 EMPTY_SUMMARY = '<div class="empty-state"><span class="empty-icon">◎</span><h3>Mỗi đánh giá, nhiều góc nhìn</h3><p>Nhập đánh giá hoặc chọn ví dụ bên dưới.<br>Kết quả theo từng khía cạnh sẽ xuất hiện ở đây.</p></div>'
@@ -41,16 +52,29 @@ def render_summary(result):
         cards = '<div class="no-results">Chưa có khía cạnh nào vượt ngưỡng phát hiện. Thử mô tả cụ thể hơn hoặc giảm ngưỡng trong tùy chỉnh.</div>'
     else:
         cards = "".join(
-            f'<div class="aspect-card"><div class="aspect-top"><strong>{escape(row["label"])}</strong>'
-            f'<span class="sentiment {row["sentiment"].lower()}">{escape(row["sentiment_label"])}</span></div>'
-            f'<div class="score-label"><span>Điểm phát hiện khía cạnh</span><strong>{row["aspect_score"]:.1%}</strong></div>'
-            f'<div class="score-track"><div style="width:{row["aspect_score"] * 100:.2f}%"></div></div></div>'
-            for row in sorted(detected, key=lambda row: row["aspect_score"], reverse=True)
+            render_aspect(row)
+            for row in sorted(detected, key=lambda row: row["aspect_score"] or 0, reverse=True)
         )
     return f'<div class="metrics">{metrics}</div><div class="aspect-grid">{cards}</div>'
 
 
-def infer_single_comment(comment, model_choice="CAE", threshold=None):
+def render_aspect(row):
+    style = (row["sentiment"] or "unassigned").lower()
+    label = row["sentiment_label"] or "Chưa gán nhãn"
+    score = row["aspect_score"]
+    bar = (
+        f'<div class="score-label"><span>Điểm phát hiện khía cạnh</span><strong>{score:.1%}</strong></div>'
+        f'<div class="score-track"><div style="width:{score * 100:.2f}%"></div></div>'
+        if score is not None
+        else '<div class="score-label">SVM không cung cấp xác suất</div>'
+    )
+    return (
+        f'<div class="aspect-card"><div class="aspect-top"><strong>{escape(row["label"])}</strong>'
+        f'<span class="sentiment {style}">{escape(label)}</span></div>{bar}</div>'
+    )
+
+
+def infer_single_comment(comment, model_choice="Joint Model Share", threshold=None):
     """UI callback: clear old output on invalid input or resource failure."""
     try:
         result = predict(comment, model_choice, threshold)
@@ -75,63 +99,56 @@ def infer_single_comment(comment, model_choice="CAE", threshold=None):
     rows = [
         [
             row["label"],
-            row["sentiment_label"],
-            round(row["aspect_score"] * 100, 2),
-            round(row["sentiment_score"] * 100, 2),
+            row["sentiment_label"] or "Chưa gán nhãn",
+            percent(row["aspect_score"]),
+            percent(row["sentiment_score"]),
         ]
         for row in result.aspects
         if row["detected"]
     ]
-    status = f"**{MODELS[result.model].label}** · {result.elapsed:.2f} giây · {result.token_count} token · ngưỡng {result.threshold:.2f}"
+    status = f"**{MODELS[canonical_model(result.model)].label}** · {result.elapsed:.2f} giây"
+    if result.threshold is not None:
+        status += f" · {result.token_count} token · ngưỡng {result.threshold:.2f}"
+    else:
+        status += " · quyết định SVM · không cung cấp xác suất"
+    if result.warnings:
+        status += "\n\n" + "\n\n".join(result.warnings)
     if result.truncated:
         status += "\n\n⚠️ Đánh giá dài: mô hình chỉ xử lý 128 token đầu tiên. Hãy chia nhỏ để phân tích đầy đủ."
     return render_summary(result), status, rows, asdict(result), comment
 
 
 def compare_models(comment):
-    rows = []
-    failures = 0
-    for key, spec in MODELS.items():
-        try:
-            result = predict(comment, key)
-            found = [row for row in result.aspects if row["detected"]]
-            for row in found:
-                rows.append(
-                    [
-                        spec.label,
-                        row["label"],
-                        row["sentiment_label"],
-                        round(row["aspect_score"] * 100, 2),
-                    ]
-                )
-            if not found:
-                rows.append([spec.label, "Chưa phát hiện khía cạnh", "—", None])
-        except ValueError as exc:
-            return [], str(exc)
-        except InferenceError as exc:
-            failures += 1
-            rows.append([spec.label, str(exc), "—", None])
-        except Exception:
-            logger.exception("Comparison error for %s", key)
-            failures += 1
-            rows.append(
-                [spec.label, "Không thể chạy mô hình. Kiểm tra nhật ký máy chủ.", "—", None]
-            )
-    status = "Đã so sánh 4 mô hình với ngưỡng mặc định của từng checkpoint."
-    if failures:
-        status = f"Đã xử lý {4 - failures}/4 mô hình; xem các lỗi trong bảng."
-    return rows, status + " Điểm mô hình chưa được hiệu chuẩn để so sánh độ chính xác."
+    rows, status, _, _ = compare_with_details(comment)
+    return rows, status
+
+
+def compare_with_details(comment):
+    try:
+        records = compare_records(comment)
+        return (
+            comparison_rows(records),
+            comparison_status(records),
+            records,
+            distribution_plot(records),
+        )
+    except ValueError as exc:
+        return [], str(exc), [], distribution_plot([])
 
 
 def model_settings(key):
     spec = MODELS[key]
-    return spec.description, gr.Slider(value=spec.threshold)
+    return spec.description, gr.Slider(
+        value=spec.threshold or 0.4, interactive=spec.threshold is not None
+    )
 
 
 def build_app():
-    with gr.Blocks(title="Lăng kính · Phân tích đánh giá", analytics_enabled=False) as app:
+    with gr.Blocks(
+        title="Lăng kính · Phân tích đánh giá", analytics_enabled=False, delete_cache=(3600, 3600)
+    ) as app:
         gr.HTML("""<header class="topbar"><div class="brand"><span class="brand-mark">◈</span> lăng kính<span class="brand-tag">VIETNAMESE ABSA</span></div><span class="topbar-note">Hiểu rõ từng khía cạnh</span></header>
-        <section class="hero"><div class="eyebrow">TỪ ĐÁNH GIÁ ĐẾN THẤU HIỂU</div><h1>Lắng nghe điều khách hàng<br><span>thực sự cảm nhận.</span></h1><p>Phân tích cảm xúc trong đánh giá điện thoại tiếng Việt.<br>Nhìn rõ điểm được yêu thích và những điều cần cải thiện.</p><div class="hero-tags"><span>10 khía cạnh sản phẩm</span><span>3 sắc thái cảm xúc</span><span>4 mô hình có sẵn</span></div></section>""")
+        <section class="hero"><div class="eyebrow">TỪ ĐÁNH GIÁ ĐẾN THẤU HIỂU</div><h1>Lắng nghe điều khách hàng<br><span>thực sự cảm nhận.</span></h1><p>Phân tích cảm xúc trong đánh giá điện thoại tiếng Việt.<br>Nhìn rõ điểm được yêu thích và những điều cần cải thiện.</p><div class="hero-tags"><span>10 khía cạnh sản phẩm</span><span>3 sắc thái cảm xúc</span><span>5 cấu hình mô hình</span></div></section>""")
         with gr.Row(equal_height=False, elem_id="workspace"):
             with gr.Column(scale=5, min_width=300, elem_classes="input-panel"):
                 gr.Markdown(
@@ -150,11 +167,14 @@ def build_app():
                 )
                 choice = gr.Dropdown(
                     choices=[(spec.label, key) for key, spec in MODELS.items()],
-                    value="CAE",
+                    value="Joint Model Share",
                     label="Mô hình phân tích",
                     allow_custom_value=False,
+                    interactive=False,
                 )
-                description = gr.Markdown(MODELS["CAE"].description, elem_classes="hint")
+                description = gr.Markdown(
+                    "Đang kiểm tra các mô hình khi mở app…", elem_classes="hint"
+                )
                 with gr.Accordion("Tùy chỉnh ngưỡng phát hiện", open=False):
                     threshold = gr.Slider(
                         minimum=0.05,
@@ -205,23 +225,37 @@ def build_app():
                                 label="Đánh giá đã phân tích", interactive=False, lines=2
                             )
                             details = gr.JSON(value=EMPTY_DETAILS, label="Dữ liệu mô hình")
+                        with gr.Row():
+                            single_format = gr.Radio(
+                                ["csv", "json"], value="csv", label="Định dạng xuất"
+                            )
+                            single_export = gr.Button("Xuất kết quả phân tích")
+                        single_download = gr.File(label="Tải kết quả phân tích", interactive=False)
                     with gr.Tab("So sánh mô hình"):
                         gr.Markdown(
-                            "Xem cách bốn mô hình phân tích cùng một đánh giá. Mỗi mô hình dùng ngưỡng mặc định riêng."
+                            "So sánh năm mô hình độc lập. Mỗi mô hình neural dùng ngưỡng mặc định riêng; mô hình chưa khả dụng sẽ có giải thích."
                         )
-                        compare = gr.Button("So sánh 4 mô hình", variant="secondary")
+                        compare = gr.Button("So sánh các mô hình", variant="secondary")
                         comparison_status = gr.Markdown(
                             "Lần đầu có thể lâu hơn do cần tải mô hình.", elem_classes="hint"
                         )
                         comparison = gr.Dataframe(
-                            headers=["Mô hình", "Khía cạnh", "Cảm xúc", "Điểm khía cạnh (%)"],
-                            datatype=["str", "str", "str", "number"],
+                            headers=COMPARISON_HEADERS,
+                            datatype=["str", "str", "str", "number", "number", "number"],
                             value=[],
                             interactive=False,
                             wrap=True,
                             type="array",
                             label="Đối chiếu kết quả",
                         )
+                        compare_state = gr.State([])
+                        compare_chart = gr.Plot(label="Phân bố cảm xúc khi so sánh")
+                        with gr.Row():
+                            compare_format = gr.Radio(
+                                ["csv", "json"], value="csv", label="Định dạng xuất"
+                            )
+                            compare_export = gr.Button("Xuất kết quả so sánh")
+                        compare_download = gr.File(label="Tải kết quả so sánh", interactive=False)
                 gr.Markdown(
                     "**Đọc kết quả:** Điểm là đầu ra của mô hình, chưa được hiệu chuẩn thành độ chính xác. Các mô hình có thể cho kết quả khác nhau; hãy đối chiếu với nội dung đánh giá.",
                     elem_classes="result-note",
@@ -230,6 +264,7 @@ def build_app():
             gr.Markdown(
                 "**Camera · Tính năng · Pin · Hiệu năng · Thiết kế · Tổng quan · Giá cả · Màn hình · Dịch vụ & phụ kiện · Bộ nhớ**\n\nMỗi khía cạnh được gán một trong ba cảm xúc: tích cực, trung tính hoặc tiêu cực. App được thiết kế cho đánh giá điện thoại tiếng Việt. Kết quả ngoài lĩnh vực này có thể kém phù hợp."
             )
+        batch_choices, availability, refresh = add_sections()
         gr.HTML(
             '<footer class="app-footer"><span>◈ lăng kính</span><span>Vietnamese Aspect-Based Sentiment Analysis</span></footer>'
         )
@@ -243,12 +278,43 @@ def build_app():
             concurrency_limit=1,
         )
         comparison_run = compare.click(
-            compare_models,
+            compare_with_details,
             [comment],
-            [comparison, comparison_status],
+            [comparison, comparison_status, compare_state, compare_chart],
             api_name="compare",
             concurrency_id="inference",
             concurrency_limit=1,
+        )
+        run.then(lambda: None, outputs=single_download, queue=False)
+        comparison_run.then(lambda: None, outputs=compare_download, queue=False)
+        single_export.click(
+            export_single,
+            [details, original, single_format],
+            single_download,
+            api_name="export_single",
+        )
+        compare_export.click(
+            export_records,
+            [compare_state, compare_format],
+            compare_download,
+            api_name="export_comparison",
+        )
+        availability_outputs = [choice, batch_choices, availability, description, threshold]
+        app.load(
+            refresh_availability,
+            [choice],
+            availability_outputs,
+            concurrency_id="inference",
+            concurrency_limit=1,
+            api_name="model_status",
+        )
+        refresh.click(
+            refresh_availability,
+            [choice],
+            availability_outputs,
+            concurrency_id="inference",
+            concurrency_limit=1,
+            api_name="refresh_models",
         )
         choice.change(model_settings, [choice], [description, threshold], queue=False)
         clear.click(
@@ -261,8 +327,21 @@ def build_app():
                 "",
                 [],
                 "Sẵn sàng so sánh",
+                [],
+                None,
+                None,
+                None,
             ),
-            outputs=[comment] + outputs + [comparison, comparison_status],
+            outputs=[comment]
+            + outputs
+            + [
+                comparison,
+                comparison_status,
+                compare_state,
+                compare_chart,
+                single_download,
+                compare_download,
+            ],
             cancels=[run, comparison_run],
             queue=False,
         )

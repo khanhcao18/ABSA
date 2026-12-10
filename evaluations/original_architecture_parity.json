@@ -1,0 +1,30 @@
+[
+  {
+    "model": "LSTM Raw",
+    "original_source": "UI/infer_lstm.py",
+    "source_sha256": "2802bb3a9827fabdaa378dddee88646317a7250e59bdd5be3568f1b4c2b1b467",
+    "strict_checkpoint_load": true,
+    "synthetic_token_decision_parity": true,
+    "training_source": "Model/LSTM.py",
+    "class": "LSTMBase",
+    "bidirectional": true,
+    "hidden_size_per_direction": 75,
+    "embedding_dim": 150,
+    "has_conv1d": false,
+    "slide24_discrepancy": "Slide diagram contains Conv1D and average+max pooling; original source and checkpoint have no Conv1D and use temporal mean pooling."
+  },
+  {
+    "model": "Joint Model Share",
+    "original_source": "UI/infer_joint_model.py",
+    "source_sha256": "2985091f30ae369aebeec6dd5768bc52e0795f3a2c8fd1150ff3d57719d27785",
+    "strict_checkpoint_load": true,
+    "synthetic_token_decision_parity": true
+  },
+  {
+    "model": "LSTM + Attention",
+    "original_source": "UI/infer_lstm_attention.py",
+    "source_sha256": "3c738f146aeab70ba5f5757d7f790cfc34a8ecaa286d37c0f348efaea05aa232",
+    "strict_checkpoint_load": true,
+    "synthetic_token_decision_parity": true
+  }
+]

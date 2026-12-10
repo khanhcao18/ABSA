@@ -6,7 +6,7 @@ from unittest.mock import patch
 import pytest
 import torch
 
-from inference import MODELS, InferenceError, _load_model, predict, validate_request
+from inference import NEURAL_MODELS, InferenceError, _load_model, predict, validate_request
 
 
 @pytest.mark.parametrize("text", [None, "", " \n ", "123 !!!", "😀", "a" * 5001])
@@ -28,7 +28,7 @@ def test_unimplemented_model_is_rejected():
         predict("Pin tốt", "Machine Learning based Model")
 
 
-@pytest.mark.parametrize("key", MODELS)
+@pytest.mark.parametrize("key", NEURAL_MODELS)
 def test_checkpoint_compatibility_and_threshold_behavior(key):
     model, module, device, vocab_size = _load_model(key)
     assert not model.training
@@ -37,7 +37,7 @@ def test_checkpoint_compatibility_and_threshold_behavior(key):
     assert vocab_size in (64000, 64001)
     tokens = torch.tensor([[0, 15, 28, 92, 2] + [1] * 123], device=device)
     mask = tokens != 1
-    kwargs = {} if key == "LSTM Attention model" else {"labels": None, "mask": mask}
+    kwargs = {} if key == "LSTM + Attention" else {"labels": None, "mask": mask}
     with torch.inference_mode():
         low = model(tokens, threshold=0.05, **kwargs)
         high = model(tokens, threshold=0.95, **kwargs)
@@ -65,5 +65,5 @@ def test_network_modules_import_without_loading_tokenizer_or_checkpoint():
             side_effect=AssertionError("Eager tokenizer load"),
         ),
     ):
-        for spec in MODELS.values():
+        for spec in NEURAL_MODELS.values():
             importlib.reload(importlib.import_module(spec.module))

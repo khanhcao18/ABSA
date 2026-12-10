@@ -29,6 +29,8 @@
 .positive { color: #047857; background: #ecfdf5; }
 .neutral { color: #475569; background: #f1f5f9; }
 .negative { color: #be123c; background: #fff1f2; }
+.unassigned { color: #92400e; background: #fffbeb; }
+.research-panel { padding: 24px !important; margin-top: 24px; border: 1px solid var(--border-color-primary); border-radius: 18px !important; background: var(--block-background-fill); }
 .aspect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .aspect-card { border: 1px solid var(--border-color-primary); padding: 15px; border-radius: 12px; }
 .aspect-top { display: flex; justify-content: space-between; gap: 6px; align-items: center; font-size: 13px; margin-bottom: 20px; }

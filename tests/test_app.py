@@ -1,4 +1,5 @@
 import unicodedata
+from dataclasses import replace
 from unittest.mock import patch
 
 import gradio as gr
@@ -20,7 +21,7 @@ def test_preprocessing_unicode_and_whitespace():
 
 def sample_result(truncated=False):
     return Prediction(
-        "CAE",
+        "Joint Model Share",
         "camera đẹp",
         [
             {
@@ -58,18 +59,18 @@ def test_error_clears_stale_results_and_escapes_html():
 
 
 def test_comparison_retains_successful_models_on_partial_failure():
+    def independent_prediction(text, key):
+        if key == "LSTM Raw":
+            raise InferenceError("Thiếu checkpoint")
+        return replace(sample_result(), model=key)
+
     with patch(
-        "main.predict",
-        side_effect=[
-            sample_result(),
-            InferenceError("Thiếu checkpoint"),
-            sample_result(),
-            sample_result(),
-        ],
+        "analysis_tools.predict",
+        side_effect=independent_prediction,
     ):
         rows, status = compare_models("Camera đẹp")
-    assert len(rows) == 4
-    assert "3/4" in status
+    assert len(rows) == 5
+    assert "4/5" in status
     assert "Thiếu checkpoint" in rows[1][1]
 
 

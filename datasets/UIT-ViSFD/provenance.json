@@ -1,0 +1,15 @@
+{
+  "source": "Original project checkout /Users/khanhcao/github/ABSA/Data",
+  "dataset": "UIT-ViSFD",
+  "splits": {
+    "Train": {
+      "rows": 7786,
+      "sha256": "8f00549d2b2b2a0c94b7e183120d3dff4dc3ab17727a74a06bbdd5fa170b4a4d"
+    },
+    "Test": {
+      "rows": 2224,
+      "sha256": "e16a465f411997c6299106b990eceb800eda64d9bebfd1ffceef811c5efda950"
+    }
+  },
+  "missing": "Dev.csv (1112 reviews reported) is absent; no replacement split has been invented."
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "origin": "original_project_artifacts",
+  "sklearn_version": "1.6.0",
+  "aspects": [
+    "BATTERY",
+    "CAMERA",
+    "DESIGN",
+    "FEATURES",
+    "GENERAL",
+    "PERFORMANCE",
+    "PRICE",
+    "SCREEN",
+    "SER&ACC",
+    "STORAGE"
+  ],
+  "sentiments": {
+    "0": "Neutral",
+    "1": "Negative",
+    "2": "Positive"
+  },
+  "absent_sentiment": -1,
+  "preprocessing": "svm-training-v1",
+  "vectorizer": "CountVectorizer(max_features=10000)",
+  "classifier": "MultiOutputClassifier(SVC(C=10, gamma=0.01, kernel=\"rbf\", probability=False))",
+  "evaluation_caveat": "Original preprocessing fits vocabulary on Train+Test; original ML.py randomly re-splits the combined data without a recorded seed. Test.csv is not a verified independent holdout for these artifacts.",
+  "hashes": {
+    "ML_Model": "b40987e0043c5e9a11d344d98e6ff31daae3baba5c9d822676a7282ef164ede3",
+    "vectorizer_for_ML": "061bc4a079baf9375aee51748739602bc69091497bc5f1246eb5313cd021f395"
+  },
+  "source_files": {
+    "Model/ML.py": "52b9ae56194022d6a342f77c4dadc6cc256df6d1237455428d29cb7a7318530d",
+    "Data/preprocess_for_ML.py": "354ecc280f14b171bbaa0cfabcc9a56639706d1adacf94e71e8404cce0731248",
+    "UI/infer_ml.py": "ceb76d3ffa55e768d5cdcaa45200c0c18499444a01f60d1d40f0aa933e0e1b36"
+  }
+}
