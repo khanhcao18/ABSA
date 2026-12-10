@@ -1,0 +1,6 @@
+gradio==6.17.3
+torch>=2.6,<3
+transformers>=4.56,<5
+pyvi>=0.1.1,<0.2
+numpy>=1.26,<3
+pandas>=2.2,<3

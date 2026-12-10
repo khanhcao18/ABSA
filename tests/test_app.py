@@ -1,0 +1,81 @@
+import unicodedata
+from unittest.mock import patch
+
+import gradio as gr
+
+from data import preprocess_text
+from inference import InferenceError, Prediction
+from main import build_app, compare_models, infer_single_comment
+
+
+def test_preprocessing_unicode_and_whitespace():
+    text = "Camera đẹp,\n pin 5000 tốt 😀"
+    assert preprocess_text(text) == preprocess_text(unicodedata.normalize("NFD", text))
+    assert "5000" in preprocess_text(text)
+    assert "\n" not in preprocess_text(text)
+    assert "😀" not in preprocess_text(text)
+    assert preprocess_text(" \n!!!😀 ") == ""
+    assert preprocess_text("đẹp,mượt") == preprocess_text("đẹp mượt")
+
+
+def sample_result(truncated=False):
+    return Prediction(
+        "CAE",
+        "camera đẹp",
+        [
+            {
+                "aspect": "CAMERA",
+                "label": "Camera",
+                "detected": True,
+                "aspect_score": 0.9,
+                "sentiment": "Positive",
+                "sentiment_label": "Tích cực",
+                "sentiment_score": 0.8,
+            }
+        ],
+        0.2,
+        truncated,
+        150 if truncated else 5,
+        0.4,
+    )
+
+
+def test_ui_shows_scores_and_truncation_without_losing_input():
+    with patch("main.predict", return_value=sample_result(True)):
+        summary, status, rows, details, original = infer_single_comment("Camera đẹp", "CAE")
+    assert "Tích cực" in summary
+    assert "128 token" in status
+    assert rows == [["Camera", "Tích cực", 90.0, 80.0]]
+    assert original == "Camera đẹp"
+    assert details["truncated"]
+
+
+def test_error_clears_stale_results_and_escapes_html():
+    with patch("main.predict", side_effect=InferenceError("Lỗi <script>alert(1)</script>")):
+        summary, _, rows, details, original = infer_single_comment("Pin tốt")
+    assert "<script>" not in summary
+    assert rows == [] and details == {} and original == ""
+
+
+def test_comparison_retains_successful_models_on_partial_failure():
+    with patch(
+        "main.predict",
+        side_effect=[
+            sample_result(),
+            InferenceError("Thiếu checkpoint"),
+            sample_result(),
+            sample_result(),
+        ],
+    ):
+        rows, status = compare_models("Camera đẹp")
+    assert len(rows) == 4
+    assert "3/4" in status
+    assert "Thiếu checkpoint" in rows[1][1]
+
+
+def test_build_ui_without_starting_server_or_loading_models():
+    with patch("main.predict", side_effect=AssertionError("Eager inference")):
+        app = build_app()
+    assert isinstance(app, gr.Blocks)
+    assert app.enable_queue
+    assert app.config["title"] == "Lăng kính · Phân tích đánh giá"
