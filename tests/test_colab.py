@@ -44,7 +44,7 @@ def test_colab_notebooks_compile_and_have_expected_profiles():
             "RESUME_FROM",
         ]:
             assert token in source
-        assert "/kaggle/input" not in source and "/kaggle/working" not in source
+        assert "gpu_support.py" in source
         command = support.training_command(
             model,
             Path("/tmp/not-executed"),
@@ -59,9 +59,12 @@ def test_colab_notebooks_compile_and_have_expected_profiles():
 def test_colab_archive_is_complete_portable_and_standalone(tmp_path):
     with zipfile.ZipFile(ROOT / "exports/absa_colab.zip") as z:
         assert z.testzip() is None
+        assert not any("kaggle" in name.lower() for name in z.namelist())
         manifest = json.loads(z.read("PACKAGE_MANIFEST.json"))
         assert set(z.namelist()) == set(manifest["files"]) | {"PACKAGE_MANIFEST.json"}
-        assert "requirements-colab.txt" in manifest["files"]
+        assert {"requirements-colab.txt", "gpu_support.py", "colab_support.py"} <= manifest[
+            "files"
+        ].keys()
         for name, digest in manifest["files"].items():
             content = z.read(name)
             assert hashlib.sha256(content).hexdigest() == digest
@@ -92,6 +95,24 @@ assert 'gradio' not in sys.modules
     )
     assert result.returncode == 0, result.stderr
     assert "'clean_test': 2217" in result.stdout
+
+    for command in (
+        "train_transformer.py",
+        "evaluate_transformer.py",
+        "audit_transformer_data.py",
+        "verify_transformer_smoke.py",
+        "setup_transformers.py",
+        "import_results.py",
+    ):
+        result = subprocess.run(
+            [sys.executable, command, "--help"],
+            cwd=tmp_path,
+            env=dict(os.environ, PYTHONPATH="", PYTHONNOUSERSITE="1", HF_HUB_OFFLINE="1"),
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        assert result.returncode == 0, result.stderr
 
 
 def test_package_setup_is_idempotent_and_protects_existing_outputs(tmp_path):

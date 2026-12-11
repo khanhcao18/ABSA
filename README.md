@@ -46,11 +46,11 @@ Tokenizer BKAI được tìm theo thứ tự: `ABSA_TOKENIZER_PATH`, `.cache/tok
 | `training/` | Pipeline huấn luyện SVM/neural và quản lý dữ liệu |
 | `transformer_absa/` | Pipeline Transformer và registry Experiment 1B |
 | `experiment01/` | Giao thức, metric và báo cáo Experiment 1A |
-| `colab/`, `kaggle/` | Notebook, đóng gói và nhập kết quả từ GPU cloud |
+| `colab/` | Notebook, đóng gói và nhập kết quả từ GPU cloud |
 | `datasets/` | Dữ liệu gốc |
 | `artifacts/neural/`, `artifacts/svm*/` | Checkpoint neural và bundle SVM |
 | `requirements/` | Các nhóm thư viện cần cài |
-| `exports/` | Gói ZIP Colab/Kaggle và bản xuất Kaggle được sinh |
+| `exports/` | Gói ZIP Colab được sinh |
 | `experiments/`, `evaluations/` | Cấu hình, kết quả huấn luyện và đánh giá |
 | `docs/`, `tests/` | Hướng dẫn và kiểm tra hồi quy |
 
@@ -62,7 +62,7 @@ Xem [bản đồ mã nguồn](docs/CODE_STRUCTURE.md) để biết sửa chức 
 .venv/bin/python -m absa.cli.evaluate_trained --help
 ```
 
-Chạy lệnh từ thư mục gốc dự án. Notebook trong gói Colab/Kaggle vẫn dùng các tệp khởi động tương thích được tạo khi đóng gói.
+Chạy lệnh từ thư mục gốc dự án. Notebook trong gói Colab vẫn dùng các tệp khởi động tương thích được tạo khi đóng gói.
 
 ## Năm mô hình
 

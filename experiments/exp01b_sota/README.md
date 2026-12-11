@@ -105,7 +105,7 @@ Optional GoiBERT-M (paper name GoiBERT-large), after access approval:
 
 No encoder is trained from scratch. Changing initialization/head/precision/preprocessing should be labelled as a separate experimental condition.
 
-## CafeBERT on Kaggle/Colab CUDA
+## CafeBERT on Colab CUDA
 
 Upload the current repository code, the two derived CSVs, and Experiment 1A's dataset/protocol/sample-ID metadata. Do not upload your Mac `.venv`, HF tokens or model caches. The trainer validates Train/Dev hashes and does not need the five old checkpoint files. Run from the repository root on the notebook machine:
 

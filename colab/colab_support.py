@@ -1,22 +1,16 @@
 """Colab paths and persistence around the shared CUDA trainer; no new model pipeline."""
 
-import importlib.util
 import json
 import os
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
-# Export has a flat helper; a regular Git clone has kaggle/kaggle_support.py.
-_ROOT = Path(__file__).resolve().parent
-if _ROOT.name == "colab":
-    _ROOT = _ROOT.parent
-_helper = next(
-    p for p in (_ROOT / "kaggle_support.py", _ROOT / "kaggle/kaggle_support.py") if p.is_file()
-)
-_spec = importlib.util.spec_from_file_location("absa_shared_cuda_support", _helper)
-shared = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(shared)
+# Support both the repository package and the flat notebook bootstrap.
+try:
+    from . import gpu_support as shared
+except ImportError:
+    import gpu_support as shared
 
 
 def authenticate():

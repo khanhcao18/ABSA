@@ -28,11 +28,11 @@ absa/
 training/                  Dữ liệu, vòng lặp huấn luyện neural và model factory
 transformer_absa/          Pipeline Transformer: train, resume, evaluate, audit
 experiment01/              Giao thức và metric dùng cho Experiment 1A
-colab/, kaggle/            Notebook, exporter và công cụ nhận kết quả
+colab/                     Notebook, tiện ích GPU, exporter và công cụ nhận kết quả
 artifacts/neural/          Bốn checkpoint neural dùng khi suy luận
 artifacts/svm*/            Bundle SVM và vectorizer
 requirements/             Các nhóm thư viện base, dev, training, transformers
-exports/                  ZIP Colab/Kaggle và thư mục Kaggle được sinh
+exports/                  Gói ZIP Colab được sinh
 docs/                     Hướng dẫn, bản đồ mã nguồn và MODEL_AUDIT.md
 tests/                     Kiểm tra hồi quy
 ```
@@ -49,7 +49,7 @@ tests/                     Kiểm tra hồi quy
 | Sửa tham số dòng lệnh | Tệp tương ứng trong `absa/cli/` |
 | Sửa vòng lặp huấn luyện neural | `training/engine.py` |
 | Sửa huấn luyện hoặc resume Transformer | `transformer_absa/engine.py` |
-| Sửa nội dung gói cloud | `kaggle/build_export.py`, `colab/build_export.py` |
+| Sửa nội dung gói cloud | `colab/build_export.py` |
 
 ## Các lệnh thường dùng
 
@@ -73,7 +73,7 @@ Các lệnh Python trước đây ở thư mục gốc được chuyển vào `a
 
 Dữ liệu gốc ở `datasets/`, bundle SVM ở `artifacts/svm*/`, bốn checkpoint neural ở `artifacts/neural/`. Kết quả nghiên cứu ở `experiments/` và `evaluations/`.
 
-`exports/kaggle/`, `exports/absa_kaggle.zip` và `exports/absa_colab.zip` được tạo từ mã nguồn bằng hai exporter. Sửa mã nguồn rồi tạo lại gói; các tệp chạy ở gốc của gói cloud chỉ chuyển tiếp vào `absa/cli/` để notebook hiện tại tiếp tục hoạt động.
+`exports/absa_colab.zip` được tạo từ mã nguồn bằng `colab/build_export.py`. Sửa mã nguồn rồi tạo lại gói; các tệp chạy ở gốc của gói cloud chỉ chuyển tiếp vào `absa/cli/` để notebook hiện tại tiếp tục hoạt động.
 
 Các nhóm thư viện ở `requirements/base.txt`, `requirements/dev.txt`, `requirements/training.txt` và `requirements/transformers.txt`. Tệp `requirements.txt` ở gốc chuyển tiếp đến nhóm base để lệnh cài đặt quen thuộc vẫn hoạt động.
 

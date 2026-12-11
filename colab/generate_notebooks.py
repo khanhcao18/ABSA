@@ -1,13 +1,23 @@
-"""Adapt the existing Kaggle cell sequence to Colab and persistent Drive outputs."""
+"""Generate Colab notebooks with persistent Google Drive outputs."""
 
 import json
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from kaggle.generate_notebooks import code, md  # noqa: E402
-
 DIRECTORY = Path(__file__).resolve().parent
+
+
+def md(text):
+    return dict(cell_type="markdown", metadata={}, source=text.splitlines(keepends=True))
+
+
+def code(text):
+    return dict(
+        cell_type="code",
+        execution_count=None,
+        metadata={},
+        outputs=[],
+        source=text.splitlines(keepends=True),
+    )
 
 
 def notebook(model):
@@ -62,9 +72,7 @@ if CLONE_GITHUB and not REPOSITORY.exists():
     git_env = dict(os.environ, GIT_TERMINAL_PROMPT='0', GIT_LFS_SKIP_SMUDGE='1')
     try:
         subprocess.run(['git', 'clone', '--depth', '1', '--filter=blob:none', '--no-checkout', GITHUB_URL, str(REPOSITORY)], check=True, env=git_env)
-        paths = ['/colab/', '/kaggle/', '/transformer_absa/', '/training/', '/experiment01/',
-                 '/train_transformer.py', '/evaluate_transformer.py', '/audit_transformer_data.py',
-                 '/verify_transformer_smoke.py', '/setup_transformers.py', '/evaluation.py', '/m_ml.py']
+        paths = ['/colab/', '/absa/', '/transformer_absa/', '/training/', '/experiment01/']
         subprocess.run(['git', '-C', str(REPOSITORY), 'sparse-checkout', 'set', '--no-cone', *paths], check=True, env=git_env)
         subprocess.run(['git', '-C', str(REPOSITORY), 'checkout'], check=True, env=git_env)
     except subprocess.CalledProcessError as error:
@@ -82,7 +90,7 @@ bootstrap = Path('/content/absa_colab_bootstrap')
 bootstrap.mkdir(exist_ok=True)
 with zipfile.ZipFile(PACKAGE) as z:
     manifest = json.loads(z.read('PACKAGE_MANIFEST.json'))
-    for name in ['colab_support.py', 'kaggle_support.py']:
+    for name in ['colab_support.py', 'gpu_support.py']:
         source = z.read(name)
         if hashlib.sha256(source).hexdigest() != manifest['files'][name]:
             raise ValueError('Bootstrap integrity mismatch: ' + name)

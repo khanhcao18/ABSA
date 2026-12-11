@@ -1,4 +1,4 @@
-"""Kaggle orchestration only: uses the existing trainer, metrics and predictor."""
+"""Colab GPU orchestration: uses the existing trainer, metrics and predictor."""
 
 import hashlib
 import importlib.metadata
@@ -57,7 +57,7 @@ def verify_package(root="."):
     )
 
 
-def assert_cuda(platform="Kaggle"):
+def assert_cuda(platform="Google Colab"):
     import torch
     from packaging.version import Version
 
@@ -84,8 +84,8 @@ def assert_cuda(platform="Kaggle"):
     )
 
 
-def install_missing(model, requirements="requirements-kaggle.txt"):
-    """Install only incompatible/missing non-Torch requirements; retain Kaggle CUDA."""
+def install_missing(model, requirements="requirements-colab.txt"):
+    """Install only incompatible/missing non-Torch requirements; retain Colab CUDA."""
     from packaging.requirements import Requirement
 
     before = importlib.metadata.version("torch")
@@ -133,22 +133,7 @@ def install_missing(model, requirements="requirements-kaggle.txt"):
     print("Kept existing PyTorch:", before)
 
 
-def authenticate():
-    if not os.environ.get("HF_TOKEN"):
-        try:
-            from kaggle_secrets import UserSecretsClient
-
-            token = UserSecretsClient().get_secret("HF_TOKEN")
-            if token:
-                os.environ["HF_TOKEN"] = token
-        except Exception:
-            print(
-                "No accessible HF_TOKEN Secret. Public models can download; gated models require an approved account and a read token in Kaggle Secrets."
-            )
-    print("HF_TOKEN configured:", bool(os.environ.get("HF_TOKEN")))
-
-
-def download_pretrained(model, log_directory="/kaggle/working/logs"):
+def download_pretrained(model, log_directory="/content/absa_logs"):
     from huggingface_hub import snapshot_download
 
     from transformer_absa.common import MODELS, ROOT
@@ -217,7 +202,7 @@ def run_logged(command, log):
             raise subprocess.CalledProcessError(code, command)
 
 
-def audited_protocol(model, log_directory="/kaggle/working/logs"):
+def audited_protocol(model, log_directory="/content/absa_logs"):
     from transformer_absa.common import ROOT
 
     run_logged(
@@ -447,7 +432,7 @@ def results_archive(run, evaluation, destination, *, include_resume=False, log_d
         run_id=run.name,
         includes_resume=include_resume,
         files={name: sha(path) for name, path in entries.items()},
-        local_layout="Import run/ into exp01b_sota/runs/<run_id>, evaluation/ into exp01b_sota/metrics/<run_id>; use kaggle/import_results.py",
+        local_layout="Import run/ into exp01b_sota/runs/<run_id>, evaluation/ into exp01b_sota/metrics/<run_id>; use colab/import_results.py",
     )
     with zipfile.ZipFile(
         destination, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1, allowZip64=True
