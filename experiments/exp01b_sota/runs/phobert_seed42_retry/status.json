@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "completed_epochs": 5,
+  "best_epoch": 5,
+  "early_stopped": false,
+  "smoke": false,
+  "test_evaluated": false,
+  "training_seconds": 1703.797729832586,
+  "optimizer_updates": 2130,
+  "resources": {
+    "process_rss_bytes": 647888896,
+    "os_process_peak_rss_bytes": 1948729344,
+    "mps_current_allocated_bytes": 1636066304,
+    "mps_driver_allocated_bytes": 3339567104
+  },
+  "checkpoint_bytes": {
+    "best.pt": 537814272,
+    "last.pt": 1613476010
+  }
+}

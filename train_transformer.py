@@ -29,8 +29,16 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", choices=["auto", "cpu", "mps", "cuda"], default="auto")
     parser.add_argument("--threads", type=int, default=1)
+    parser.add_argument("--precision", choices=["fp32", "fp16"], default="fp32")
+    parser.add_argument("--dynamic-padding", action="store_true")
+    parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--patience", type=int, default=2, help="0 disables early stopping")
     parser.add_argument("--gradient-checkpointing", action="store_true")
+    parser.add_argument(
+        "--preserve-resume-pair",
+        action="store_true",
+        help="Keep previous best until last.pt commits; useful on persistent Drive storage",
+    )
     parser.add_argument("--strict-determinism", action="store_true")
     parser.add_argument("--allow-large-model", action="store_true")
     parser.add_argument(
@@ -61,6 +69,7 @@ def main():
         or args.max_length < 4
         or args.threads < 1
         or args.patience < 0
+        or args.num_workers < 0
     ):
         parser.error("Invalid positive training dimensions or patience")
     if (

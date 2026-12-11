@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'experiments/exp01b_sota/runs/phobert_seed42/last.pt'",
+  "completed_epochs": 0,
+  "test_evaluated": false,
+  "recovery": "Resume last.pt into a NEW output directory; logs and checkpoints remain intact."
+}

@@ -113,6 +113,12 @@ def write_predictions(
                 if prediction["sentiment_scores"] is None
                 else prediction["sentiment_scores"][i].tolist(),
                 sentiment_score_kind=sentiment_kind,
+                raw_aspect_logits=prediction["aspect_logits"][i].tolist()
+                if prediction.get("aspect_logits") is not None
+                else None,
+                raw_sentiment_logits=prediction["sentiment_logits"][i].tolist()
+                if prediction.get("sentiment_logits") is not None
+                else None,
             )
             file.write(json.dumps(item, ensure_ascii=False, allow_nan=False) + "\n")
 
@@ -186,6 +192,9 @@ def benchmark(
         if first[0]["sentiment_scores"] is not None
         else None,
     )
+    for key in ("aspect_logits", "sentiment_logits"):
+        if first[0].get(key) is not None:
+            predicted[key] = np.concatenate([p[key] for p in first])
     encoded = prepare(texts)
 
     def block_at(start, end):

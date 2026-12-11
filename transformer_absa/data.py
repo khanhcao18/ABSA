@@ -4,10 +4,17 @@ import hashlib
 
 import numpy as np
 import torch
-from torch.utils.data import TensorDataset
+from torch.utils.data import TensorDataset, default_collate
 
 from evaluation import targets
 from training.data import review_key
+
+
+def dynamic_collate(batch):
+    """Trim only right-padding; non-padding token IDs and labels are unchanged."""
+    ids, mask, aspects, sentiments = default_collate(batch)
+    width = max(1, int(mask.sum(dim=1).max()))
+    return ids[:, :width].contiguous(), mask[:, :width].contiguous(), aspects, sentiments
 
 
 def tokenize(texts, tokenizer, max_length):

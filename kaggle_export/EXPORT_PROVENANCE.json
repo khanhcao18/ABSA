@@ -1,0 +1,230 @@
+{
+  "files": {
+    "train_transformer.py": {
+      "source": "train_transformer.py",
+      "source_sha256": "6b49526e94976bd5a402e5fa3ef3941fbbc3300c180cef754d13660e2792cbcb",
+      "portable_metadata_rewrite": false
+    },
+    "evaluate_transformer.py": {
+      "source": "evaluate_transformer.py",
+      "source_sha256": "00ee9b83ded38c386ebf08a26a89d0af47018c43d7de76b1a3ee793bb36d3f99",
+      "portable_metadata_rewrite": false
+    },
+    "audit_transformer_data.py": {
+      "source": "audit_transformer_data.py",
+      "source_sha256": "dc5387cc8689287d1bec4d6b60ca37938cf963e3d3cc3cf2bc5da3c741320c75",
+      "portable_metadata_rewrite": false
+    },
+    "verify_transformer_smoke.py": {
+      "source": "verify_transformer_smoke.py",
+      "source_sha256": "74df9d66995fda4d222683af1d8c59b733d6e3502b0d73496f98bc4f59bc690d",
+      "portable_metadata_rewrite": false
+    },
+    "setup_transformers.py": {
+      "source": "setup_transformers.py",
+      "source_sha256": "cd9bbed171328f1631d74a6b19bcf74cc3fb964cc486c9555631df5f174ea4b6",
+      "portable_metadata_rewrite": false
+    },
+    "evaluation.py": {
+      "source": "evaluation.py",
+      "source_sha256": "05623d55414dc5f8932f0270d1eadefbca867ed5a5848e3ef2c64fc17bd648b4",
+      "portable_metadata_rewrite": false
+    },
+    "transformer_absa/predictor.py": {
+      "source": "transformer_absa/predictor.py",
+      "source_sha256": "875115a9497ef533cb4dede7e85ed148f4e6cd7b8fbd70148eb55ca2ce63641c",
+      "portable_metadata_rewrite": false
+    },
+    "transformer_absa/evaluation.py": {
+      "source": "transformer_absa/evaluation.py",
+      "source_sha256": "aece412b3caa160baacd4a85f3dbd4a5638705402bf6ea66fe6d15cec0c1fbff",
+      "portable_metadata_rewrite": false
+    },
+    "transformer_absa/__init__.py": {
+      "source": "transformer_absa/__init__.py",
+      "source_sha256": "520c51befd125984cdc25ba69b358d801508f5023a0f0c0f1ba25c0301ca1d04",
+      "portable_metadata_rewrite": false
+    },
+    "transformer_absa/runtime.py": {
+      "source": "transformer_absa/runtime.py",
+      "source_sha256": "b90d352b1bbb500888fb29fc4406bfeb0e219b92de8fbc73dac9bf751b68994a",
+      "portable_metadata_rewrite": false
+    },
+    "transformer_absa/model.py": {
+      "source": "transformer_absa/model.py",
+      "source_sha256": "c899e39f7a504ab1f10272ffbf6d5813f185b5b85e06bbd3fa9ab74525872405",
+      "portable_metadata_rewrite": false
+    },
+    "transformer_absa/engine.py": {
+      "source": "transformer_absa/engine.py",
+      "source_sha256": "e963054dd4104e0977f7b482f8769eb23c5ddff4ce1f8db4c35ff933734be74b",
+      "portable_metadata_rewrite": false
+    },
+    "transformer_absa/common.py": {
+      "source": "transformer_absa/common.py",
+      "source_sha256": "b54dab9e846752ccb76e7e361447b4db112632dae6686a30f410d8fef0dc9656",
+      "portable_metadata_rewrite": false
+    },
+    "transformer_absa/preprocessing.py": {
+      "source": "transformer_absa/preprocessing.py",
+      "source_sha256": "bc7175a8ca7fd79c75a8cac5960e7f587d84ea4627fc212da7d2c0b608e82aba",
+      "portable_metadata_rewrite": false
+    },
+    "transformer_absa/data.py": {
+      "source": "transformer_absa/data.py",
+      "source_sha256": "793efd6d67a8b2de3fb41f077a2956a57c046d8ee0c06bfe2c01dddc5d8a2b20",
+      "portable_metadata_rewrite": false
+    },
+    "experiment01/metrics.py": {
+      "source": "experiment01/metrics.py",
+      "source_sha256": "dcbce38c3018bc866c4cb3bcc103b2d885606ed1e469f3f32a33e1ec29b81a58",
+      "portable_metadata_rewrite": false
+    },
+    "experiment01/__init__.py": {
+      "source": "experiment01/__init__.py",
+      "source_sha256": "571adc1eb6cb2733b0a29a75a4790399969e8ab6286176ab7bfae3d42a02fb1a",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/splits/derived_seed42/train.csv": {
+      "source": "experiments/splits/derived_seed42/train.csv",
+      "source_sha256": "aa08a56b8b721d01f216902d97d8208a4a4970bc25fc4f2150b585721ce3671c",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/splits/derived_seed42/dev.csv": {
+      "source": "experiments/splits/derived_seed42/dev.csv",
+      "source_sha256": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d",
+      "portable_metadata_rewrite": false
+    },
+    "datasets/UIT-ViSFD/Train.csv": {
+      "source": "datasets/UIT-ViSFD/Train.csv",
+      "source_sha256": "8f00549d2b2b2a0c94b7e183120d3dff4dc3ab17727a74a06bbdd5fa170b4a4d",
+      "portable_metadata_rewrite": false
+    },
+    "datasets/UIT-ViSFD/Test.csv": {
+      "source": "datasets/UIT-ViSFD/Test.csv",
+      "source_sha256": "e16a465f411997c6299106b990eceb800eda64d9bebfd1ffceef811c5efda950",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/exp01_main/clean_test.csv": {
+      "source": "experiments/exp01_main/clean_test.csv",
+      "source_sha256": "df3b95628404ebdbb620cc99eeaaed2aaf242f23a1b37f23575c7ee781c3dc1f",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/exp01_main/sample_ids.json": {
+      "source": "experiments/exp01_main/sample_ids.json",
+      "source_sha256": "27033ef0be4180b387819e538d9ab456c14152225eaacf47cf47afd1447e6d84",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/exp01_main/retained_sample_ids.csv": {
+      "source": "experiments/exp01_main/retained_sample_ids.csv",
+      "source_sha256": "d7882c6829364e964a1c061a8d8e86ebb55c45ce7e00ef6989d28db9af2b2d6a",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/exp01_main/excluded_sample_ids.csv": {
+      "source": "experiments/exp01_main/excluded_sample_ids.csv",
+      "source_sha256": "ccb657e6cbd1370570165ca3d2ff20e7d20321cbe6ff29f7f7e069b3501c9221",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/exp01_main/benchmark.csv": {
+      "source": "experiments/exp01_main/benchmark.csv",
+      "source_sha256": "25b7b842c6a9e567c7d50729f081d759d4a1b4e3da4dcd1ee371ed6dbe948a40",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/exp01_main/benchmark.json": {
+      "source": "experiments/exp01_main/benchmark.json",
+      "source_sha256": "254a1ac8e5c2f43b003cd783c6dbfd2bee0500a74ddf9d95f1e6d9c27e47a85c",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/splits/derived_seed42/manifest.json": {
+      "source": "experiments/splits/derived_seed42/manifest.json",
+      "source_sha256": "d51ddf84fd7bd368f1ece798bfd250642caf006964e491789ee94bf5fb7ad42b",
+      "portable_metadata_rewrite": true
+    },
+    "experiments/exp01_main/dataset_audit.json": {
+      "source": "experiments/exp01_main/dataset_audit.json",
+      "source_sha256": "c54beaa10eff65c4b24691bdc414da806215d5a29b53537dc6d6f44be15d012e",
+      "portable_metadata_rewrite": true
+    },
+    "experiments/exp01_main/protocol.json": {
+      "source": "experiments/exp01_main/protocol.json",
+      "source_sha256": "71470c1c3ac05136bf16daa5e2d9f0fa8dfca80bd81e3b92b9ca1cfe38c9fcb9",
+      "portable_metadata_rewrite": true
+    },
+    "experiments/exp01_main/predictions/lstm_attention_seed42.npz": {
+      "source": "experiments/exp01_main/predictions/lstm_attention_seed42.npz",
+      "source_sha256": "950de1f7f7682fbc8fa08505c6303db9c081d28cd8937574a5d827eb31e1d6e1",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/exp01_main/predictions/joint_share_seed42.npz": {
+      "source": "experiments/exp01_main/predictions/joint_share_seed42.npz",
+      "source_sha256": "5a4e8490b8532ed185b7a2a9d9cb2b33c35e8aab049211195af425383d917dae",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/exp01_main/predictions/joint_without_share_seed42.npz": {
+      "source": "experiments/exp01_main/predictions/joint_without_share_seed42.npz",
+      "source_sha256": "2f578b3ade8db7abf94c4ae5a3eb1bd17e545e1fbc55f2929a7dfcfd4ab7bd5f",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/exp01_main/predictions/svm_seed42.npz": {
+      "source": "experiments/exp01_main/predictions/svm_seed42.npz",
+      "source_sha256": "90da7ffd467b0d318c373c8d3e99b06f30371b3161259fe4f84ed52eff694c75",
+      "portable_metadata_rewrite": false
+    },
+    "experiments/exp01_main/predictions/lstm_raw_seed42.npz": {
+      "source": "experiments/exp01_main/predictions/lstm_raw_seed42.npz",
+      "source_sha256": "ba06fd0b01375dc73ce3ff6dc622d69aa372fbeb3db97045ad8d4d2853d8ea8c",
+      "portable_metadata_rewrite": false
+    },
+    "preprocessing/vncorenlp_assets.json": {
+      "source": "experiments/exp01b_sota/cache/vncorenlp/assets.json",
+      "source_sha256": "35d11bb9cc16c29929cfc2c446f6f38806094b049916347a58920b072991e1a6",
+      "portable_metadata_rewrite": false
+    },
+    "kaggle_support.py": {
+      "source": "kaggle/kaggle_support.py",
+      "source_sha256": "24375df42ebef03f02cf893e4cf0073df8db496289d2b763e16802ecb2d4fabb",
+      "portable_metadata_rewrite": false
+    },
+    "requirements-kaggle.txt": {
+      "source": "kaggle/requirements-kaggle.txt",
+      "source_sha256": "427c61ebe0fb20ae79d6f5cd503368ae72dc59162d438e4ea663ec954d72ebd0",
+      "portable_metadata_rewrite": false
+    },
+    "README_KAGGLE.md": {
+      "source": "kaggle/README.md",
+      "source_sha256": "70197194a340a8d9fc1a49f32a351fcf19d8b24b014828adfb156284cf73c2d7",
+      "portable_metadata_rewrite": false
+    },
+    "import_results.py": {
+      "source": "kaggle/import_results.py",
+      "source_sha256": "d9da6b7a79af3bc18bb7cfc28ffd75d506d1b39dabbb96dfd2ce5c84d4edbbef",
+      "portable_metadata_rewrite": false
+    },
+    "notebooks/train_bamibert.ipynb": {
+      "source": "kaggle/train_bamibert.ipynb",
+      "source_sha256": "ee6f7296f3006d44588b1e3366053e6f957fae756c45dee760e0d667c0244f67",
+      "portable_metadata_rewrite": false
+    },
+    "notebooks/train_phobert.ipynb": {
+      "source": "kaggle/train_phobert.ipynb",
+      "source_sha256": "f48e2e9038935d415c0531ff668088689097011499602906b0b42f1f27118b1e",
+      "portable_metadata_rewrite": false
+    },
+    "notebooks/train_cafebert.ipynb": {
+      "source": "kaggle/train_cafebert.ipynb",
+      "source_sha256": "056720552789358561d015bdab4251c192360de7830aa60094402d2762420937",
+      "portable_metadata_rewrite": false
+    },
+    "notebooks/train_goibert.ipynb": {
+      "source": "kaggle/train_goibert.ipynb",
+      "source_sha256": "3fa931767ff27c8cdc1f06a4845507f22410a75d0df91e1f1385a4f2621767a2",
+      "portable_metadata_rewrite": false
+    }
+  },
+  "helper_extraction": "Training helpers/constants use exact existing definitions; unused UI/legacy imports removed only in the generated package.",
+  "changes": {
+    "training": "CUDA FP16 AMP + GradScaler; FP32 Dev/final evaluation; dynamic padding; configurable spawn workers; full encoder fine-tuning",
+    "defaults": "Effective batch 16, epochs 5, LR 2e-5, length 128, seed 42, Dev pair micro F1 selection",
+    "dataset": "Identical Train/derived Dev/frozen Test bytes and Test IDs; official Dev NOT substituted"
+  }
+}

@@ -63,6 +63,8 @@ class TransformerPredictor:
     def predict(self, texts, batch_size, use_cache=True):
         acd = []
         sc = []
+        aspect_logits = []
+        sentiment_logits = []
         with torch.inference_mode():
             for start in range(0, len(texts), batch_size):
                 encoded = self.inputs(texts[start : start + batch_size], use_cache)
@@ -71,9 +73,13 @@ class TransformerPredictor:
                 )
                 acd.append(out["aspect_logits"].sigmoid().cpu().numpy())
                 sc.append(out["sentiment_logits"].softmax(-1).cpu().numpy())
+                aspect_logits.append(out["aspect_logits"].float().cpu().numpy())
+                sentiment_logits.append(out["sentiment_logits"].float().cpu().numpy())
         probabilities = np.concatenate(sc)
         return dict(
             aspect_scores=np.concatenate(acd),
             raw_sentiments=probabilities.argmax(-1),
             sentiment_scores=probabilities,
+            aspect_logits=np.concatenate(aspect_logits),
+            sentiment_logits=np.concatenate(sentiment_logits),
         )

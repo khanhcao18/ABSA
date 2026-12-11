@@ -201,9 +201,11 @@ def test_real_tiny_training_checkpoint_reload_and_partial_accumulation(tiny_trai
     assert np.isfinite(output["aspect_scores"]).all()
 
 
+@pytest.mark.parametrize("padding,workers", [(False, 0), (True, 0), (True, 2)])
 def test_interrupted_epoch_resume_matches_uninterrupted_weights(
-    tiny_training, tmp_path, monkeypatch
+    tiny_training, tmp_path, monkeypatch, padding, workers
 ):
+    tiny_training = dict(tiny_training, dynamic_padding=padding, num_workers=workers)
     full = tmp_path / "full"
     engine.train(dict(tiny_training, output=str(full)))
     original = engine.development
@@ -331,3 +333,78 @@ def test_segmenter_instances_share_jvm_and_round_trip_emojis(tmp_path, monkeypat
     assert first.process([text], use_cache=False) == [text]
     assert second.process([text], use_cache=False) == [text]
     assert len(starts) == 1 and Path.cwd() == before
+
+
+def test_dynamic_padding_preserves_model_outputs_and_targets():
+    from transformer_absa.data import dynamic_collate
+
+    model = TransformerABSA(tiny_encoder(), dropout=0).eval()
+    ids = torch.tensor([[2, 5, 3, 0, 0, 0], [2, 6, 7, 3, 0, 0]])
+    mask = (ids != 0).long()
+    aspects = torch.zeros(2, 10)
+    sentiments = torch.full((2, 10), -1)
+    aspects[0, 0] = 1
+    sentiments[0, 0] = 2
+    trimmed = dynamic_collate(list(zip(ids, mask, aspects, sentiments)))
+    assert trimmed[0].shape == (2, 4)
+    assert torch.equal(trimmed[2], aspects) and torch.equal(trimmed[3], sentiments)
+    with torch.inference_mode():
+        fixed = model(ids, mask, aspects, sentiments)
+        dynamic = model(*trimmed)
+    for key in ["aspect_logits", "sentiment_logits", "aspect_loss", "sentiment_loss"]:
+        assert torch.allclose(fixed[key], dynamic[key], atol=1e-6)
+
+
+def test_fp16_does_not_silently_fall_back_to_cpu(tiny_training, tmp_path):
+    with pytest.raises(ValueError, match="FP16 AMP requires CUDA"):
+        engine.train(dict(tiny_training, precision="fp16", output=str(tmp_path / "fp16")))
+
+
+def test_multiple_gpu_launch_is_explicitly_rejected(tiny_training, tmp_path, monkeypatch):
+    monkeypatch.setenv("WORLD_SIZE", "2")
+    with pytest.raises(ValueError, match="single-GPU"):
+        engine.train(dict(tiny_training, output=str(tmp_path / "ddp")))
+
+
+def test_drive_checkpoint_pair_interruption_resumes_exact_weights(
+    tiny_training, tmp_path, monkeypatch
+):
+    # Force two best selections in this temporary unit fixture only, to exercise
+    # interruption between best publication and last publication deterministically.
+    original_development = engine.development
+    validations = 0
+
+    def ranked_fixture(*args, **kwargs):
+        nonlocal validations
+        validations += 1
+        value = original_development(*args, **kwargs)
+        value["metrics"]["pair_micro_f1"] = validations / 100
+        return value
+
+    monkeypatch.setattr(engine, "development", ranked_fixture)
+    config = dict(tiny_training, preserve_resume_pair=True)
+    full = tmp_path / "full"
+    engine.train(dict(config, output=str(full)))
+    validations = 0
+    interrupted = tmp_path / "interrupted"
+    original_save = engine.save_atomic
+
+    def fail_last(value, path):
+        if Path(path).name == "last.pt" and value["epoch"] == 2:
+            raise OSError("unit interruption during last checkpoint write")
+        return original_save(value, path)
+
+    with monkeypatch.context() as context:
+        context.setattr(engine, "save_atomic", fail_last)
+        with pytest.raises(OSError, match="unit interruption"):
+            engine.train(dict(config, output=str(interrupted)))
+    assert (interrupted / "previous_best.pt").exists()
+    resumed = tmp_path / "resumed"
+    engine.train(dict(config, output=str(resumed), resume=str(interrupted / "last.pt")))
+    expected = torch.load(full / "last.pt", weights_only=True, map_location="cpu")
+    actual = torch.load(resumed / "last.pt", weights_only=True, map_location="cpu")
+    assert all(
+        torch.equal(value, actual["model_state_dict"][name])
+        for name, value in expected["model_state_dict"].items()
+    )
+    assert not (resumed / "previous_best.pt").exists()

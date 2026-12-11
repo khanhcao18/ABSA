@@ -1,0 +1,149 @@
+{
+  "model_name": "phobert",
+  "pretrained_model": "vinai/phobert-base-v2",
+  "revision": "86cd7fd4c148980922ac11a2cf5e257f2ba639e1",
+  "train": "experiments/splits/derived_seed42/train.csv",
+  "dev": "experiments/splits/derived_seed42/dev.csv",
+  "experiment_a": "experiments/exp01_main",
+  "output": "experiments/exp01b_sota/runs/phobert_seed42_retry",
+  "epochs": 5,
+  "learning_rate": 2e-05,
+  "batch_size": 8,
+  "gradient_accumulation_steps": 2,
+  "max_length": 128,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "sentiment_loss_weight": 1.0,
+  "dropout": 0.1,
+  "clip_norm": 1.0,
+  "seed": 42,
+  "device": "mps",
+  "threads": 1,
+  "patience": 2,
+  "gradient_checkpointing": true,
+  "strict_determinism": false,
+  "allow_large_model": false,
+  "resume": null,
+  "smoke": false,
+  "train_limit": 16,
+  "dev_limit": 8,
+  "quiet": false,
+  "vncorenlp_dir": "experiments/exp01b_sota/cache/vncorenlp",
+  "text_cache": "experiments/exp01b_sota/cache/preprocessed.sqlite",
+  "hf_cache": "experiments/exp01b_sota/cache/huggingface",
+  "actual_device": "mps",
+  "precision": "float32",
+  "training_mode": "full_encoder_fine_tuning",
+  "pooling": "attention-mask mean over non-padding tokens including special tokens",
+  "aspect_order": [
+    "BATTERY",
+    "CAMERA",
+    "DESIGN",
+    "FEATURES",
+    "GENERAL",
+    "PERFORMANCE",
+    "PRICE",
+    "SCREEN",
+    "SER&ACC",
+    "STORAGE"
+  ],
+  "sentiment_mapping": {
+    "Positive": 0,
+    "Negative": 1,
+    "Neutral": 2
+  },
+  "absent": -1,
+  "preprocessing": {
+    "kind": "vncorenlp_wseg",
+    "unicode": "NFC",
+    "case": "preserved",
+    "punctuation": "preserved",
+    "negation": "preserved",
+    "emoji": "protected_grapheme_round_trip_for_pyjnius_unicode",
+    "version": 2,
+    "tool": "py_vncorenlp",
+    "annotators": [
+      "wseg"
+    ],
+    "tone_normalization": "VnCoreNLP official pipeline",
+    "asset_hashes": {
+      "VnCoreNLP-1.2.jar": "9e2811cdbc2ddfc71d04be5dc36e185c88dcd1ad4d5d69e4ff2e1369dccf7793",
+      "models/wordsegmenter/vi-vocab": "0a47c5b55bbce163029d37730a67b9479740388695c29c106c112b815613eaa5",
+      "models/wordsegmenter/wordsegmenter.rdr": "9e62f96bd93e37a24f364238e8d8ae986fa5dad6dbc9f4eae622ab3651b7fa06"
+    }
+  },
+  "preprocessing_signature": "6392ab2ad0201d831c67e36a223e600d83187c8e85777d63fe8bc2818303ed7a",
+  "datasets": {
+    "train": {
+      "path": "/Users/khanhcao/github/deploy-with-gradio/experiments/splits/derived_seed42/train.csv",
+      "sha256": "aa08a56b8b721d01f216902d97d8208a4a4970bc25fc4f2150b585721ce3671c"
+    },
+    "dev": {
+      "path": "/Users/khanhcao/github/deploy-with-gradio/experiments/splits/derived_seed42/dev.csv",
+      "sha256": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d"
+    }
+  },
+  "actual_train_samples": 6813,
+  "actual_dev_samples": 973,
+  "effective_batch_size": 16,
+  "total_parameters": 134438440,
+  "trainable_parameters": 134438440,
+  "hardware": {
+    "device": "mps",
+    "precision": "float32",
+    "machine": "arm64",
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "4.57.6",
+      "numpy": "2.4.6",
+      "scikit-learn": "1.6.0",
+      "sentencepiece": "0.2.1",
+      "py_vncorenlp": "0.1.4"
+    },
+    "memory_total_bytes": 17179869184,
+    "memory_available_bytes": 3120087040,
+    "cpu_threads": 1,
+    "cuda_device": null
+  },
+  "selection_metric": "Dev threshold-optimized pair_micro_f1",
+  "loss_definition": "ACD BCE mean over batch*10; SC CE mean over gold-present positions; total ACD + weight*SC. Accumulation averages actual microbatches (including final partial group).",
+  "experiment_a_protocol_sha256": "71470c1c3ac05136bf16daa5e2d9f0fa8dfca80bd81e3b92b9ca1cfe38c9fcb9",
+  "experiment_a_clean_manifest_sha256": "27033ef0be4180b387819e538d9ab456c14152225eaacf47cf47afd1447e6d84",
+  "optimizer_config": {
+    "name": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "foreach": false,
+    "weight_decay": 0.01
+  },
+  "scheduler_config": {
+    "name": "linear_warmup_decay",
+    "warmup_ratio": 0.1,
+    "total_updates": 2130
+  },
+  "source_hashes": {
+    "transformer_absa/predictor.py": "5c1142dcf51c344e6723a4103b51cdd3e3516cb301618c29155bc211288f0de0",
+    "transformer_absa/audit.py": "32630d5da9f7f81ded35abcaafb9adb472f63b81d708ab8223bcb4e2763ec2d3",
+    "transformer_absa/evaluation.py": "2b469f0a35737c93d3b1b5512bad643f61e8934cbecf164a747bf7389d11aa1d",
+    "transformer_absa/__init__.py": "520c51befd125984cdc25ba69b358d801508f5023a0f0c0f1ba25c0301ca1d04",
+    "transformer_absa/runtime.py": "c4bd91ce94e5ddbfd98a29d19a7e1424c0092dd8561f5b8769963d5ef6973a4b",
+    "transformer_absa/model.py": "c899e39f7a504ab1f10272ffbf6d5813f185b5b85e06bbd3fa9ab74525872405",
+    "transformer_absa/engine.py": "7314dc7828cc37b3df377e0a435071177bf054a727ce18f408eed3fd66742b46",
+    "transformer_absa/common.py": "b54dab9e846752ccb76e7e361447b4db112632dae6686a30f410d8fef0dc9656",
+    "transformer_absa/preprocessing.py": "bc7175a8ca7fd79c75a8cac5960e7f587d84ea4627fc212da7d2c0b608e82aba",
+    "transformer_absa/data.py": "16ae8260b57a429a1b3063bc6b572a2c130a9961fb09b1edc3d9becffc91e74c",
+    "train_transformer.py": "4e204a71de3eab58f6feb13b815f6606373970ee839d52e390dfc50300498b24",
+    "experiment01/metrics.py": "dcbce38c3018bc866c4cb3bcc103b2d885606ed1e469f3f32a33e1ec29b81a58"
+  },
+  "tokenizer_hashes": {
+    "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+    "added_tokens.json": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+    "tokenizer_config.json": "1ab8f3d8190e83c58f68a33888cb62e8e535e99c33383f4c4e0e8531abb08051",
+    "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+    "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+  }
+}

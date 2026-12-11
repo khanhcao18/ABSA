@@ -3,6 +3,7 @@
 import csv
 import json
 import math
+import os
 import random
 import shutil
 from pathlib import Path
@@ -10,7 +11,7 @@ from time import perf_counter
 
 import numpy as np
 import torch
-from torch.utils.data import DataLoader, Subset
+from torch.utils.data import DataLoader, RandomSampler, Subset
 from tqdm.auto import tqdm
 from transformers import AutoTokenizer, get_linear_schedule_with_warmup
 
@@ -20,7 +21,7 @@ from m_ml import ASPECTS
 from training.data import read_split, sha256
 from training.models import choose_device, seed_everything
 from transformer_absa.common import MODELS, fresh_directory, write_csv, write_json
-from transformer_absa.data import encode, overlap_positions
+from transformer_absa.data import dynamic_collate, encode, overlap_positions
 from transformer_absa.model import TransformerABSA
 from transformer_absa.preprocessing import TextProcessor
 from transformer_absa.runtime import hardware, memory, synchronize
@@ -43,6 +44,27 @@ def save_atomic(value, path):
     temporary = path.with_suffix(".tmp")
     torch.save(value, temporary)
     temporary.replace(path)
+
+
+def resume_best_files(source, best_epoch):
+    """Find the best paired with committed last.pt after an interrupted epoch save."""
+    source = Path(source)
+    for stem in ("best", "previous_best"):
+        checkpoint = source / (stem + ".pt")
+        if not checkpoint.exists():
+            continue
+        for metadata in (source / (stem + ".json"), source / "best.json"):
+            try:
+                epoch = json.loads(metadata.read_text())["epoch"]
+            except (OSError, ValueError, KeyError):
+                continue
+            if epoch == best_epoch:
+                saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
+                if saved["epoch"] == best_epoch:
+                    return checkpoint, metadata, saved
+                del saved
+                break
+    raise ValueError("Resume sibling best checkpoint does not match last checkpoint provenance")
 
 
 def rng_state(generator, device):
@@ -127,24 +149,38 @@ def train(config):
     started = perf_counter()
     try:
         return _train(config, output, completed, started)
-    except Exception as exc:
+    except (Exception, KeyboardInterrupt) as exc:
         write_json(
             output / "status.json",
             dict(
-                status="failed",
+                status="interrupted" if isinstance(exc, KeyboardInterrupt) else "failed",
                 error=f"{type(exc).__name__}: {exc}",
                 completed_epochs=len(completed),
                 test_evaluated=False,
-                recovery="Resume last.pt into a NEW output directory; logs and checkpoints remain intact.",
+                recovery=(
+                    "Resume last.pt into a NEW output directory with the same schedule."
+                    if (output / "last.pt").exists()
+                    else "No completed epoch checkpoint yet. Restart in a NEW directory; existing logs are preserved."
+                ),
             ),
         )
         raise
 
 
 def _train(config, output, history, started):
+    config.setdefault("precision", "fp32")
+    config.setdefault("dynamic_padding", False)
+    config.setdefault("num_workers", 0)
+    if int(os.environ.get("WORLD_SIZE", "1")) != 1:
+        raise ValueError(
+            "This trainer is single-GPU. DDP/torchrun is not implemented; selecting two GPUs does not distribute training."
+        )
     validate_split_identity(config)
     train_frame, dev_frame = read_split(config["train"]), read_split(config["dev"])
     device = choose_device(config["device"])
+    amp_enabled = config["precision"] == "fp16"
+    if amp_enabled and device.type != "cuda":
+        raise ValueError("FP16 AMP requires CUDA; CPU/MPS keep the existing float32 path.")
     torch.set_num_threads(config["threads"])
     seed_everything(config["seed"], config["strict_determinism"] or device.type != "mps")
     if (
@@ -191,6 +227,16 @@ def _train(config, output, history, started):
         if any(original[k] != config[k] for k in keys):
             raise ValueError(
                 "Resume requires identical training schedule/hyperparameters; only output/device/paths may change."
+            )
+        original_precision = (
+            "fp16" if original.get("precision") in ("fp16", "cuda_fp16_amp") else "fp32"
+        )
+        if original_precision != config["precision"] or any(
+            original.get(k, default) != config[k]
+            for k, default in [("dynamic_padding", False), ("num_workers", 0)]
+        ):
+            raise ValueError(
+                "Resume must preserve precision, padding and DataLoader settings; use a new experiment to change them."
             )
         for split in ("train", "dev"):
             if sha256(config[split]) != original["datasets"][split]["sha256"]:
@@ -243,7 +289,13 @@ def _train(config, output, history, started):
         torch.cuda.reset_peak_memory_stats(device)
     config.update(
         actual_device=str(device),
-        precision="float32",
+        precision="cuda_fp16_amp" if amp_enabled else "float32",
+        evaluation_precision="float32",
+        evaluation_padding="fixed_max_length; matches standalone predictor",
+        parameter_precision="float32",
+        dataloader_state_version=resume["config"].get("dataloader_state_version", 1)
+        if resume
+        else 2,
         training_mode="full_encoder_fine_tuning",
         pooling="attention-mask mean over non-padding tokens including special tokens",
         aspect_order=list(ASPECTS),
@@ -297,10 +349,25 @@ def _train(config, output, history, started):
     }
     write_json(output / "config.json", config)
     generator = torch.Generator().manual_seed(config["seed"])
+    loader_options = dict(num_workers=config["num_workers"], pin_memory=device.type == "cuda")
+    if config["dynamic_padding"]:
+        loader_options["collate_fn"] = dynamic_collate
+    if config["num_workers"]:
+        loader_options.update(persistent_workers=True, multiprocessing_context="spawn")
+    # Separate sampling RNG from worker/iterator seeding for epoch-boundary resume.
+    worker_generator = torch.Generator().manual_seed(config["seed"] + 1)
+    legacy_loader = bool(resume and resume["config"].get("dataloader_state_version", 1) == 1)
     train_loader = DataLoader(
-        train_data, batch_size=config["batch_size"], shuffle=True, generator=generator
+        train_data,
+        batch_size=config["batch_size"],
+        sampler=RandomSampler(train_data, generator=generator),
+        generator=generator if legacy_loader else worker_generator,
+        **loader_options,
     )
-    dev_loader = DataLoader(dev_data, batch_size=config["batch_size"], shuffle=False)
+    # Match standalone prediction shapes so Dev threshold boundary scores replay
+    # on the same backend; dynamic padding is a training-only memory optimization.
+    dev_options = {key: value for key, value in loader_options.items() if key != "collate_fn"}
+    dev_loader = DataLoader(dev_data, batch_size=config["batch_size"], shuffle=False, **dev_options)
     accumulation = config["gradient_accumulation_steps"]
     steps_per_epoch = math.ceil(len(train_loader) / accumulation)
     total_steps = steps_per_epoch * config["epochs"]
@@ -313,6 +380,7 @@ def _train(config, output, history, started):
     scheduler = get_linear_schedule_with_warmup(
         optimizer, math.ceil(total_steps * config["warmup_ratio"]), total_steps
     )
+    scaler = torch.amp.GradScaler("cuda", enabled=amp_enabled)
     best_score = -1.0
     best_epoch = 0
     bad_epochs = 0
@@ -321,6 +389,10 @@ def _train(config, output, history, started):
     if resume:
         optimizer.load_state_dict(resume["optimizer_state_dict"])
         scheduler.load_state_dict(resume["scheduler_state_dict"])
+        if amp_enabled:
+            if "scaler_state_dict" not in resume:
+                raise ValueError("FP16 resume checkpoint lacks GradScaler state")
+            scaler.load_state_dict(resume["scaler_state_dict"])
         restore_rng(resume["rng_state"], generator, device)
         first_epoch = resume["epoch"] + 1
         best_score = resume["best_score"]
@@ -328,13 +400,13 @@ def _train(config, output, history, started):
         bad_epochs = resume["bad_epochs"]
         updates = resume["optimizer_updates"]
         history.extend(resume["history"])
-        previous_best = torch.load(source / "best.pt", map_location="cpu", weights_only=True)
+        best_file, best_metadata, previous_best = resume_best_files(source, best_epoch)
         if previous_best["epoch"] != best_epoch:
             raise ValueError(
                 "Resume sibling best checkpoint does not match last checkpoint provenance"
             )
-        shutil.copy2(source / "best.pt", output / "best.pt")
-        shutil.copy2(source / "best.json", output / "best.json")
+        shutil.copy2(best_file, output / "best.pt")
+        shutil.copy2(best_metadata, output / "best.json")
         shutil.copy2(config["resume"], output / "last.pt")
         del previous_best, resume
     sample_parameter = next(p for n, p in model.encoder.named_parameters() if "query.weight" in n)
@@ -348,7 +420,10 @@ def _train(config, output, history, started):
         "sentiment_loss",
         "learning_rate",
         "optimizer_updates",
+        "amp_scale",
+        "amp_skipped_updates",
     ]
+    skipped_updates = 0
     with (output / "batches.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=batch_fields)
         writer.writeheader()
@@ -365,18 +440,29 @@ def _train(config, output, history, started):
                 disable=config["quiet"],
             )
             for index, (ids, mask, gc, gs) in enumerate(progress):
-                out = model(ids.to(device), mask.to(device), gc.to(device), gs.to(device))
-                loss = out["aspect_loss"] + config["sentiment_loss_weight"] * out["sentiment_loss"]
+                with torch.autocast(
+                    device_type=device.type, dtype=torch.float16, enabled=amp_enabled
+                ):
+                    out = model(
+                        ids.to(device, non_blocking=True),
+                        mask.to(device, non_blocking=True),
+                        gc.to(device, non_blocking=True),
+                        gs.to(device, non_blocking=True),
+                    )
+                    loss = (
+                        out["aspect_loss"] + config["sentiment_loss_weight"] * out["sentiment_loss"]
+                    )
                 if not torch.isfinite(loss):
                     raise RuntimeError("Nonfinite training loss")
                 group_start = (index // accumulation) * accumulation
                 actual_group_size = min(accumulation, len(train_loader) - group_start)
-                (loss / actual_group_size).backward()
+                scaler.scale(loss / actual_group_size).backward()
                 if (index + 1) % accumulation == 0 or index + 1 == len(train_loader):
+                    scaler.unscale_(optimizer)
                     grad = torch.nn.utils.clip_grad_norm_(
-                        model.parameters(), config["clip_norm"], error_if_nonfinite=True
+                        model.parameters(), config["clip_norm"], error_if_nonfinite=not amp_enabled
                     )
-                    if not smoke_evidence:
+                    if not smoke_evidence and torch.isfinite(grad):
                         smoke_evidence = dict(
                             acd_shape=list(out["aspect_logits"].shape),
                             sc_shape=list(out["sentiment_logits"].shape),
@@ -385,10 +471,15 @@ def _train(config, output, history, started):
                             losses_finite=True,
                             pretrained_encoder_loaded=True,
                         )
-                    optimizer.step()
-                    scheduler.step()
+                    old_scale = scaler.get_scale()
+                    scaler.step(optimizer)
+                    scaler.update()
+                    if scaler.get_scale() >= old_scale:
+                        scheduler.step()
+                        updates += 1
+                    else:
+                        skipped_updates += 1
                     optimizer.zero_grad(set_to_none=True)
-                    updates += 1
                 n = len(ids)
                 seen += n
                 losses += float(loss.detach()) * n
@@ -403,6 +494,8 @@ def _train(config, output, history, started):
                         sentiment_loss=float(out["sentiment_loss"].detach()),
                         learning_rate=optimizer.param_groups[0]["lr"],
                         optimizer_updates=updates,
+                        amp_scale=scaler.get_scale(),
+                        amp_skipped_updates=skipped_updates,
                     )
                 )
                 progress.set_postfix(
@@ -453,6 +546,9 @@ def _train(config, output, history, started):
                 history=history.copy(),
             )
             if improved:
+                if config.get("preserve_resume_pair") and (output / "best.pt").exists():
+                    (output / "best.pt").replace(output / "previous_best.pt")
+                    (output / "best.json").replace(output / "previous_best.json")
                 save_atomic(checkpoint, output / "best.pt")
                 write_json(
                     output / "best.json",
@@ -463,8 +559,12 @@ def _train(config, output, history, started):
                 optimizer_state_dict=cpu_tree(optimizer.state_dict()),
                 scheduler_state_dict=scheduler.state_dict(),
                 rng_state=rng_state(generator, device),
+                scaler_state_dict=scaler.state_dict(),
             )
             save_atomic(last, output / "last.pt")
+            if config.get("preserve_resume_pair"):
+                for name in ("previous_best.pt", "previous_best.json"):
+                    (output / name).unlink(missing_ok=True)
             write_json(output / "history.json", history)
             write_csv(output / "history.csv", history)
             write_json(

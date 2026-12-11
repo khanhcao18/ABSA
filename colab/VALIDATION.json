@@ -1,0 +1,36 @@
+{
+  "status": "local_validation_passed",
+  "archive": "absa_colab.zip",
+  "bytes": 2632710,
+  "sha256": "9aac6b7d759898d894547e553969231d9148ae7678a560eb06a70bab7cc5d4e7",
+  "tests": "141 passed in 31.29s",
+  "dataset": {
+    "train": 6813,
+    "development": 973,
+    "clean_test": 2217,
+    "preserved_byte_identical": true
+  },
+  "original_1a_runs_verified_files": 69,
+  "original_1a_experiment_verified_files": 103,
+  "checks": [
+    "Four notebook cells compile and have empty outputs",
+    "Independent exported imports without Gradio or local checkout dependencies",
+    "Exact dataset bytes and sample IDs",
+    "Drive path binding/idempotency and no overwrite of previous experiment outputs",
+    "Automatic resume/new attempt and completed run reuse",
+    "Checkpoint interruption between best/last saves resumes identical CPU weights",
+    "FP16 and CUDA flags; effective batch 16; Dev-only selection inherited",
+    "Ruff and diff whitespace checks"
+  ],
+  "checkpoint_interval": "Every completed epoch; unfinished epoch replays; no mid-batch recovery",
+  "colab_gpu_executed": false,
+  "drive_auth_persistence_executed": false,
+  "remote_github_verified": false,
+  "expensive_local_training_executed": false,
+  "committed_or_pushed": false,
+  "remaining": [
+    "Run actual CUDA smoke on Colab",
+    "Authorize Drive and gated HF models",
+    "Check CafeBERT GPU/host RAM and actual Drive quota"
+  ]
+}

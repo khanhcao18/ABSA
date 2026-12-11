@@ -111,6 +111,11 @@ def run(args):
         raw_sentiments=prediction["raw_sentiments"],
         aspect_scores=prediction["aspect_scores"],
         sample_ids=np.asarray(ids),
+        **{
+            key: prediction[key]
+            for key in ("aspect_logits", "sentiment_logits", "sentiment_scores")
+            if prediction.get(key) is not None
+        },
     )
     save_confusions(output / "confusion.json", gc, gs, detected, prediction["raw_sentiments"])
     write_json(

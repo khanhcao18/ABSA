@@ -3,20 +3,26 @@
 import platform
 import resource
 import sys
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 
 import psutil
 import torch
 
 
 def hardware(device):
+    def optional_version(name):
+        try:
+            return version(name)
+        except PackageNotFoundError:
+            return None
+
     return dict(
         device=str(device),
         precision="float32",
         machine=platform.machine(),
         python=platform.python_version(),
         packages={
-            name: version(name)
+            name: optional_version(name)
             for name in [
                 "torch",
                 "transformers",
