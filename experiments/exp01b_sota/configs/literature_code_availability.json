@@ -1,0 +1,29 @@
+[
+  {
+    "file": "configs/paper.json",
+    "url": "https://raw.githubusercontent.com/Nhantran65/GoiBERT/main/configs/paper.json",
+    "status": "retrieved",
+    "bytes": 1715,
+    "cache": "experiments/exp01b_sota/cache/literature_sources/configs_paper.json"
+  },
+  {
+    "file": "src/goibert/metrics.py",
+    "url": "https://raw.githubusercontent.com/Nhantran65/GoiBERT/main/src/goibert/metrics.py",
+    "status": "retrieved",
+    "bytes": 14912,
+    "cache": "experiments/exp01b_sota/cache/literature_sources/src_goibert_metrics.py"
+  },
+  {
+    "file": "src/goibert/data/absa.py",
+    "url": "https://raw.githubusercontent.com/Nhantran65/GoiBERT/main/src/goibert/data/absa.py",
+    "status": "unavailable",
+    "reason": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "src/goibert/finetune.py",
+    "url": "https://raw.githubusercontent.com/Nhantran65/GoiBERT/main/src/goibert/finetune.py",
+    "status": "retrieved",
+    "bytes": 21245,
+    "cache": "experiments/exp01b_sota/cache/literature_sources/src_goibert_finetune.py"
+  }
+]

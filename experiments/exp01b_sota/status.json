@@ -1,0 +1,16 @@
+{
+  "status": "ready_for_manual_full_training",
+  "implemented": true,
+  "smoke_verified": [
+    "phobert",
+    "bamibert"
+  ],
+  "pending_full_training": [
+    "phobert",
+    "bamibert",
+    "cafebert",
+    "goibert_optional"
+  ],
+  "no_old_models_retrained": true,
+  "no_git_commit_or_push": true
+}

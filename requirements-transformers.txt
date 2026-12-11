@@ -1,0 +1,5 @@
+-r requirements-training.txt
+sentencepiece==0.2.1
+py_vncorenlp==0.1.4
+psutil>=6,<8
+protobuf>=4,<7

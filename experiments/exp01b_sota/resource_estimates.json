@@ -1,0 +1,22 @@
+[
+  {
+    "model": "phobert",
+    "measured_smoke_epoch_seconds": 3.2911212909966707,
+    "smoke_train_dev_batches": 5,
+    "assumed_full_train_dev_batches_per_epoch": 974,
+    "assumed_epochs": 5,
+    "rough_linear_training_and_dev_minutes": 53.42586895717929,
+    "not_observed_full_runtime": true,
+    "caveat": "Warmup-heavy tiny-run linear extrapolation; excludes checkpoint I/O/startup and does not control thermal/load effects. Not a promise. Early stopping changes total."
+  },
+  {
+    "model": "bamibert",
+    "measured_smoke_epoch_seconds": 3.077965958043933,
+    "smoke_train_dev_batches": 5,
+    "assumed_full_train_dev_batches_per_epoch": 974,
+    "assumed_epochs": 5,
+    "rough_linear_training_and_dev_minutes": 49.96564738557984,
+    "not_observed_full_runtime": true,
+    "caveat": "Warmup-heavy tiny-run linear extrapolation; excludes checkpoint I/O/startup and does not control thermal/load effects. Not a promise. Early stopping changes total."
+  }
+]

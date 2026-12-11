@@ -1,0 +1,6 @@
+{
+  "bamibert_sha256": "c8c8abe5914f2543bd6a65019b685dacf25ad39da5f01b680b082876e1947627",
+  "phobert_sha256": "7ba09eb4c244a5b3a49ad76d52d129ac085b61f5c6287de7f99508b02be589f9",
+  "verified_against_upstream_lfs": true,
+  "credential_headers_retained": false
+}

@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "smoke": true,
+  "not_benchmark": true,
+  "test_evaluated": false,
+  "reload_device": "cpu",
+  "samples": 4,
+  "shape_and_finiteness_verified": true,
+  "checkpoint_reloaded": true,
+  "same_backend_dev_metrics_match": true,
+  "dev_metrics": {
+    "acd_micro_precision": 0.375,
+    "acd_micro_recall": 0.9230769230769231,
+    "acd_micro_f1": 0.5333333333333333,
+    "acd_macro_f1": 0.44571428571428573,
+    "sc_gold_macro_f1": 0.30718954248366015,
+    "pair_micro_precision": 0.1875,
+    "pair_micro_recall": 0.46153846153846156,
+    "pair_micro_f1": 0.26666666666666666,
+    "review_exact_match_accuracy": 0.0,
+    "gold_pairs": 13,
+    "predicted_pairs": 32,
+    "true_positive_pairs": 6,
+    "unresolved_predicted_pairs": 0
+  },
+  "training_verification": {
+    "acd_shape": [
+      1,
+      10
+    ],
+    "sc_shape": [
+      1,
+      10,
+      3
+    ],
+    "global_gradient_norm": 2.5725739002227783,
+    "encoder_probe_gradient_norm": 0.012752074748277664,
+    "losses_finite": true,
+    "pretrained_encoder_loaded": true,
+    "encoder_probe_weight_max_change": 2.0034611225128174e-05,
+    "nonzero_encoder_gradients": true,
+    "encoder_optimizer_updated": true
+  }
+}

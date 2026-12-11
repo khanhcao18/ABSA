@@ -1,0 +1,72 @@
+model.safetensors: 1/50 verified chunks
+model.safetensors: 2/50 verified chunks
+model.safetensors: 3/50 verified chunks
+model.safetensors: 4/50 verified chunks
+model.safetensors: 5/50 verified chunks
+model.safetensors: 6/50 verified chunks
+model.safetensors: 7/50 verified chunks
+model.safetensors: 8/50 verified chunks
+model.safetensors: 9/50 verified chunks
+model.safetensors: 10/50 verified chunks
+model.safetensors: 11/50 verified chunks
+retry 11 0 curl: (28) Operation timed out after 179379 milliseconds with 3112184 out of 8388608 bytes received
+
+model.safetensors: 12/50 verified chunks
+model.safetensors: 13/50 verified chunks
+model.safetensors: 14/50 verified chunks
+retry 14 0 curl: (28) Operation timed out after 180003 milliseconds with 3069950 out of 8388608 bytes received
+
+retry 15 0 curl: (28) Operation timed out after 179520 milliseconds with 1281603 out of 8388608 bytes received
+
+retry 16 0 curl: (28) Operation timed out after 179552 milliseconds with 1472068 out of 8388608 bytes received
+
+retry 17 0 curl: (28) Operation timed out after 179578 milliseconds with 2179490 out of 8388608 bytes received
+
+retry 18 0 curl: (28) Operation timed out after 179532 milliseconds with 443751 out of 8388608 bytes received
+
+retry 19 0 curl: (28) Operation timed out after 179550 milliseconds with 274167 out of 8388608 bytes received
+
+retry 20 0 curl: (28) Operation timed out after 179559 milliseconds with 8054565 out of 8388608 bytes received
+
+model.safetensors: 15/50 verified chunks
+model.safetensors: 16/50 verified chunks
+model.safetensors: 17/50 verified chunks
+model.safetensors: 18/50 verified chunks
+model.safetensors: 19/50 verified chunks
+model.safetensors: 20/50 verified chunks
+model.safetensors: 21/50 verified chunks
+model.safetensors: 22/50 verified chunks
+model.safetensors: 23/50 verified chunks
+model.safetensors: 24/50 verified chunks
+model.safetensors: 25/50 verified chunks
+model.safetensors: 26/50 verified chunks
+model.safetensors: 27/50 verified chunks
+model.safetensors: 28/50 verified chunks
+model.safetensors: 29/50 verified chunks
+model.safetensors: 30/50 verified chunks
+model.safetensors: 31/50 verified chunks
+model.safetensors: 32/50 verified chunks
+model.safetensors: 33/50 verified chunks
+model.safetensors: 34/50 verified chunks
+model.safetensors: 35/50 verified chunks
+model.safetensors: 36/50 verified chunks
+model.safetensors: 37/50 verified chunks
+model.safetensors: 38/50 verified chunks
+model.safetensors: 39/50 verified chunks
+model.safetensors: 40/50 verified chunks
+model.safetensors: 41/50 verified chunks
+model.safetensors: 42/50 verified chunks
+model.safetensors: 43/50 verified chunks
+model.safetensors: 44/50 verified chunks
+model.safetensors: 45/50 verified chunks
+model.safetensors: 46/50 verified chunks
+model.safetensors: 47/50 verified chunks
+model.safetensors: 48/50 verified chunks
+model.safetensors: 49/50 verified chunks
+model.safetensors: 50/50 verified chunks
+SHA256 c8c8abe5914f2543bd6a65019b685dacf25ad39da5f01b680b082876e1947627 size 411998936
+Traceback (most recent call last):
+  File "/tmp/ranged_download_exp01b.py", line 26, in <module>
+    if expected!='-' and hash!=expected:raise ValueError('Upstream checksum mismatch; assembled file preserved for inspection')
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Upstream checksum mismatch; assembled file preserved for inspection

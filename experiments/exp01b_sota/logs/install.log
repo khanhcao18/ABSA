@@ -1,0 +1,112 @@
+Requirement already satisfied: gradio==6.17.3 in ./.venv/lib/python3.11/site-packages (from -r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (6.17.3)
+Requirement already satisfied: torch<3,>=2.6 in ./.venv/lib/python3.11/site-packages (from -r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 2)) (2.15.0)
+Requirement already satisfied: transformers<5,>=4.56 in ./.venv/lib/python3.11/site-packages (from -r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 3)) (4.57.6)
+Requirement already satisfied: pyvi<0.2,>=0.1.1 in ./.venv/lib/python3.11/site-packages (from -r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 4)) (0.1.1)
+Requirement already satisfied: numpy<3,>=1.26 in ./.venv/lib/python3.11/site-packages (from -r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 5)) (2.4.6)
+Requirement already satisfied: pandas<3,>=2.2 in ./.venv/lib/python3.11/site-packages (from -r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 6)) (2.3.3)
+Requirement already satisfied: scikit-learn==1.6.0 in ./.venv/lib/python3.11/site-packages (from -r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 7)) (1.6.0)
+Requirement already satisfied: plotly<7,>=5.24 in ./.venv/lib/python3.11/site-packages (from -r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 8)) (6.9.0)
+Requirement already satisfied: matplotlib<4,>=3.9 in ./.venv/lib/python3.11/site-packages (from -r /Users/khanhcao/github/deploy-with-gradio/requirements-training.txt (line 2)) (3.11.2)
+Requirement already satisfied: tqdm<5,>=4.66 in ./.venv/lib/python3.11/site-packages (from -r /Users/khanhcao/github/deploy-with-gradio/requirements-training.txt (line 3)) (4.70.1)
+Collecting sentencepiece<0.3,>=0.2 (from -r requirements-transformers.txt (line 2))
+  Downloading sentencepiece-0.2.3-cp311-cp311-macosx_11_0_arm64.whl.metadata (34 kB)
+Collecting py_vncorenlp==0.1.4 (from -r requirements-transformers.txt (line 3))
+  Downloading py_vncorenlp-0.1.4.tar.gz (3.9 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting psutil<8,>=6 (from -r requirements-transformers.txt (line 4))
+  Downloading psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl.metadata (22 kB)
+Requirement already satisfied: anyio<5.0,>=3.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (4.16.0)
+Requirement already satisfied: brotli>=1.1.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (1.2.1)
+Requirement already satisfied: fastapi<1.0,>=0.115.2 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.166.0)
+Requirement already satisfied: gradio-client==2.5.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (2.5.0)
+Requirement already satisfied: groovy~=0.1 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.1.2)
+Requirement already satisfied: hf-gradio<1.0,>=0.4.1 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.4.1)
+Requirement already satisfied: httpx<1.0,>=0.24.1 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.29.0)
+Requirement already satisfied: huggingface-hub<2.0,>=0.33.5 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.36.2)
+Requirement already satisfied: jinja2<4.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe<4.0,>=2.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (3.0.4)
+Requirement already satisfied: orjson~=3.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (3.13.0)
+Requirement already satisfied: packaging in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (26.4)
+Requirement already satisfied: pillow<13.0,>=8.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (12.3.0)
+Requirement already satisfied: pydantic<=3.0,>=2.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (2.14.4)
+Requirement already satisfied: pydub<1.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.25.1)
+Requirement already satisfied: python-multipart<1.0,>=0.0.18 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.0.34)
+Requirement already satisfied: pytz>=2017.2 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (2026.6)
+Requirement already satisfied: pyyaml<7.0,>=5.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (6.0.4)
+Requirement already satisfied: safehttpx<0.2.0,>=0.1.7 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.1.7)
+Requirement already satisfied: semantic-version~=2.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (2.10.0)
+Requirement already satisfied: starlette<2.0,>=1.0.1 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (1.10.0)
+Requirement already satisfied: tomlkit<0.15.0,>=0.12.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.14.0)
+Requirement already satisfied: typer<1.0,>=0.12 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.29.3)
+Requirement already satisfied: typing-extensions~=4.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (4.16.0)
+Requirement already satisfied: uvicorn>=0.14.0 in ./.venv/lib/python3.11/site-packages (from gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.56.0)
+Requirement already satisfied: scipy>=1.6.0 in ./.venv/lib/python3.11/site-packages (from scikit-learn==1.6.0->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 7)) (1.17.1)
+Requirement already satisfied: joblib>=1.2.0 in ./.venv/lib/python3.11/site-packages (from scikit-learn==1.6.0->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 7)) (1.6.0)
+Requirement already satisfied: threadpoolctl>=3.1.0 in ./.venv/lib/python3.11/site-packages (from scikit-learn==1.6.0->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 7)) (3.8.0)
+Collecting pyjnius (from py_vncorenlp==0.1.4->-r requirements-transformers.txt (line 3))
+  Downloading pyjnius-1.9.0-cp311-cp311-macosx_10_9_universal2.whl.metadata (13 kB)
+Requirement already satisfied: fsspec in ./.venv/lib/python3.11/site-packages (from gradio-client==2.5.0->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (2026.9.0)
+Requirement already satisfied: filelock in ./.venv/lib/python3.11/site-packages (from torch<3,>=2.6->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 2)) (4.4.2)
+Requirement already satisfied: setuptools>=77.0.3 in ./.venv/lib/python3.11/site-packages (from torch<3,>=2.6->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 2)) (84.2.1)
+Requirement already satisfied: sympy>=1.13.3 in ./.venv/lib/python3.11/site-packages (from torch<3,>=2.6->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 2)) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in ./.venv/lib/python3.11/site-packages (from torch<3,>=2.6->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 2)) (3.6.1)
+Requirement already satisfied: regex!=2019.12.17 in ./.venv/lib/python3.11/site-packages (from transformers<5,>=4.56->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 3)) (2026.12.8)
+Requirement already satisfied: requests in ./.venv/lib/python3.11/site-packages (from transformers<5,>=4.56->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 3)) (2.34.2)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in ./.venv/lib/python3.11/site-packages (from transformers<5,>=4.56->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 3)) (0.22.2)
+Requirement already satisfied: safetensors>=0.4.3 in ./.venv/lib/python3.11/site-packages (from transformers<5,>=4.56->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 3)) (0.8.0)
+Requirement already satisfied: sklearn-crfsuite in ./.venv/lib/python3.11/site-packages (from pyvi<0.2,>=0.1.1->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 4)) (0.5.0)
+Requirement already satisfied: python-dateutil>=2.8.2 in ./.venv/lib/python3.11/site-packages (from pandas<3,>=2.2->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 6)) (4.0.0)
+Requirement already satisfied: tzdata>=2022.7 in ./.venv/lib/python3.11/site-packages (from pandas<3,>=2.2->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 6)) (2026.6)
+Requirement already satisfied: narwhals>=1.15.1 in ./.venv/lib/python3.11/site-packages (from plotly<7,>=5.24->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 8)) (2.31.0)
+Requirement already satisfied: contourpy>=1.0.1 in ./.venv/lib/python3.11/site-packages (from matplotlib<4,>=3.9->-r /Users/khanhcao/github/deploy-with-gradio/requirements-training.txt (line 2)) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in ./.venv/lib/python3.11/site-packages (from matplotlib<4,>=3.9->-r /Users/khanhcao/github/deploy-with-gradio/requirements-training.txt (line 2)) (0.12.1)
+Requirement already satisfied: fonttools>=4.28.2 in ./.venv/lib/python3.11/site-packages (from matplotlib<4,>=3.9->-r /Users/khanhcao/github/deploy-with-gradio/requirements-training.txt (line 2)) (4.69.1)
+Requirement already satisfied: kiwisolver>=1.3.1 in ./.venv/lib/python3.11/site-packages (from matplotlib<4,>=3.9->-r /Users/khanhcao/github/deploy-with-gradio/requirements-training.txt (line 2)) (1.5.1)
+Requirement already satisfied: pyparsing>=3 in ./.venv/lib/python3.11/site-packages (from matplotlib<4,>=3.9->-r /Users/khanhcao/github/deploy-with-gradio/requirements-training.txt (line 2)) (3.3.3)
+Requirement already satisfied: idna>=2.8 in ./.venv/lib/python3.11/site-packages (from anyio<5.0,>=3.0->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (3.21)
+Requirement already satisfied: typing-inspection>=0.4.2 in ./.venv/lib/python3.11/site-packages (from fastapi<1.0,>=0.115.2->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.4.5)
+Requirement already satisfied: annotated-doc>=0.0.2 in ./.venv/lib/python3.11/site-packages (from fastapi<1.0,>=0.115.2->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.0.7)
+Requirement already satisfied: opentelemetry-api>=1.44.0 in ./.venv/lib/python3.11/site-packages (from fastapi<1.0,>=0.115.2->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (1.46.1)
+Requirement already satisfied: certifi in ./.venv/lib/python3.11/site-packages (from httpx<1.0,>=0.24.1->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (2026.11.20)
+Requirement already satisfied: httpcore==1.* in ./.venv/lib/python3.11/site-packages (from httpx<1.0,>=0.24.1->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (1.0.9)
+Requirement already satisfied: h11>=0.16 in ./.venv/lib/python3.11/site-packages (from httpcore==1.*->httpx<1.0,>=0.24.1->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.16.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in ./.venv/lib/python3.11/site-packages (from huggingface-hub<2.0,>=0.33.5->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (1.8.2)
+Requirement already satisfied: annotated-types>=0.6.0 in ./.venv/lib/python3.11/site-packages (from pydantic<=3.0,>=2.0->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.5 in ./.venv/lib/python3.11/site-packages (from pydantic<=3.0,>=2.0->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (2.50.5)
+Requirement already satisfied: shellingham>=1.3.0 in ./.venv/lib/python3.11/site-packages (from typer<1.0,>=0.12->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (1.5.4)
+Requirement already satisfied: rich>=13.8.0 in ./.venv/lib/python3.11/site-packages (from typer<1.0,>=0.12->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (15.0.0)
+Requirement already satisfied: cloudpickle>=3.0 in ./.venv/lib/python3.11/site-packages (from joblib>=1.2.0->scikit-learn==1.6.0->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 7)) (3.1.3)
+Requirement already satisfied: markdown-it-py>=2.2.0 in ./.venv/lib/python3.11/site-packages (from rich>=13.8.0->typer<1.0,>=0.12->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (4.3.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in ./.venv/lib/python3.11/site-packages (from rich>=13.8.0->typer<1.0,>=0.12->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (2.21.0)
+Requirement already satisfied: mdurl~=0.1 in ./.venv/lib/python3.11/site-packages (from markdown-it-py>=2.2.0->rich>=13.8.0->typer<1.0,>=0.12->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (0.1.2)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./.venv/lib/python3.11/site-packages (from sympy>=1.13.3->torch<3,>=2.6->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 2)) (1.3.0)
+Requirement already satisfied: click>=7.0 in ./.venv/lib/python3.11/site-packages (from uvicorn>=0.14.0->gradio==6.17.3->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 1)) (8.5.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./.venv/lib/python3.11/site-packages (from requests->transformers<5,>=4.56->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 3)) (3.5.3)
+Requirement already satisfied: urllib3<3,>=1.26 in ./.venv/lib/python3.11/site-packages (from requests->transformers<5,>=4.56->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 3)) (2.8.0)
+Requirement already satisfied: python-crfsuite>=0.9.7 in ./.venv/lib/python3.11/site-packages (from sklearn-crfsuite->pyvi<0.2,>=0.1.1->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 4)) (0.9.12)
+Requirement already satisfied: tabulate>=0.4.2 in ./.venv/lib/python3.11/site-packages (from sklearn-crfsuite->pyvi<0.2,>=0.1.1->-r /Users/khanhcao/github/deploy-with-gradio/requirements.txt (line 4)) (0.10.0)
+Downloading sentencepiece-0.2.3-cp311-cp311-macosx_11_0_arm64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━╸                          0.5/1.4 MB 49.8 kB/s eta 0:00:19
+WARNING: Connection interrupted while downloading.
+WARNING: Attempting to resume incomplete download (524 kB/1.4 MB, attempt 1)
+Resuming download sentencepiece-0.2.3-cp311-cp311-macosx_11_0_arm64.whl (524 kB/1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 56.6 kB/s  0:00:15
+Downloading psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl (129 kB)
+Downloading pyjnius-1.9.0-cp311-cp311-macosx_10_9_universal2.whl (499 kB)
+Building wheels for collected packages: py_vncorenlp
+  Building wheel for py_vncorenlp (pyproject.toml): started
+  Building wheel for py_vncorenlp (pyproject.toml): finished with status 'done'
+  Created wheel for py_vncorenlp: filename=py_vncorenlp-0.1.4-py3-none-any.whl size=4368 sha256=9b70e92b8c33d98cd2665e114bd823def0fece93f47e7702fa1cb21b32f556dc
+  Stored in directory: /Users/khanhcao/Library/Caches/pip/wheels/6d/2d/d6/158260bfd6820d144535857b80cc112bee5c3aa6d81b6dc049
+Successfully built py_vncorenlp
+Installing collected packages: sentencepiece, pyjnius, psutil, py_vncorenlp
+
+Successfully installed psutil-7.2.2 py_vncorenlp-0.1.4 pyjnius-1.9.0 sentencepiece-0.2.3
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /Users/khanhcao/github/deploy-with-gradio/.venv/bin/python -m pip install --upgrade pip

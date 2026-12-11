@@ -1,0 +1,14 @@
+Auditing tokenizer/preprocessing: phobert
+Auditing tokenizer/preprocessing: bamibert
+Auditing tokenizer/preprocessing: cafebert
+{
+  "manifest": "experiments/exp01b_sota/protocols/exp01a-clean-v1/audit_8d2bb9bb.json",
+  "retained": 2217,
+  "extra_excluded": 0,
+  "audited_models": [
+    "phobert",
+    "bamibert",
+    "cafebert"
+  ],
+  "unavailable": []
+}

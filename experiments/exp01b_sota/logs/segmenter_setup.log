@@ -1,0 +1,3 @@
+Downloading official wseg asset: models/wordsegmenter/vi-vocab
+Downloading official wseg asset: models/wordsegmenter/wordsegmenter.rdr
+Segmenter ready: /Users/khanhcao/github/deploy-with-gradio/experiments/exp01b_sota/cache/vncorenlp

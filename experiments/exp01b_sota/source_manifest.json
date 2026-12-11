@@ -1,0 +1,22 @@
+{
+  "train_transformer.py": "4e204a71de3eab58f6feb13b815f6606373970ee839d52e390dfc50300498b24",
+  "evaluate_transformer.py": "b4f2af513711d16729cebf5ef8ffa1fc84f0942aa39c68a96cf941413f0ef5ba",
+  "audit_transformer_data.py": "dc5387cc8689287d1bec4d6b60ca37938cf963e3d3cc3cf2bc5da3c741320c75",
+  "benchmark_absa_efficiency.py": "ae2c72535f8f4837cf10e807d471457d9b6be85f5c5caf357a09756b33dbd361",
+  "generate_exp01b_report.py": "86eff592a5a2bc9a71c4ffee98ccf50034c3673255c4c90ead0096b454e9afc9",
+  "verify_transformer_smoke.py": "74df9d66995fda4d222683af1d8c59b733d6e3502b0d73496f98bc4f59bc690d",
+  "setup_transformers.py": "cd9bbed171328f1631d74a6b19bcf74cc3fb964cc486c9555631df5f174ea4b6",
+  "requirements-transformers.txt": "c4f7772a2d747f7eb27e5b96e4b0260f7b05727cb3862c92f1670b44ce6cdadd",
+  "scripts/train_transformers_local.sh": "40279a3b3fad96982462e4c79b49b4d9a9880517511e145f26985b5a4f56460a",
+  "tests/test_transformer_absa.py": "14d91976493fbe6622d36ce6eddee4eb9043479cb1ed6570f9dde86c9d5e755a",
+  "transformer_absa/predictor.py": "5c1142dcf51c344e6723a4103b51cdd3e3516cb301618c29155bc211288f0de0",
+  "transformer_absa/audit.py": "32630d5da9f7f81ded35abcaafb9adb472f63b81d708ab8223bcb4e2763ec2d3",
+  "transformer_absa/evaluation.py": "2b469f0a35737c93d3b1b5512bad643f61e8934cbecf164a747bf7389d11aa1d",
+  "transformer_absa/__init__.py": "520c51befd125984cdc25ba69b358d801508f5023a0f0c0f1ba25c0301ca1d04",
+  "transformer_absa/runtime.py": "c4bd91ce94e5ddbfd98a29d19a7e1424c0092dd8561f5b8769963d5ef6973a4b",
+  "transformer_absa/model.py": "c899e39f7a504ab1f10272ffbf6d5813f185b5b85e06bbd3fa9ab74525872405",
+  "transformer_absa/engine.py": "7314dc7828cc37b3df377e0a435071177bf054a727ce18f408eed3fd66742b46",
+  "transformer_absa/common.py": "b54dab9e846752ccb76e7e361447b4db112632dae6686a30f410d8fef0dc9656",
+  "transformer_absa/preprocessing.py": "bc7175a8ca7fd79c75a8cac5960e7f587d84ea4627fc212da7d2c0b608e82aba",
+  "transformer_absa/data.py": "16ae8260b57a429a1b3063bc6b572a2c130a9961fb09b1edc3d9becffc91e74c"
+}

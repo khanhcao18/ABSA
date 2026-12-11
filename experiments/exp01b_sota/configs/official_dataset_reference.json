@@ -1,0 +1,61 @@
+{
+  "source": "https://raw.githubusercontent.com/LuongPhan/UIT-ViSFD/main/UIT-ViSFD.zip",
+  "archive_sha256": "d3c068814d23b11473c6bf774a81ffe1916b304501ac10e0c99fcd15f11a16a8",
+  "files": [
+    {
+      "member": "Dev.csv",
+      "cached_reference": "experiments/exp01b_sota/cache/official_dataset_reference/Dev.csv",
+      "rows": 1112,
+      "sha256": "ab29bf9e7a2002013e8670c110685a1ea14eda3f87a575f01e9ccb4dd4d9da51",
+      "byte_identical_to_active_source": false
+    },
+    {
+      "member": "Test.csv",
+      "cached_reference": "experiments/exp01b_sota/cache/official_dataset_reference/Test.csv",
+      "rows": 2224,
+      "sha256": "a30901f08b907f2a9df094626dbe96dcdfb01845fa7d152408aff20bc9785bd9",
+      "byte_identical_to_active_source": false,
+      "same_ordered_comments": true,
+      "same_ordered_labels": true,
+      "official_columns": [
+        "index",
+        "comment",
+        "n_star",
+        "date_time",
+        "label"
+      ],
+      "active_columns": [
+        "index",
+        "comment",
+        "n_star",
+        "date_time",
+        "label"
+      ]
+    },
+    {
+      "member": "Train.csv",
+      "cached_reference": "experiments/exp01b_sota/cache/official_dataset_reference/Train.csv",
+      "rows": 7786,
+      "sha256": "cd4426cfffdf574e2a46513692ddb0d343334fb4409b7850318dba479878eb7b",
+      "byte_identical_to_active_source": false,
+      "same_ordered_comments": true,
+      "same_ordered_labels": true,
+      "official_columns": [
+        "index",
+        "comment",
+        "n_star",
+        "date_time",
+        "label"
+      ],
+      "active_columns": [
+        "index",
+        "comment",
+        "n_star",
+        "date_time",
+        "label"
+      ]
+    }
+  ],
+  "note": "Reference only. Active Experiment 1A/1B Train/derived Dev/common Test and old artifacts are not modified or replaced.",
+  "all_reference_hashes_match_literature_manifest": true
+}

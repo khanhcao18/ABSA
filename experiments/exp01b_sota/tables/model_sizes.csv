@@ -1,0 +1,8 @@
+model,checkpoint_size_bytes,total_parameters,measurement
+LSTM Raw,39363707,9834310,Full-run checkpoint
+LSTM + Attention,78307427,19570088,Full-run checkpoint
+Joint Model Share,41321326,10321381,Full-run checkpoint
+Joint Model w/o Share,41680442,10408960,Full-run checkpoint
+SVM,26755776,,Full-run checkpoint
+phobert,537813120,134438440,Actual full-width smoke architecture; not trained benchmark
+bamibert,409623936,102391336,Actual full-width smoke architecture; not trained benchmark

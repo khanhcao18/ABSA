@@ -1,0 +1,18 @@
+{
+  "acd_shape": [
+    8,
+    10
+  ],
+  "sc_shape": [
+    8,
+    10,
+    3
+  ],
+  "global_gradient_norm": 2.7515816688537598,
+  "encoder_probe_gradient_norm": 0.034677065908908844,
+  "losses_finite": true,
+  "pretrained_encoder_loaded": true,
+  "encoder_probe_weight_max_change": 2.0034611225128174e-05,
+  "nonzero_encoder_gradients": true,
+  "encoder_optimizer_updated": true
+}

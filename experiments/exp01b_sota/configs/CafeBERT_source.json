@@ -1,0 +1,90 @@
+{
+  "id": "uitnlp/CafeBERT",
+  "revision": "af76fcf2a04096b2b54b348a3e4eb48253c93c5d",
+  "gated": false,
+  "card": {
+    "language": [
+      "vi"
+    ],
+    "license": "apache-2.0",
+    "tags": [
+      "Vietnamese Question Answering",
+      "Vietnamese Reading Comprehension",
+      "Vietnamese Language Understanding",
+      "Vietnamese Natural Language Inference"
+    ],
+    "widget": [
+      {
+        "text": "Thủ đô của nước Việt Nam là <mask> Nội.",
+        "example_title": "Example 1"
+      },
+      {
+        "text": "Cà phê được trồng nhiều ở khu vực Tây <mask> của Việt Nam.",
+        "example_title": "Example 2"
+      }
+    ]
+  },
+  "files": [
+    {
+      "name": ".gitattributes",
+      "size": 1477
+    },
+    {
+      "name": "README.md",
+      "size": 3931
+    },
+    {
+      "name": "config.json",
+      "size": 728
+    },
+    {
+      "name": "model.safetensors",
+      "size": 2240622952
+    },
+    {
+      "name": "pytorch_model.bin",
+      "size": 2240704761
+    },
+    {
+      "name": "sentencepiece.bpe.model",
+      "size": 5069051
+    },
+    {
+      "name": "special_tokens_map.json",
+      "size": 280
+    },
+    {
+      "name": "tokenizer_config.json",
+      "size": 496
+    }
+  ],
+  "encoder_config": {
+    "_name_or_path": "ThuanPhong/vlue-finetuned-vietnamese",
+    "architectures": [
+      "XLMRobertaForMaskedLM"
+    ],
+    "attention_probs_dropout_prob": 0.1,
+    "bos_token_id": 0,
+    "classifier_dropout": null,
+    "eos_token_id": 2,
+    "hidden_act": "gelu",
+    "hidden_dropout_prob": 0.1,
+    "hidden_size": 1024,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "layer_norm_eps": 1e-05,
+    "max_position_embeddings": 514,
+    "model_type": "xlm-roberta",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 24,
+    "output_past": true,
+    "pad_token_id": 1,
+    "position_embedding_type": "absolute",
+    "torch_dtype": "float32",
+    "transformers_version": "4.26.0",
+    "type_vocab_size": 1,
+    "use_cache": true,
+    "vocab_size": 250002
+  },
+  "availability_verified": "Tokenizer/config verified; encoder intentionally not downloaded"
+}

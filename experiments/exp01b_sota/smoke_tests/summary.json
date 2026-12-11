@@ -1,0 +1,162 @@
+[
+  {
+    "run": "bamibert_mps",
+    "model": "bamibert",
+    "status": "complete",
+    "train": 4,
+    "dev": 4,
+    "batch_size": 1,
+    "max_length": 64,
+    "epochs": 1,
+    "optimizer_updates": 2,
+    "trainable_parameters": 102391336,
+    "total_parameters": 102391336,
+    "training_seconds": 8.271992958616465,
+    "evidence": {
+      "acd_shape": [
+        1,
+        10
+      ],
+      "sc_shape": [
+        1,
+        10,
+        3
+      ],
+      "global_gradient_norm": 6.891328811645508,
+      "encoder_probe_gradient_norm": 0.05402037501335144,
+      "losses_finite": true,
+      "pretrained_encoder_loaded": true,
+      "encoder_probe_weight_max_change": 2.002716064453125e-05,
+      "nonzero_encoder_gradients": true,
+      "encoder_optimizer_updated": true
+    },
+    "reload_verified": true,
+    "resources": {
+      "process_rss_bytes": 593887232,
+      "os_process_peak_rss_bytes": 1523007488,
+      "mps_current_allocated_bytes": 1241287168,
+      "mps_driver_allocated_bytes": 2804662272
+    },
+    "not_benchmark": true
+  },
+  {
+    "run": "bamibert_mps_batch8",
+    "model": "bamibert",
+    "status": "complete",
+    "train": 32,
+    "dev": 8,
+    "batch_size": 8,
+    "max_length": 128,
+    "epochs": 1,
+    "optimizer_updates": 2,
+    "trainable_parameters": 102391336,
+    "total_parameters": 102391336,
+    "training_seconds": 7.8056377079337835,
+    "evidence": {
+      "acd_shape": [
+        8,
+        10
+      ],
+      "sc_shape": [
+        8,
+        10,
+        3
+      ],
+      "global_gradient_norm": 2.7515816688537598,
+      "encoder_probe_gradient_norm": 0.034677065908908844,
+      "losses_finite": true,
+      "pretrained_encoder_loaded": true,
+      "encoder_probe_weight_max_change": 2.0034611225128174e-05,
+      "nonzero_encoder_gradients": true,
+      "encoder_optimizer_updated": true
+    },
+    "reload_verified": true,
+    "resources": {
+      "process_rss_bytes": 594296832,
+      "os_process_peak_rss_bytes": 1511489536,
+      "mps_current_allocated_bytes": 1251773952,
+      "mps_driver_allocated_bytes": 2162982912
+    },
+    "not_benchmark": true
+  },
+  {
+    "run": "phobert_mps",
+    "model": "phobert",
+    "status": "complete",
+    "train": 4,
+    "dev": 4,
+    "batch_size": 1,
+    "max_length": 64,
+    "epochs": 1,
+    "optimizer_updates": 2,
+    "trainable_parameters": 134438440,
+    "total_parameters": 134438440,
+    "training_seconds": 12.638094999827445,
+    "evidence": {
+      "acd_shape": [
+        1,
+        10
+      ],
+      "sc_shape": [
+        1,
+        10,
+        3
+      ],
+      "global_gradient_norm": 2.5725739002227783,
+      "encoder_probe_gradient_norm": 0.012752074748277664,
+      "losses_finite": true,
+      "pretrained_encoder_loaded": true,
+      "encoder_probe_weight_max_change": 2.0034611225128174e-05,
+      "nonzero_encoder_gradients": true,
+      "encoder_optimizer_updated": true
+    },
+    "reload_verified": true,
+    "resources": {
+      "process_rss_bytes": 604323840,
+      "os_process_peak_rss_bytes": 1922646016,
+      "mps_current_allocated_bytes": 1615356416,
+      "mps_driver_allocated_bytes": 3316367360
+    },
+    "not_benchmark": true
+  },
+  {
+    "run": "phobert_mps_batch8",
+    "model": "phobert",
+    "status": "complete",
+    "train": 32,
+    "dev": 8,
+    "batch_size": 8,
+    "max_length": 128,
+    "epochs": 1,
+    "optimizer_updates": 2,
+    "trainable_parameters": 134438440,
+    "total_parameters": 134438440,
+    "training_seconds": 8.870616541709751,
+    "evidence": {
+      "acd_shape": [
+        8,
+        10
+      ],
+      "sc_shape": [
+        8,
+        10,
+        3
+      ],
+      "global_gradient_norm": 1.5077245235443115,
+      "encoder_probe_gradient_norm": 0.00764286145567894,
+      "losses_finite": true,
+      "pretrained_encoder_loaded": true,
+      "encoder_probe_weight_max_change": 2.0042061805725098e-05,
+      "nonzero_encoder_gradients": true,
+      "encoder_optimizer_updated": true
+    },
+    "reload_verified": true,
+    "resources": {
+      "process_rss_bytes": 571703296,
+      "os_process_peak_rss_bytes": 1870561280,
+      "mps_current_allocated_bytes": 1636066816,
+      "mps_driver_allocated_bytes": 3345776640
+    },
+    "not_benchmark": true
+  }
+]

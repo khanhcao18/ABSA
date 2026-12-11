@@ -1,0 +1,63 @@
+{
+  "source": "https://github.com/Nhantran65/GoiBERT",
+  "files": {
+    "src_goibert_metrics.py": {
+      "sha256": "6248547c17f375bc6abd2936632c26106f687a6b8ea867e168624b20f0c9bcff",
+      "bytes": 14912
+    },
+    "src_goibert_finetune.py": {
+      "sha256": "a9be86fa5a0c8d64e2a66f833b8e38b35104d2188925327667262c70396974b2",
+      "bytes": 21245
+    },
+    "src_goibert_modeling.py": {
+      "sha256": "1d5d3faa9ef1010cb76e72aacb3dded2e5b19d82eb791470bda59187a914338f",
+      "bytes": 7313
+    },
+    "data_README.md": {
+      "sha256": "bc802c848abd5c33c10b6588b9aeaed53a850e28931fa2bbf79b9b86f798bed3",
+      "bytes": 1702
+    },
+    "configs_paper.json": {
+      "sha256": "8ca5fa8d2eb933382dd8d1b2db5f0038e98a7e92aeab3dc7f310760c9a5bcfb2",
+      "bytes": 1715
+    },
+    "data_checksums.json": {
+      "sha256": "76cd1ef11b0ce8a82ac9f4c490429eeaf43e08adc8e6f907e7ebc2efe6002881",
+      "bytes": 2706
+    },
+    "src_goibert_data_uit.py": {
+      "sha256": "35364beffc594b8781080f2bbfc856589acca3b0560b2a0c3bb5dae61a837461",
+      "bytes": 25522
+    }
+  },
+  "source_split_counts": {
+    "train": 7786,
+    "dev": 1112,
+    "test": 2224
+  },
+  "source_label_mapping": {
+    "absent": 0,
+    "Positive": 1,
+    "Negative": 2,
+    "Neutral": 3,
+    "OTHERS": 4
+  },
+  "source_acd_aspect_count": 11,
+  "source_pair_aspect_count": 10,
+  "source_model_head": "first token -> dropout -> dense -> tanh -> dropout -> per-slot logits; four-class polarity slots and binary OTHERS",
+  "source_primary_metric": "end-to-end pair_micro_f1",
+  "source_checkpoint_selection": "validation pair_micro_f1",
+  "source_bamibert_visfd": {
+    "epochs": 30,
+    "batch": 32,
+    "micro_batch": 16,
+    "learning_rate": 5e-05,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "our_protocol_differs": true,
+  "reference_archive_manifest": "configs/official_dataset_reference.json"
+}

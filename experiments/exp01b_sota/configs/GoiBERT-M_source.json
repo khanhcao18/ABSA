@@ -1,0 +1,88 @@
+{
+  "id": "TwoheartsTechnologies/GoiBERT-M",
+  "revision": "1e8e44bb764d24ccb0fc830bf9ce3134732286cf",
+  "gated": "auto",
+  "card": {
+    "language": [
+      "vi"
+    ],
+    "library_name": "transformers",
+    "license": "other",
+    "license_name": "goibert-community-model-license-1.0",
+    "license_link": "https://huggingface.co/TwoheartsTechnologies/GoiBERT-M/blob/main/LICENSE",
+    "extra_gated_heading": "Get GoiBERT access instantly",
+    "extra_gated_description": "Complete this short form and accept the license. Access is approved automatically; there is no waiting list.",
+    "extra_gated_button_content": "Accept license and get access",
+    "extra_gated_prompt": "Read the [GoiBERT Community Model License v1.0](https://huggingface.co/TwoheartsTechnologies/GoiBERT-M/blob/7ce357432241a3dafb2531810ec433cfa50bb9ac/LICENSE) and [upstream notices](https://huggingface.co/TwoheartsTechnologies/GoiBERT-M/blob/7ce357432241a3dafb2531810ec433cfa50bb9ac/NOTICE). Research and isolated internal evaluation are royalty-free. Commercial use is royalty-free only while your organization group has fewer than 100 personnel AND fewer than 1,000 customers, as defined in the license. Otherwise, obtain a separate written agreement from nhan@twohearts.vn before commercial use. Automatic file access is not an enterprise commercial license. If acting for an employer or client, identify that organization.\n\nFor this form, N\u00f4m Lab / Twohearts Technologies uses your Hugging Face profile, email and answers to manage model access, licensing and related support, not marketing. We keep records only as needed for these purposes and legal obligations, with access limited to authorized staff. For access, correction or deletion requests, contact hello@nomlab.vn. See the [Twohearts privacy policy](https://twohearts.vn/privacy-policy?lang=en) and [Hugging Face privacy policy](https://huggingface.co/privacy). Form version: 2026-11-19.1.",
+    "extra_gated_fields": {
+      "Company / organization (or Individual)": "text",
+      "Company website / domain (or N/A)": "text",
+      "Intended use": {
+        "type": "select",
+        "options": [
+          "Learning / academic research",
+          "Isolated internal evaluation",
+          "Commercial product / internal operations",
+          "Client work / consulting"
+        ]
+      },
+      "Organization group": {
+        "type": "select",
+        "options": [
+          "Individual - not acting for an employer or client",
+          "Fewer than 100 personnel AND fewer than 1,000 customers",
+          "100+ personnel OR 1,000+ customers",
+          "Not sure yet"
+        ]
+      },
+      "I accept the GoiBERT Community Model License and applicable upstream licenses": "checkbox"
+    }
+  },
+  "files": [
+    {
+      "name": ".gitattributes",
+      "size": 1519
+    },
+    {
+      "name": "LICENSE",
+      "size": 8660
+    },
+    {
+      "name": "NOTICE",
+      "size": 2742
+    },
+    {
+      "name": "README.md",
+      "size": 12228
+    },
+    {
+      "name": "config.json",
+      "size": 632
+    },
+    {
+      "name": "licenses/BSD-3-Clause-Clear.txt",
+      "size": 1682
+    },
+    {
+      "name": "licenses/Qualcomm-RAIL.txt",
+      "size": 8381
+    },
+    {
+      "name": "model.safetensors",
+      "size": 197486112
+    },
+    {
+      "name": "special_tokens_map.json",
+      "size": 965
+    },
+    {
+      "name": "tokenizer.json",
+      "size": 1432630
+    },
+    {
+      "name": "tokenizer_config.json",
+      "size": 1210
+    }
+  ],
+  "config_error": "HTTP Error 401: Unauthorized"
+}

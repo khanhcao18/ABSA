@@ -1,0 +1,19 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 1.8550168871879578,
+    "train_acd_loss": 0.6943000853061676,
+    "train_sc_loss": 1.1607168018817902,
+    "val_loss": 1.6965761631727219,
+    "val_acd_loss": 0.6722695678472519,
+    "val_sc_loss": 1.02430659532547,
+    "val_pair_micro_f1": 0.42857142857142855,
+    "val_acd_micro_f1": 0.5714285714285714,
+    "val_acd_macro_f1": 0.35238095238095235,
+    "val_sc_gold_macro_f1": 0.25396825396825395,
+    "threshold": 0.4898556053638458,
+    "learning_rate": 0.0,
+    "epoch_seconds": 2.991560500115156,
+    "optimizer_updates": 2
+  }
+]

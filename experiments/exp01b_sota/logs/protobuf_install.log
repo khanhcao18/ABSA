@@ -1,0 +1,8 @@
+Collecting protobuf<7,>=4
+  Using cached protobuf-6.33.6-cp39-abi3-macosx_10_9_universal2.whl.metadata (593 bytes)
+Using cached protobuf-6.33.6-cp39-abi3-macosx_10_9_universal2.whl (427 kB)
+Installing collected packages: protobuf
+Successfully installed protobuf-6.33.6
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /Users/khanhcao/github/deploy-with-gradio/.venv/bin/python -m pip install --upgrade pip

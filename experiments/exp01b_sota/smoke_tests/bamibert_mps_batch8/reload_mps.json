@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "smoke": true,
+  "not_benchmark": true,
+  "test_evaluated": false,
+  "reload_device": "mps",
+  "samples": 8,
+  "shape_and_finiteness_verified": true,
+  "checkpoint_reloaded": true,
+  "same_backend_dev_metrics_match": true,
+  "dev_metrics": {
+    "acd_micro_precision": 0.5,
+    "acd_micro_recall": 0.5925925925925926,
+    "acd_micro_f1": 0.5423728813559322,
+    "acd_macro_f1": 0.31510822510822506,
+    "sc_gold_macro_f1": 0.5068965517241378,
+    "pair_micro_precision": 0.28125,
+    "pair_micro_recall": 0.3333333333333333,
+    "pair_micro_f1": 0.3050847457627119,
+    "review_exact_match_accuracy": 0.0,
+    "gold_pairs": 27,
+    "predicted_pairs": 32,
+    "true_positive_pairs": 9,
+    "unresolved_predicted_pairs": 0
+  },
+  "training_verification": {
+    "acd_shape": [
+      8,
+      10
+    ],
+    "sc_shape": [
+      8,
+      10,
+      3
+    ],
+    "global_gradient_norm": 2.7515816688537598,
+    "encoder_probe_gradient_norm": 0.034677065908908844,
+    "losses_finite": true,
+    "pretrained_encoder_loaded": true,
+    "encoder_probe_weight_max_change": 2.0034611225128174e-05,
+    "nonzero_encoder_gradients": true,
+    "encoder_optimizer_updated": true
+  },
+  "actual_dev_prediction_file": "experiments/exp01b_sota/smoke_tests/bamibert_mps_batch8/predictions_dev_mps.jsonl"
+}

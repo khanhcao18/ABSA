@@ -1,0 +1,6 @@
+Measuring CPU inference: experiments/runs/lstm_raw_seed42
+Measuring CPU inference: experiments/runs/lstm_attention_seed42
+Measuring CPU inference: experiments/runs/joint_share_seed42
+Measuring CPU inference: experiments/runs/joint_without_share_seed42
+Measuring CPU inference: experiments/runs/svm_seed42
+Saved experiments/exp01b_sota/metrics/efficiency_cpu_seed42_v1

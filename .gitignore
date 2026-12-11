@@ -13,3 +13,9 @@ experiments/**/epoch_*.pt
 experiments/**/tokenizer/
 experiments/**/ML_Model
 experiments/**/vectorizer_for_ML
+
+# Experiment 1B downloads and large model states
+experiments/exp01b_sota/cache/
+experiments/exp01b_sota/**/model_*.tmp
+experiments/exp01b_sota/**/best.tmp
+experiments/exp01b_sota/**/last.tmp

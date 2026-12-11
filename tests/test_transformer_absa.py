@@ -1,0 +1,333 @@
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+import torch
+from transformers import BertTokenizerFast, RobertaConfig, RobertaModel
+
+from evaluation import targets
+from experiment01.metrics import measure
+from training.data import sha256
+from transformer_absa import engine
+from transformer_absa.data import overlap_positions
+from transformer_absa.model import TransformerABSA
+from transformer_absa.predictor import TransformerPredictor
+from transformer_absa.preprocessing import TextProcessor
+
+
+def tiny_encoder():
+    return RobertaModel(
+        RobertaConfig(
+            vocab_size=24,
+            hidden_size=8,
+            num_hidden_layers=1,
+            num_attention_heads=2,
+            intermediate_size=16,
+            max_position_embeddings=40,
+            pad_token_id=0,
+            bos_token_id=2,
+            eos_token_id=3,
+            attn_implementation="eager",
+        ),
+        add_pooling_layer=False,
+    )
+
+
+def test_shapes_masked_losses_and_nonzero_gradients():
+    torch.manual_seed(42)
+    model = TransformerABSA(tiny_encoder(), dropout=0)
+    ids = torch.tensor([[2, 5, 6, 3, 0], [2, 8, 3, 0, 0]])
+    gc = torch.zeros(2, 10)
+    gs = torch.full((2, 10), -1)
+    gc[0, 0] = 1
+    gs[0, 0] = 2  # Neutral is a valid sentiment, not absence.
+    out = model(ids, (ids != 0).long(), gc, gs)
+    assert out["aspect_logits"].shape == (2, 10)
+    assert out["sentiment_logits"].shape == (2, 10, 3)
+    expected = torch.nn.functional.cross_entropy(
+        out["sentiment_logits"][0, 0].unsqueeze(0), torch.tensor([2])
+    )
+    assert torch.allclose(out["sentiment_loss"], expected)
+    loss = out["aspect_loss"] + out["sentiment_loss"]
+    loss.backward()
+    assert model.encoder.encoder.layer[0].attention.self.query.weight.grad.norm() > 0
+    assert torch.isfinite(loss)
+
+
+def test_no_valid_sentiments_is_differentiable_zero():
+    model = TransformerABSA(tiny_encoder())
+    out = model(
+        torch.tensor([[2, 5, 3]]), torch.ones(1, 3), torch.zeros(1, 10), torch.full((1, 10), -1)
+    )
+    assert out["sentiment_loss"] == 0
+    (out["aspect_loss"] + out["sentiment_loss"]).backward()
+    assert torch.isfinite(model.acd.weight.grad).all()
+
+
+def test_padding_is_excluded_from_mean_pooling():
+    model = TransformerABSA(tiny_encoder(), dropout=0).eval()
+    with torch.no_grad():
+        first = model(torch.tensor([[2, 5, 3]]), torch.ones(1, 3))
+        padded = model(torch.tensor([[2, 5, 3, 0, 0]]), torch.tensor([[1, 1, 1, 0, 0]]))
+    assert torch.allclose(first["aspect_logits"], padded["aspect_logits"], atol=1e-6)
+
+
+def test_raw_preprocessing_keeps_negation_emoji_punctuation_and_case(tmp_path):
+    processor = TextProcessor("raw_nfc", tmp_path / "cache.sqlite")
+    text = "Pin KHÔNG tốt 😡!!!"
+    assert processor.process([text]) == [text]
+    assert processor.process([text], use_cache=False) == [text]
+    with pytest.raises(ValueError):
+        TextProcessor("vncorenlp_wseg", tmp_path / "other.sqlite")
+
+
+def test_new_input_duplicates_detected_without_dropping_rows():
+    assert overlap_positions(["máy tốt"], ["khác chữ"], ["same"], ["same"]) == [0]
+    assert overlap_positions(["máy tốt"], ["MÁY TỐT"], ["x"], ["y"]) == [0]
+
+
+def test_canonical_target_encoding_and_metric_compatibility():
+    gc, gs = targets(["{BATTERY#Neutral};", "{CAMERA#Negative};"])
+    assert gs[0, 0] == 2 and gs[0, 1] == -1
+    result = measure(gc, gs, gc, gs)
+    assert result["pair_micro_f1"] == 1
+
+
+@pytest.fixture
+def tiny_training(tmp_path, monkeypatch):
+    vocabulary = [
+        "[PAD]",
+        "[UNK]",
+        "[CLS]",
+        "[SEP]",
+        "[MASK]",
+        "pin",
+        "tốt",
+        "rất",
+        "camera",
+        "kém",
+        "không",
+    ]
+    vocab = tmp_path / "vocab.txt"
+    vocab.write_text("\n".join(vocabulary) + "\n")
+    tokenizer = BertTokenizerFast(vocab_file=str(vocab), do_lower_case=False)
+    original = engine.AutoTokenizer.from_pretrained
+    monkeypatch.setattr(
+        engine.AutoTokenizer,
+        "from_pretrained",
+        lambda name, *a, **kw: tokenizer if name == "unit-tiny" else original(name, *a, **kw),
+    )
+    monkeypatch.setattr(
+        TransformerABSA,
+        "pretrained",
+        classmethod(
+            lambda cls, identifier, revision, dropout, cache_dir: cls(tiny_encoder(), dropout)
+        ),
+    )
+    train = tmp_path / "train.csv"
+    dev = tmp_path / "dev.csv"
+    pd.DataFrame(
+        {
+            "comment": ["pin tốt", "pin rất tốt", "pin tốt", "pin rất tốt"],
+            "label": ["{BATTERY#Positive};"] * 4,
+        }
+    ).to_csv(train, index=False)
+    pd.DataFrame(
+        {"comment": ["camera kém", "camera rất kém"], "label": ["{CAMERA#Negative};"] * 2}
+    ).to_csv(dev, index=False)
+    a = tmp_path / "a"
+    a.mkdir()
+    (a / "dataset_audit.json").write_text(
+        json.dumps(
+            {
+                "split_hashes": {
+                    s: {"sha256": sha256(p)} for s, p in [("train", train), ("dev", dev)]
+                }
+            }
+        )
+    )
+    (a / "protocol.json").write_text("{}")
+    (a / "sample_ids.json").write_text("[]")
+    config = dict(
+        model_name="bamibert",
+        pretrained_model="unit-tiny",
+        revision="unit",
+        train=str(train),
+        dev=str(dev),
+        experiment_a=str(a),
+        epochs=2,
+        learning_rate=1e-3,
+        batch_size=1,
+        gradient_accumulation_steps=3,
+        max_length=16,
+        weight_decay=0.01,
+        warmup_ratio=0.1,
+        sentiment_loss_weight=1.0,
+        dropout=0.1,
+        clip_norm=1.0,
+        seed=42,
+        device="cpu",
+        threads=1,
+        patience=0,
+        gradient_checkpointing=False,
+        strict_determinism=True,
+        allow_large_model=False,
+        resume=None,
+        smoke=True,
+        train_limit=4,
+        dev_limit=2,
+        quiet=True,
+        vncorenlp_dir=None,
+        text_cache=str(tmp_path / "text.sqlite"),
+        hf_cache=str(tmp_path / "hf"),
+    )
+    return config
+
+
+def test_real_tiny_training_checkpoint_reload_and_partial_accumulation(tiny_training, tmp_path):
+    config = dict(tiny_training, output=str(tmp_path / "full"))
+    history = engine.train(config)
+    assert len(history) == 2
+    # 4 microbatches, accumulate 3 -> 2 updates/epoch including final partial group.
+    assert history[-1]["optimizer_updates"] == 4
+    verification = json.loads((Path(config["output"]) / "training_verification.json").read_text())
+    assert verification["nonzero_encoder_gradients"] and verification["encoder_optimizer_updated"]
+    predictor = TransformerPredictor(config["output"])
+    output = predictor.predict(["pin tốt"], 1)
+    assert output["aspect_scores"].shape == (1, 10)
+    assert output["sentiment_scores"].shape == (1, 10, 3)
+    assert np.isfinite(output["aspect_scores"]).all()
+
+
+def test_interrupted_epoch_resume_matches_uninterrupted_weights(
+    tiny_training, tmp_path, monkeypatch
+):
+    full = tmp_path / "full"
+    engine.train(dict(tiny_training, output=str(full)))
+    original = engine.development
+    count = 0
+
+    def fail_second(*args, **kwargs):
+        nonlocal count
+        count += 1
+        if count == 2:
+            raise RuntimeError("intentional interruption after first saved epoch")
+        return original(*args, **kwargs)
+
+    interrupted = tmp_path / "interrupted"
+    with monkeypatch.context() as context:
+        context.setattr(engine, "development", fail_second)
+        with pytest.raises(RuntimeError, match="intentional interruption"):
+            engine.train(dict(tiny_training, output=str(interrupted)))
+    resumed = tmp_path / "resumed"
+    engine.train(dict(tiny_training, output=str(resumed), resume=str(interrupted / "last.pt")))
+    expected = torch.load(full / "last.pt", weights_only=True, map_location="cpu")
+    actual = torch.load(resumed / "last.pt", weights_only=True, map_location="cpu")
+    assert actual["optimizer_updates"] == expected["optimizer_updates"] == 4
+    assert all(
+        torch.equal(tensor, actual["model_state_dict"][name])
+        for name, tensor in expected["model_state_dict"].items()
+    )
+
+
+def test_no_overwrite(tiny_training, tmp_path):
+    output = tmp_path / "existing"
+    output.mkdir()
+    (output / "keep.txt").write_text("keep")
+    with pytest.raises(ValueError, match="new/empty"):
+        engine.train(dict(tiny_training, output=str(output)))
+    assert (output / "keep.txt").read_text() == "keep"
+
+
+def test_latency_percentiles_are_batch_percentiles():
+    from transformer_absa.evaluation import timing_summary
+
+    result = timing_summary(
+        [
+            dict(seconds=0.001, samples=2),
+            dict(seconds=0.002, samples=2),
+            dict(seconds=0.003, samples=1),
+        ]
+    )
+    assert result["batch_median_ms"] == 2
+    assert result["batch_p95_ms"] == pytest.approx(2.9)
+    assert result["amortized_ms_per_review"] == pytest.approx(1.2)
+
+
+def test_final_test_explicit_guard_and_smoke_rejection(tmp_path):
+    from types import SimpleNamespace
+
+    from evaluate_transformer import run
+
+    with pytest.raises(ValueError, match="final-test"):
+        run(SimpleNamespace(final_test=False))
+    torch.save({"config": {"smoke": True}}, tmp_path / "best.pt")
+    with pytest.raises(ValueError, match="Smoke checkpoints"):
+        run(SimpleNamespace(final_test=True, run=tmp_path))
+
+
+def test_common_protocol_rejects_changed_test_labels(tmp_path):
+    from transformer_absa.evaluation import frozen_frame
+
+    parent = tmp_path / "a"
+    parent.mkdir()
+    common = tmp_path / "b"
+    common.mkdir()
+    frame = pd.DataFrame({"comment": ["pin tốt"], "label": ["{BATTERY#Positive};"]})
+    frame.to_csv(parent / "clean_test.csv", index=False)
+    frame.to_csv(common / "clean_test.csv", index=False)
+    (parent / "sample_ids.json").write_text(
+        json.dumps([dict(sample_id="test:0", retained=True, source_row_position=0)])
+    )
+    protocol = dict(
+        experiment_a=str(parent),
+        parent_manifest_sha256=sha256(parent / "sample_ids.json"),
+        source_clean_test_sha256=sha256(parent / "clean_test.csv"),
+        retained_parent_positions=[0],
+        retained_ids=["test:0"],
+    )
+    actual, ids, positions = frozen_frame(common / "audit.json", protocol)
+    assert ids == ["test:0"] and positions == [0]
+    actual["label"] = "{BATTERY#Neutral};"
+    actual.to_csv(common / "clean_test.csv", index=False)
+    with pytest.raises(ValueError, match="labels differ"):
+        frozen_frame(common / "audit.json", protocol)
+
+
+def test_segmenter_instances_share_jvm_and_round_trip_emojis(tmp_path, monkeypatch):
+    import os
+    import sys
+    from types import SimpleNamespace
+
+    import transformer_absa.preprocessing as preprocessing
+
+    root = tmp_path / "vncore"
+    for name in [
+        "VnCoreNLP-1.2.jar",
+        "models/wordsegmenter/vi-vocab",
+        "models/wordsegmenter/wordsegmenter.rdr",
+    ]:
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"unit fixture only")
+    starts = []
+
+    class FakeSegmenter:
+        def __init__(self, **kwargs):
+            starts.append(True)
+            os.chdir(kwargs["save_dir"])
+
+        def word_segment(self, text):
+            return [text]
+
+    monkeypatch.setitem(sys.modules, "py_vncorenlp", SimpleNamespace(VnCoreNLP=FakeSegmenter))
+    monkeypatch.setattr(preprocessing, "_SEGMENTERS", {})
+    before = Path.cwd()
+    text = "Pin không tốt 😡!!! 👩‍💻"
+    first = TextProcessor("vncorenlp_wseg", tmp_path / "one.sqlite", root)
+    second = TextProcessor("vncorenlp_wseg", tmp_path / "two.sqlite", root)
+    assert first.process([text], use_cache=False) == [text]
+    assert second.process([text], use_cache=False) == [text]
+    assert len(starts) == 1 and Path.cwd() == before

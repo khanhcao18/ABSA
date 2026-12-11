@@ -1,0 +1,106 @@
+{
+  "valid": true,
+  "checks": {
+    "evaluation_complete": true,
+    "primary_metric": true,
+    "clean_test_hash": true,
+    "unique_frozen_ids": true,
+    "source_test_hash": true,
+    "clean_rows_and_labels_match_source": true,
+    "lstm_raw_seed42": true,
+    "lstm_attention_seed42": true,
+    "joint_share_seed42": true,
+    "joint_without_share_seed42": true,
+    "svm_seed42": true,
+    "five_results": true,
+    "artifact_manifest": true
+  },
+  "models": [
+    {
+      "model": "LSTM Raw",
+      "run": "lstm_raw_seed42",
+      "evaluation_valid": true,
+      "training": {
+        "completed": true,
+        "epochs": 20,
+        "best_epoch": 20,
+        "optimizer_steps": [
+          17040
+        ],
+        "checkpoint_sha256": "dd385ab7857258598aa7d9325b098d3aff7cf5b9e7293f04836c281f2f23aa72"
+      }
+    },
+    {
+      "model": "LSTM + Attention",
+      "run": "lstm_attention_seed42",
+      "evaluation_valid": true,
+      "training": {
+        "completed": true,
+        "epochs": 20,
+        "best_epoch": 20,
+        "optimizer_steps": [
+          17040
+        ],
+        "checkpoint_sha256": "cd95de937aa76652b1040396e0d7042c5371c4f46a8f8d5fab6247e6d764a815"
+      }
+    },
+    {
+      "model": "Joint Model Share",
+      "run": "joint_share_seed42",
+      "evaluation_valid": true,
+      "training": {
+        "completed": true,
+        "epochs": 20,
+        "best_epoch": 16,
+        "optimizer_steps": [
+          17040
+        ],
+        "checkpoint_sha256": "8a7bdf13b83109bddb61aebc83feac65d9fc0476b00b2a7f3ca03490e651d10e"
+      }
+    },
+    {
+      "model": "Joint Model w/o Share",
+      "run": "joint_without_share_seed42",
+      "evaluation_valid": true,
+      "training": {
+        "completed": true,
+        "epochs": 20,
+        "best_epoch": 1,
+        "optimizer_steps": [
+          17040
+        ],
+        "checkpoint_sha256": "8e71af57d9987cbb9fec31c8b4acc7cd4f05f7bc97c27bb4bc09bdf271f9e868"
+      }
+    },
+    {
+      "model": "SVM",
+      "run": "svm_seed42",
+      "evaluation_valid": true,
+      "training": {
+        "completed": true,
+        "estimators": 20,
+        "fit_seconds": 20.741
+      }
+    }
+  ],
+  "primary_metric": "pair_micro_f1",
+  "threshold_protocol": "One global threshold per model; Dev score quantiles 0..1 step .01, original default, all/none boundaries. Max Dev Pair Micro F1, tie ACD Micro F1, nearest original threshold, lower threshold.",
+  "frozen_samples": 2217,
+  "train_dev": {
+    "train": {
+      "path": "/Users/khanhcao/github/deploy-with-gradio/experiments/splits/derived_seed42/train.csv",
+      "sha256": "aa08a56b8b721d01f216902d97d8208a4a4970bc25fc4f2150b585721ce3671c"
+    },
+    "dev": {
+      "path": "/Users/khanhcao/github/deploy-with-gradio/experiments/splits/derived_seed42/dev.csv",
+      "sha256": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d"
+    }
+  },
+  "unresolved": [
+    "Frozen 1A protocol uses derived Dev 6813/973; recovered official Dev is reference-only",
+    "Original FastText assets missing: neural random-embedding baselines",
+    "Old checkpoints selected using Dev ACD macro F1, not pair micro F1",
+    "Shared/nonshared dropout differs",
+    "Single-seed estimates; Test has now been inspected in Experiment 1A"
+  ]
+}

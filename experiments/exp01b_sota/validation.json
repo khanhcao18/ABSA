@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "tests": 123,
+  "pretrained_smokes": [
+    {
+      "run": "phobert_mps",
+      "status": "passed",
+      "updates": 2
+    },
+    {
+      "run": "bamibert_mps",
+      "status": "passed",
+      "updates": 2
+    },
+    {
+      "run": "phobert_mps_batch8",
+      "status": "passed",
+      "updates": 2
+    },
+    {
+      "run": "bamibert_mps_batch8",
+      "status": "passed",
+      "updates": 2
+    }
+  ],
+  "frozen_test_ids": 2217,
+  "additional_exclusions": 0,
+  "preprocessing_audits": [
+    "phobert",
+    "bamibert",
+    "cafebert"
+  ],
+  "original_models_app_and_1a_artifacts_unchanged": true,
+  "full_transformer_runs_launched": 0,
+  "transformer_test_evaluations": 0,
+  "smoke_scores_excluded_from_benchmark": true,
+  "matched_cpu_efficiency_models": 5,
+  "publication_png_count": 18,
+  "publication_pdf_count": 18,
+  "cuda_hardware_tested": false,
+  "cafebert_encoder_tested": false,
+  "optional_goibert_encoder_tested": false,
+  "official_dev_recovered_reference_only": true,
+  "active_protocol_unchanged": true,
+  "representative_figures_visually_reviewed": true
+}

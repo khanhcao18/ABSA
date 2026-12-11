@@ -1,0 +1,74 @@
+{
+  "id": "vinai/phobert-base-v2",
+  "revision": "86cd7fd4c148980922ac11a2cf5e257f2ba639e1",
+  "gated": "auto",
+  "card": {
+    "language": [
+      "vi"
+    ],
+    "license": "agpl-3.0"
+  },
+  "files": [
+    {
+      "name": ".gitattributes",
+      "size": 1477
+    },
+    {
+      "name": "LICENSE",
+      "size": 34522
+    },
+    {
+      "name": "README.md",
+      "size": 6864
+    },
+    {
+      "name": "bpe.codes",
+      "size": 1135173
+    },
+    {
+      "name": "config.json",
+      "size": 678
+    },
+    {
+      "name": "pytorch_model.bin",
+      "size": 540322347
+    },
+    {
+      "name": "tokenizer.json",
+      "size": 3132320
+    },
+    {
+      "name": "vocab.txt",
+      "size": 895321
+    }
+  ],
+  "initial_config_error": "HTTP Error 401: Unauthorized",
+  "encoder_config": {
+    "architectures": [
+      "RobertaForMaskedLM"
+    ],
+    "attention_probs_dropout_prob": 0.1,
+    "bos_token_id": 0,
+    "classifier_dropout": null,
+    "eos_token_id": 2,
+    "hidden_act": "gelu",
+    "hidden_dropout_prob": 0.1,
+    "hidden_size": 768,
+    "initializer_range": 0.02,
+    "intermediate_size": 3072,
+    "layer_norm_eps": 1e-05,
+    "max_position_embeddings": 258,
+    "model_type": "roberta",
+    "num_attention_heads": 12,
+    "num_hidden_layers": 12,
+    "pad_token_id": 1,
+    "position_embedding_type": "absolute",
+    "tokenizer_class": "PhobertTokenizer",
+    "torch_dtype": "float32",
+    "transformers_version": "4.26.1",
+    "type_vocab_size": 1,
+    "use_cache": true,
+    "vocab_size": 64001
+  },
+  "availability_verified": "Pretrained real smoke passed"
+}
