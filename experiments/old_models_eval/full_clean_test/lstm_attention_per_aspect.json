@@ -1,0 +1,102 @@
+[
+  {
+    "aspect": "BATTERY",
+    "support": 1009,
+    "acd_precision": 0.9309683604985618,
+    "acd_recall": 0.9623389494549058,
+    "acd_f1": 0.9463937621832359,
+    "pair_precision": 0.7535953978907,
+    "pair_recall": 0.7789890981169475,
+    "pair_f1": 0.7660818713450293
+  },
+  {
+    "aspect": "CAMERA",
+    "support": 584,
+    "acd_precision": 0.8912,
+    "acd_recall": 0.9537671232876712,
+    "acd_f1": 0.9214226633581473,
+    "pair_precision": 0.736,
+    "pair_recall": 0.7876712328767124,
+    "pair_f1": 0.76095947063689
+  },
+  {
+    "aspect": "DESIGN",
+    "support": 396,
+    "acd_precision": 0.7582417582417582,
+    "acd_recall": 0.696969696969697,
+    "acd_f1": 0.7263157894736842,
+    "pair_precision": 0.6538461538461539,
+    "pair_recall": 0.601010101010101,
+    "pair_f1": 0.6263157894736842
+  },
+  {
+    "aspect": "FEATURES",
+    "support": 708,
+    "acd_precision": 0.7256317689530686,
+    "acd_recall": 0.8516949152542372,
+    "acd_f1": 0.783625730994152,
+    "pair_precision": 0.5968712394705175,
+    "pair_recall": 0.7005649717514124,
+    "pair_f1": 0.6445743989603638
+  },
+  {
+    "aspect": "GENERAL",
+    "support": 1376,
+    "acd_precision": 0.7735148514851485,
+    "acd_recall": 0.9084302325581395,
+    "acd_f1": 0.8355614973262032,
+    "pair_precision": 0.7029702970297029,
+    "pair_recall": 0.8255813953488372,
+    "pair_f1": 0.7593582887700535
+  },
+  {
+    "aspect": "PERFORMANCE",
+    "support": 1166,
+    "acd_precision": 0.8334687246141349,
+    "acd_recall": 0.8799313893653516,
+    "acd_f1": 0.8560700876095119,
+    "pair_precision": 0.7067424857839155,
+    "pair_recall": 0.7461406518010292,
+    "pair_f1": 0.7259073842302879
+  },
+  {
+    "aspect": "PRICE",
+    "support": 568,
+    "acd_precision": 0.8486956521739131,
+    "acd_recall": 0.8591549295774648,
+    "acd_f1": 0.8538932633420823,
+    "pair_precision": 0.6695652173913044,
+    "pair_recall": 0.6778169014084507,
+    "pair_f1": 0.673665791776028
+  },
+  {
+    "aspect": "SCREEN",
+    "support": 269,
+    "acd_precision": 0.650887573964497,
+    "acd_recall": 0.8178438661710037,
+    "acd_f1": 0.7248764415156508,
+    "pair_precision": 0.5236686390532544,
+    "pair_recall": 0.6579925650557621,
+    "pair_f1": 0.5831960461285008
+  },
+  {
+    "aspect": "SER&ACC",
+    "support": 592,
+    "acd_precision": 0.7619047619047619,
+    "acd_recall": 0.7297297297297297,
+    "acd_f1": 0.7454702329594478,
+    "pair_precision": 0.6754850088183422,
+    "pair_recall": 0.6469594594594594,
+    "pair_f1": 0.6609145815358067
+  },
+  {
+    "aspect": "STORAGE",
+    "support": 27,
+    "acd_precision": 0.25,
+    "acd_recall": 0.037037037037037035,
+    "acd_f1": 0.06451612903225806,
+    "pair_precision": 0.0,
+    "pair_recall": 0.0,
+    "pair_f1": 0.0
+  }
+]

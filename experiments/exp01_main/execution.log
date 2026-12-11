@@ -1,0 +1,33 @@
+DEV threshold selection: LSTM Raw
+  selected {'threshold': 0.2180486828088762, 'pair_micro_f1': 0.4563864690575857, 'acd_micro_f1': 0.5930535128408191}
+DEV threshold selection: LSTM + Attention
+  selected {'threshold': 0.3046057462692261, 'pair_micro_f1': 0.4369230769230769, 'acd_micro_f1': 0.5952662721893491}
+DEV threshold selection: Joint Model Share
+  selected {'threshold': 0.37429727882146835, 'pair_micro_f1': 0.4721030042918455, 'acd_micro_f1': 0.590271816881259}
+DEV threshold selection: Joint Model w/o Share
+  selected {'threshold': 0.348157659471035, 'pair_micro_f1': 0.36024844720496896, 'acd_micro_f1': 0.5653688835024996}
+DEV threshold selection: SVM
+  selected {'threshold': 0.19040327435361595, 'pair_micro_f1': 0.6666666666666666, 'acd_micro_f1': 0.841862117981521}
+All thresholds frozen. Constructing common Test population.
+FINAL Test inference: LSTM Raw samples 2217
+  repeat 1 seconds 1.219
+  repeat 2 seconds 1.225
+  repeat 3 seconds 1.276
+FINAL Test inference: LSTM + Attention samples 2217
+  repeat 1 seconds 1.286
+  repeat 2 seconds 1.29
+  repeat 3 seconds 1.296
+FINAL Test inference: Joint Model Share samples 2217
+  repeat 1 seconds 4.224
+  repeat 2 seconds 3.804
+  repeat 3 seconds 3.815
+FINAL Test inference: Joint Model w/o Share samples 2217
+  repeat 1 seconds 3.892
+  repeat 2 seconds 3.773
+  repeat 3 seconds 3.769
+FINAL Test inference: SVM samples 2217
+  repeat 1 seconds 20.707
+  repeat 2 seconds 20.285
+  repeat 3 seconds 21.341
+Matplotlib is building the font cache; this may take a moment.
+Experiment complete: experiments/exp01_main

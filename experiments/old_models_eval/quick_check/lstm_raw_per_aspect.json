@@ -1,0 +1,102 @@
+[
+  {
+    "aspect": "BATTERY",
+    "support": 17,
+    "acd_precision": 1.0,
+    "acd_recall": 1.0,
+    "acd_f1": 1.0,
+    "pair_precision": 0.9411764705882353,
+    "pair_recall": 0.9411764705882353,
+    "pair_f1": 0.9411764705882353
+  },
+  {
+    "aspect": "CAMERA",
+    "support": 10,
+    "acd_precision": 1.0,
+    "acd_recall": 1.0,
+    "acd_f1": 1.0,
+    "pair_precision": 0.9,
+    "pair_recall": 0.9,
+    "pair_f1": 0.9
+  },
+  {
+    "aspect": "DESIGN",
+    "support": 6,
+    "acd_precision": 0.8571428571428571,
+    "acd_recall": 1.0,
+    "acd_f1": 0.9230769230769231,
+    "pair_precision": 0.8571428571428571,
+    "pair_recall": 1.0,
+    "pair_f1": 0.9230769230769231
+  },
+  {
+    "aspect": "FEATURES",
+    "support": 10,
+    "acd_precision": 1.0,
+    "acd_recall": 0.9,
+    "acd_f1": 0.9473684210526315,
+    "pair_precision": 0.8888888888888888,
+    "pair_recall": 0.8,
+    "pair_f1": 0.8421052631578947
+  },
+  {
+    "aspect": "GENERAL",
+    "support": 18,
+    "acd_precision": 0.9473684210526315,
+    "acd_recall": 1.0,
+    "acd_f1": 0.972972972972973,
+    "pair_precision": 0.9473684210526315,
+    "pair_recall": 1.0,
+    "pair_f1": 0.972972972972973
+  },
+  {
+    "aspect": "PERFORMANCE",
+    "support": 19,
+    "acd_precision": 0.9444444444444444,
+    "acd_recall": 0.8947368421052632,
+    "acd_f1": 0.918918918918919,
+    "pair_precision": 0.9444444444444444,
+    "pair_recall": 0.8947368421052632,
+    "pair_f1": 0.918918918918919
+  },
+  {
+    "aspect": "PRICE",
+    "support": 8,
+    "acd_precision": 0.7777777777777778,
+    "acd_recall": 0.875,
+    "acd_f1": 0.8235294117647058,
+    "pair_precision": 0.7777777777777778,
+    "pair_recall": 0.875,
+    "pair_f1": 0.8235294117647058
+  },
+  {
+    "aspect": "SCREEN",
+    "support": 5,
+    "acd_precision": 1.0,
+    "acd_recall": 0.8,
+    "acd_f1": 0.8888888888888888,
+    "pair_precision": 1.0,
+    "pair_recall": 0.8,
+    "pair_f1": 0.8888888888888888
+  },
+  {
+    "aspect": "SER&ACC",
+    "support": 5,
+    "acd_precision": 1.0,
+    "acd_recall": 1.0,
+    "acd_f1": 1.0,
+    "pair_precision": 1.0,
+    "pair_recall": 1.0,
+    "pair_f1": 1.0
+  },
+  {
+    "aspect": "STORAGE",
+    "support": 0,
+    "acd_precision": 0.0,
+    "acd_recall": 0.0,
+    "acd_f1": 0.0,
+    "pair_precision": 0.0,
+    "pair_recall": 0.0,
+    "pair_f1": 0.0
+  }
+]

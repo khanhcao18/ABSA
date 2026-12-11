@@ -1,0 +1,31 @@
+{
+  "split": "dev",
+  "dataset_sha256": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d",
+  "selections": {
+    "LSTM Raw": {
+      "threshold": 0.2180486828088762,
+      "pair_micro_f1": 0.4563864690575857,
+      "acd_micro_f1": 0.5930535128408191
+    },
+    "LSTM + Attention": {
+      "threshold": 0.3046057462692261,
+      "pair_micro_f1": 0.4369230769230769,
+      "acd_micro_f1": 0.5952662721893491
+    },
+    "Joint Model Share": {
+      "threshold": 0.37429727882146835,
+      "pair_micro_f1": 0.4721030042918455,
+      "acd_micro_f1": 0.590271816881259
+    },
+    "Joint Model w/o Share": {
+      "threshold": 0.348157659471035,
+      "pair_micro_f1": 0.36024844720496896,
+      "acd_micro_f1": 0.5653688835024996
+    },
+    "SVM": {
+      "threshold": 0.19040327435361595,
+      "pair_micro_f1": 0.6666666666666666,
+      "acd_micro_f1": 0.841862117981521
+    }
+  }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "aspect": "BATTERY",
+    "support": 3,
+    "acd_precision": 1.0,
+    "acd_recall": 1.0,
+    "acd_f1": 1.0,
+    "pair_precision": 1.0,
+    "pair_recall": 1.0,
+    "pair_f1": 1.0
+  },
+  {
+    "aspect": "CAMERA",
+    "support": 5,
+    "acd_precision": 1.0,
+    "acd_recall": 1.0,
+    "acd_f1": 1.0,
+    "pair_precision": 1.0,
+    "pair_recall": 1.0,
+    "pair_f1": 1.0
+  },
+  {
+    "aspect": "DESIGN",
+    "support": 0,
+    "acd_precision": 0.0,
+    "acd_recall": 0.0,
+    "acd_f1": 0.0,
+    "pair_precision": 0.0,
+    "pair_recall": 0.0,
+    "pair_f1": 0.0
+  },
+  {
+    "aspect": "FEATURES",
+    "support": 3,
+    "acd_precision": 1.0,
+    "acd_recall": 1.0,
+    "acd_f1": 1.0,
+    "pair_precision": 1.0,
+    "pair_recall": 1.0,
+    "pair_f1": 1.0
+  },
+  {
+    "aspect": "GENERAL",
+    "support": 6,
+    "acd_precision": 0.8571428571428571,
+    "acd_recall": 1.0,
+    "acd_f1": 0.9230769230769231,
+    "pair_precision": 0.8571428571428571,
+    "pair_recall": 1.0,
+    "pair_f1": 0.9230769230769231
+  },
+  {
+    "aspect": "PERFORMANCE",
+    "support": 5,
+    "acd_precision": 0.75,
+    "acd_recall": 0.6,
+    "acd_f1": 0.6666666666666666,
+    "pair_precision": 0.5,
+    "pair_recall": 0.4,
+    "pair_f1": 0.4444444444444444
+  },
+  {
+    "aspect": "PRICE",
+    "support": 1,
+    "acd_precision": 0.5,
+    "acd_recall": 1.0,
+    "acd_f1": 0.6666666666666666,
+    "pair_precision": 0.5,
+    "pair_recall": 1.0,
+    "pair_f1": 0.6666666666666666
+  },
+  {
+    "aspect": "SCREEN",
+    "support": 3,
+    "acd_precision": 1.0,
+    "acd_recall": 1.0,
+    "acd_f1": 1.0,
+    "pair_precision": 1.0,
+    "pair_recall": 1.0,
+    "pair_f1": 1.0
+  },
+  {
+    "aspect": "SER&ACC",
+    "support": 1,
+    "acd_precision": 0.5,
+    "acd_recall": 1.0,
+    "acd_f1": 0.6666666666666666,
+    "pair_precision": 0.5,
+    "pair_recall": 1.0,
+    "pair_f1": 0.6666666666666666
+  },
+  {
+    "aspect": "STORAGE",
+    "support": 0,
+    "acd_precision": 0.0,
+    "acd_recall": 0.0,
+    "acd_f1": 0.0,
+    "pair_precision": 0.0,
+    "pair_recall": 0.0,
+    "pair_f1": 0.0
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "seconds": [
+    1.2190103749744594,
+    1.2253816248849034,
+    1.2762587908655405
+  ],
+  "protocol": "Preprocessing, tokenization/vectorization, forward and canonical score conversion; excludes load, disk, thresholding and metrics. Same CPU, one thread, sequential fixed-size batches. Whole common Test repeated."
+}

@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "unit_and_regression_tests": 110,
+  "identical_test_ids_all_models": true,
+  "metrics_recomputed_from_saved_predictions": true,
+  "jsonl_npz_consistent": true,
+  "confusion_supports_verified": true,
+  "run_and_serving_artifact_hashes_unchanged": true,
+  "original_test_hash_unchanged": true,
+  "publication_png_count": 20,
+  "publication_pdf_count": 20,
+  "test_rows": 2217,
+  "excluded_test_rows": 7,
+  "retrained": false,
+  "failed_model_runs": [],
+  "original_train_and_derived_split_hashes_unchanged": true,
+  "representative_figures_visually_reviewed": true
+}

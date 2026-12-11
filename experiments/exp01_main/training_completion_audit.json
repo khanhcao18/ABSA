@@ -1,0 +1,398 @@
+{
+  "audited_at": "2026-12-11T00:53:04.702815+00:00",
+  "logs_directory_exists": false,
+  "test_evaluated_in_audit": false,
+  "retrained": false,
+  "models": [
+    {
+      "run": "lstm_raw_seed42",
+      "model": "LSTM Raw",
+      "valid": true,
+      "checks": {
+        "configured_full_20_epochs": true,
+        "complete_status": true,
+        "history_epochs_complete": true,
+        "history_json_matches_csv": true,
+        "history_values_finite": true,
+        "dataset_hashes_match": true,
+        "sample_counts_match": true,
+        "train_dev_disjoint": true,
+        "tokenizer_hashes_match": true,
+        "source_hashes_match": true,
+        "all_epoch_batch_groups": true,
+        "all_epoch_samples_and_batches": true,
+        "batch_losses_finite": true,
+        "epoch_losses_match_batches": true,
+        "best_json_matches_dev_selection": true,
+        "best.pt_config_matches": true,
+        "best.pt_epoch_matches": true,
+        "best.pt_selection_matches": true,
+        "best.pt_weights_finite": true,
+        "best.pt_cpu_forward_finite": true,
+        "last.pt_config_matches": true,
+        "last.pt_epoch_matches": true,
+        "last.pt_selection_matches": true,
+        "last.pt_weights_finite": true,
+        "last.pt_cpu_forward_finite": true,
+        "optimizer_steps_match_full_run": true
+      },
+      "intended_epochs": 20,
+      "completed_epochs": 20,
+      "train_samples": 6813,
+      "dev_samples": 973,
+      "device": "mps",
+      "initialization": {
+        "kind": "seeded_random",
+        "caveat": "Random-embedding baseline; not a reproduction of the report's FastText initialization. No existing trained checkpoint was used."
+      },
+      "threshold": 0.4,
+      "effective_dropout": {
+        "dropout_after_lstm": 0.5
+      },
+      "best_dev_metrics": {
+        "acd_flat_macro_f1": 67.8045,
+        "acd_per_aspect_positive_macro_f1": 35.698,
+        "sc_flat_macro_with_absence_f1": 47.7115,
+        "sc_gold_aspects_macro_f1": 52.6058,
+        "sc_end_to_end_three_polarities_macro_f1": 37.8076
+      },
+      "training_plus_dev_seconds": 832.7898041657172,
+      "checkpoints": {
+        "best.pt": {
+          "path": "experiments/runs/lstm_raw_seed42/best.pt",
+          "sha256": "dd385ab7857258598aa7d9325b098d3aff7cf5b9e7293f04836c281f2f23aa72",
+          "epoch": 20,
+          "selection_value": 35.698
+        },
+        "optimizer_steps": [
+          17040
+        ],
+        "last.pt": {
+          "path": "experiments/runs/lstm_raw_seed42/last.pt",
+          "sha256": "2ca8fecc2e588bbb22a5f84253934ba2d661681791761432e682a45d46820993",
+          "epoch": 20,
+          "selection_value": 35.698
+        }
+      },
+      "artifacts": [
+        "batches.csv",
+        "best.json",
+        "best.pt",
+        "config.json",
+        "history.csv",
+        "history.json",
+        "last.pt",
+        "status.json",
+        "tokenizer/added_tokens.json",
+        "tokenizer/bpe.codes",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/tokenizer_config.json",
+        "tokenizer/vocab.txt"
+      ]
+    },
+    {
+      "run": "lstm_attention_seed42",
+      "model": "LSTM + Attention",
+      "valid": true,
+      "checks": {
+        "configured_full_20_epochs": true,
+        "complete_status": true,
+        "history_epochs_complete": true,
+        "history_json_matches_csv": true,
+        "history_values_finite": true,
+        "dataset_hashes_match": true,
+        "sample_counts_match": true,
+        "train_dev_disjoint": true,
+        "tokenizer_hashes_match": true,
+        "source_hashes_match": true,
+        "all_epoch_batch_groups": true,
+        "all_epoch_samples_and_batches": true,
+        "batch_losses_finite": true,
+        "epoch_losses_match_batches": true,
+        "best_json_matches_dev_selection": true,
+        "best.pt_config_matches": true,
+        "best.pt_epoch_matches": true,
+        "best.pt_selection_matches": true,
+        "best.pt_weights_finite": true,
+        "best.pt_cpu_forward_finite": true,
+        "last.pt_config_matches": true,
+        "last.pt_epoch_matches": true,
+        "last.pt_selection_matches": true,
+        "last.pt_weights_finite": true,
+        "last.pt_cpu_forward_finite": true,
+        "optimizer_steps_match_full_run": true
+      },
+      "intended_epochs": 20,
+      "completed_epochs": 20,
+      "train_samples": 6813,
+      "dev_samples": 973,
+      "device": "mps",
+      "initialization": {
+        "kind": "seeded_random",
+        "caveat": "Random-embedding baseline; not a reproduction of the report's FastText initialization. No existing trained checkpoint was used."
+      },
+      "threshold": 0.25,
+      "effective_dropout": {
+        "attention.dropout": 0
+      },
+      "best_dev_metrics": {
+        "acd_flat_macro_f1": 56.7521,
+        "acd_per_aspect_positive_macro_f1": 44.9343,
+        "sc_flat_macro_with_absence_f1": 40.8306,
+        "sc_gold_aspects_macro_f1": 59.2258,
+        "sc_end_to_end_three_polarities_macro_f1": 35.5561
+      },
+      "training_plus_dev_seconds": 935.180670002941,
+      "checkpoints": {
+        "best.pt": {
+          "path": "experiments/runs/lstm_attention_seed42/best.pt",
+          "sha256": "cd95de937aa76652b1040396e0d7042c5371c4f46a8f8d5fab6247e6d764a815",
+          "epoch": 20,
+          "selection_value": 44.9343
+        },
+        "optimizer_steps": [
+          17040
+        ],
+        "last.pt": {
+          "path": "experiments/runs/lstm_attention_seed42/last.pt",
+          "sha256": "9f9df5d4209c702d8877d92f88df484c5bffba97c18f605302db6225e1eabbc9",
+          "epoch": 20,
+          "selection_value": 44.9343
+        }
+      },
+      "artifacts": [
+        "batches.csv",
+        "best.json",
+        "best.pt",
+        "config.json",
+        "history.csv",
+        "history.json",
+        "last.pt",
+        "status.json",
+        "tokenizer/added_tokens.json",
+        "tokenizer/bpe.codes",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/tokenizer_config.json",
+        "tokenizer/vocab.txt"
+      ]
+    },
+    {
+      "run": "joint_share_seed42",
+      "model": "Joint Model Share",
+      "valid": true,
+      "checks": {
+        "configured_full_20_epochs": true,
+        "complete_status": true,
+        "history_epochs_complete": true,
+        "history_json_matches_csv": true,
+        "history_values_finite": true,
+        "dataset_hashes_match": true,
+        "sample_counts_match": true,
+        "train_dev_disjoint": true,
+        "tokenizer_hashes_match": true,
+        "source_hashes_match": true,
+        "all_epoch_batch_groups": true,
+        "all_epoch_samples_and_batches": true,
+        "batch_losses_finite": true,
+        "epoch_losses_match_batches": true,
+        "best_json_matches_dev_selection": true,
+        "best.pt_config_matches": true,
+        "best.pt_epoch_matches": true,
+        "best.pt_selection_matches": true,
+        "best.pt_weights_finite": true,
+        "best.pt_cpu_forward_finite": true,
+        "last.pt_config_matches": true,
+        "last.pt_epoch_matches": true,
+        "last.pt_selection_matches": true,
+        "last.pt_weights_finite": true,
+        "last.pt_cpu_forward_finite": true,
+        "optimizer_steps_match_full_run": true
+      },
+      "intended_epochs": 20,
+      "completed_epochs": 20,
+      "train_samples": 6813,
+      "dev_samples": 973,
+      "device": "mps",
+      "initialization": {
+        "kind": "seeded_random",
+        "caveat": "Random-embedding baseline; not a reproduction of the report's FastText initialization. No existing trained checkpoint was used."
+      },
+      "threshold": 0.4,
+      "effective_dropout": {
+        "dropout_after_embedding": 0.5,
+        "dropout_after_lstm": 0.5
+      },
+      "best_dev_metrics": {
+        "acd_flat_macro_f1": 68.2519,
+        "acd_per_aspect_positive_macro_f1": 31.8128,
+        "sc_flat_macro_with_absence_f1": 42.1869,
+        "sc_gold_aspects_macro_f1": 39.1749,
+        "sc_end_to_end_three_polarities_macro_f1": 29.6146
+      },
+      "training_plus_dev_seconds": 968.8065265822224,
+      "checkpoints": {
+        "best.pt": {
+          "path": "experiments/runs/joint_share_seed42/best.pt",
+          "sha256": "8a7bdf13b83109bddb61aebc83feac65d9fc0476b00b2a7f3ca03490e651d10e",
+          "epoch": 16,
+          "selection_value": 31.8128
+        },
+        "optimizer_steps": [
+          17040
+        ],
+        "last.pt": {
+          "path": "experiments/runs/joint_share_seed42/last.pt",
+          "sha256": "94885af4a6bc80302ad10e5fe9946b3dfbef00c778f57cd010d606a628518958",
+          "epoch": 20,
+          "selection_value": 28.8458
+        }
+      },
+      "artifacts": [
+        "batches.csv",
+        "best.json",
+        "best.pt",
+        "config.json",
+        "history.csv",
+        "history.json",
+        "last.pt",
+        "status.json",
+        "tokenizer/added_tokens.json",
+        "tokenizer/bpe.codes",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/tokenizer_config.json",
+        "tokenizer/vocab.txt"
+      ]
+    },
+    {
+      "run": "joint_without_share_seed42",
+      "model": "Joint Model w/o Share",
+      "valid": true,
+      "checks": {
+        "configured_full_20_epochs": true,
+        "complete_status": true,
+        "history_epochs_complete": true,
+        "history_json_matches_csv": true,
+        "history_values_finite": true,
+        "dataset_hashes_match": true,
+        "sample_counts_match": true,
+        "train_dev_disjoint": true,
+        "tokenizer_hashes_match": true,
+        "source_hashes_match": true,
+        "all_epoch_batch_groups": true,
+        "all_epoch_samples_and_batches": true,
+        "batch_losses_finite": true,
+        "epoch_losses_match_batches": true,
+        "best_json_matches_dev_selection": true,
+        "best.pt_config_matches": true,
+        "best.pt_epoch_matches": true,
+        "best.pt_selection_matches": true,
+        "best.pt_weights_finite": true,
+        "best.pt_cpu_forward_finite": true,
+        "last.pt_config_matches": true,
+        "last.pt_epoch_matches": true,
+        "last.pt_selection_matches": true,
+        "last.pt_weights_finite": true,
+        "last.pt_cpu_forward_finite": true,
+        "optimizer_steps_match_full_run": true
+      },
+      "intended_epochs": 20,
+      "completed_epochs": 20,
+      "train_samples": 6813,
+      "dev_samples": 973,
+      "device": "mps",
+      "initialization": {
+        "kind": "seeded_random",
+        "caveat": "Random-embedding baseline; not a reproduction of the report's FastText initialization. No existing trained checkpoint was used."
+      },
+      "threshold": 0.25,
+      "effective_dropout": {
+        "dropout_after_embedding": 0.2,
+        "dropout_after_lstm": 0.2
+      },
+      "best_dev_metrics": {
+        "acd_flat_macro_f1": 55.2075,
+        "acd_per_aspect_positive_macro_f1": 39.114,
+        "sc_flat_macro_with_absence_f1": 34.7213,
+        "sc_gold_aspects_macro_f1": 49.1403,
+        "sc_end_to_end_three_polarities_macro_f1": 28.0184
+      },
+      "training_plus_dev_seconds": 992.9570568348281,
+      "checkpoints": {
+        "best.pt": {
+          "path": "experiments/runs/joint_without_share_seed42/best.pt",
+          "sha256": "8e71af57d9987cbb9fec31c8b4acc7cd4f05f7bc97c27bb4bc09bdf271f9e868",
+          "epoch": 1,
+          "selection_value": 39.114
+        },
+        "optimizer_steps": [
+          17040
+        ],
+        "last.pt": {
+          "path": "experiments/runs/joint_without_share_seed42/last.pt",
+          "sha256": "20df48c2d7e792718efbbf7b59039aa2b3651f20cc78fd7bb2348694ed180126",
+          "epoch": 20,
+          "selection_value": 39.114
+        }
+      },
+      "artifacts": [
+        "batches.csv",
+        "best.json",
+        "best.pt",
+        "config.json",
+        "history.csv",
+        "history.json",
+        "last.pt",
+        "status.json",
+        "tokenizer/added_tokens.json",
+        "tokenizer/bpe.codes",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/tokenizer_config.json",
+        "tokenizer/vocab.txt"
+      ]
+    },
+    {
+      "run": "svm_seed42",
+      "model": "SVM",
+      "valid": true,
+      "checks": {
+        "artifact_integrity_and_structure": true,
+        "twenty_fitted_estimators": true,
+        "dataset_hashes_match": true,
+        "fit_and_dev_logged": true,
+        "fit_samples_match": true,
+        "dev_samples_match": true,
+        "dev_metrics_match": true,
+        "cpu_predictions_valid": true,
+        "train_dev_disjoint": true
+      },
+      "train_samples": 6813,
+      "dev_samples": 973,
+      "fit_seconds": 20.741,
+      "probability": false,
+      "dev_metrics": {
+        "acd_flat_macro_f1": 89.8356,
+        "acd_per_aspect_positive_macro_f1": 76.9431,
+        "sc_flat_macro_with_absence_f1": 69.5192,
+        "sc_gold_aspects_macro_f1": 64.283,
+        "sc_end_to_end_three_polarities_macro_f1": 61.5993
+      },
+      "artifact_hashes": {
+        "ML_Model": "33da3c3723f4c5746c3799888d33e5f561b0a88cbf8bf48ba88872a360d65ca0",
+        "vectorizer_for_ML": "3fb42b66aef1ba84931e448c5d346b87da647cd837c5e5f594e8311f61d83b19"
+      },
+      "artifacts": [
+        "ML_Model",
+        "fit_log.csv",
+        "fit_log.json",
+        "metadata.json",
+        "vectorizer_for_ML"
+      ]
+    }
+  ],
+  "all_runs_unchanged": true,
+  "all_runs_valid": true,
+  "experiment_1a": {
+    "status": "awaiting_missing_protocol",
+    "reason": "User message references a unified protocol described below, but contains no protocol. No matching Experiment 1A protocol found in repository text search. No Test evaluation performed."
+  }
+}
