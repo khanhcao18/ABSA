@@ -128,7 +128,7 @@ def add_sections():
                         "**Những điểm chưa thể xác minh:** thiếu Dev.csv gốc và hồ sơ huấn luyện "
                         "đầy đủ; LSTM gốc thiếu Conv1D và pooling kép trong sơ đồ slide 24; "
                         "Attention trong code dùng query chung thay vì aspect embedding "
-                        "trong phần lý thuyết ATAE. Chi tiết, checksum và pipeline nằm trong MODEL_AUDIT.md."
+                        "trong phần lý thuyết ATAE. Chi tiết, checksum và pipeline nằm trong docs/MODEL_AUDIT.md."
                     )
             with gr.Tab("Tình trạng mô hình"):
                 gr.Markdown(

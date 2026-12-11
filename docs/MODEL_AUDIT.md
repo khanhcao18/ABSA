@@ -4,7 +4,7 @@ Audit date: **2026-12-10**. Scope: the current `deploy-with-gradio` workspace, t
 
 ## Training restoration update — 2026-12-11
 
-Complete independent neural training, split preparation, checkpoint evaluation, live progress, CSV/JSON epoch logs, loss/F1/convergence plots and device controls are now implemented. The SVM trainer is retained with fit-stage logs and stricter split guards. **No full-scale neural experiment was run**; actual CPU and MPS smoke results and the remaining limitations are documented in [docs/TRAINING.md](docs/TRAINING.md).
+Complete independent neural training, split preparation, checkpoint evaluation, live progress, CSV/JSON epoch logs, loss/F1/convergence plots and device controls are now implemented. The SVM trainer is retained with fit-stage logs and stricter split guards. **No full-scale neural experiment was run**; actual CPU and MPS smoke results and the remaining limitations are documented in [docs/TRAINING.md](TRAINING.md).
 
 The four original `.pth` artifacts remain unchanged and contain no epoch metadata; filename numbers cannot verify their original training epoch. Newly trained checkpoints store explicit epochs. The original Dev and FastText initialization/alignment assets remain missing. The old sibling source checkout is no longer available locally; historical parity checks remain as earlier evidence.
 

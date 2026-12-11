@@ -9,7 +9,7 @@ Experiment 1A: 6,813 Train / 973 derived Dev; four neural runs completed 20 epoc
 ## Install and prepare
 
 ```bash
-.venv/bin/python -m pip install -r requirements-transformers.txt
+.venv/bin/python -m pip install -r requirements/transformers.txt
 .venv/bin/python -m absa.cli.setup_transformers --segmenter
 .venv/bin/python -m transformer_absa.audit
 .venv/bin/python -m absa.cli.audit_transformer_data --models phobert bamibert cafebert
@@ -110,7 +110,7 @@ No encoder is trained from scratch. Changing initialization/head/precision/prepr
 Upload the current repository code, the two derived CSVs, and Experiment 1A's dataset/protocol/sample-ID metadata. Do not upload your Mac `.venv`, HF tokens or model caches. The trainer validates Train/Dev hashes and does not need the five old checkpoint files. Run from the repository root on the notebook machine:
 
 ```bash
-python -m pip install -r requirements-transformers.txt
+python -m pip install -r requirements/transformers.txt
 python -u -m absa.cli.train_transformer --model-name cafebert \
   --train experiments/splits/derived_seed42/train.csv \
   --dev experiments/splits/derived_seed42/dev.csv \

@@ -59,7 +59,7 @@ For the commands below, prepare this directory once. To use a recovered original
 From the project root, Python 3.11+:
 
 ```bash
-.venv/bin/python -m pip install -r requirements-training.txt
+.venv/bin/python -m pip install -r requirements/training.txt
 ```
 
 Training dependencies add Matplotlib and tqdm. Existing app installation and serving commands remain valid.

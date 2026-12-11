@@ -13,9 +13,10 @@ import pandas as pd
 import torch
 
 from absa.core.evaluation import SENTIMENT_INDEX, scores, targets
-from absa.core.inference import MAX_TOKENS, MODELS, ROOT, _load_model, get_tokenizer
+from absa.core.inference import MAX_TOKENS, MODELS, _load_model, get_tokenizer
 from absa.core.preprocessing import preprocess_attention, preprocess_neural_original
 from absa.models.svm import ASPECTS, SENTIMENTS, artifact_dir, load_svm, predict_svm
+from absa.paths import CHECKPOINT_DIR
 
 
 def evaluate_model(frame, key, batch_size=32):
@@ -125,7 +126,9 @@ def main():
                 row["classifier"] = metadata["classifier"]
             else:
                 row["evaluation_status"] = "Đo checkpoint; chưa xác minh tập huấn luyện gốc"
-                path = Path(os.environ.get("ABSA_MODEL_DIR", ROOT)) / MODELS[key].checkpoint
+                path = (
+                    Path(os.environ.get("ABSA_MODEL_DIR", CHECKPOINT_DIR)) / MODELS[key].checkpoint
+                )
                 row["checkpoint_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
             payload["models"].append(row)
             print(json.dumps(row, ensure_ascii=False), flush=True)

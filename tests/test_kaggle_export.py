@@ -47,7 +47,7 @@ def test_notebooks_are_clean_executable_python_and_model_specific():
 
 
 def test_export_is_integrity_checked_and_has_no_large_private_or_ui_files(tmp_path):
-    archive = REPO / "absa_kaggle.zip"
+    archive = REPO / "exports/absa_kaggle.zip"
     with zipfile.ZipFile(archive) as source:
         assert source.testzip() is None
         manifest = json.loads(source.read("PACKAGE_MANIFEST.json"))

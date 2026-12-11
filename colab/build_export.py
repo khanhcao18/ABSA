@@ -62,7 +62,8 @@ def main():
         (export / "PACKAGE_MANIFEST.json").write_text(
             json.dumps(dict(schema_version=1, files=files), indent=2) + "\n"
         )
-        archive = REPO / "absa_colab.zip"
+        archive = REPO / "exports/absa_colab.zip"
+        archive.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             for file in sorted(export.rglob("*")):
                 if file.is_file():

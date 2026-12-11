@@ -64,7 +64,6 @@ def run(args):
         {
             str(p): sha256(p)
             for p in [
-                *Path(".").glob("*.pth"),
                 Path("absa/app/main.py"),
                 Path("absa/core/inference.py"),
             ]

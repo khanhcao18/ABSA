@@ -2,11 +2,11 @@
 
 Ứng dụng Gradio phân tích cảm xúc theo khía cạnh trong đánh giá điện thoại tiếng Việt. Có **5 mô hình chạy suy luận thật**, 10 khía cạnh và 3 cảm xúc. Giữ giao diện Lăng kính và bốn checkpoint neural ban đầu; bổ sung SVM có xác suất ước lượng, CSV hàng loạt, so sánh, phân bố cảm xúc, xuất kết quả và trang Model Performance.
 
-**Phạm vi xác minh:** các checkpoint nạp tương thích và chạy được. Điều đó không chứng minh chúng tái lập điểm trong báo cáo. Sơ đồ LSTM ở slide 24 và phần lý thuyết ATAE trong report có khác biệt với code gốc; xem [MODEL_AUDIT.md](MODEL_AUDIT.md).
+**Phạm vi xác minh:** các checkpoint nạp tương thích và chạy được. Điều đó không chứng minh chúng tái lập điểm trong báo cáo. Sơ đồ LSTM ở slide 24 và phần lý thuyết ATAE trong report có khác biệt với code gốc; xem [MODEL_AUDIT.md](docs/MODEL_AUDIT.md).
 
 ## Independent model training and experiments
 
-Full instructions and exact per-model commands are in **[docs/TRAINING.md](docs/TRAINING.md)**. New tools: `absa/cli/train_neural.py`, `absa/cli/prepare_experiment_data.py`, `absa/cli/evaluate_trained.py`, `absa/cli/plot_training.py`, `absa/cli/smoke_train.py` and `absa/cli/benchmark_training.py`. Install optional training/plotting dependencies with `.venv/bin/python -m pip install -r requirements-training.txt`.
+Full instructions and exact per-model commands are in **[docs/TRAINING.md](docs/TRAINING.md)**. New tools: `absa/cli/train_neural.py`, `absa/cli/prepare_experiment_data.py`, `absa/cli/evaluate_trained.py`, `absa/cli/plot_training.py`, `absa/cli/smoke_train.py` and `absa/cli/benchmark_training.py`. Install optional training/plotting dependencies with `.venv/bin/python -m pip install -r requirements/training.txt`.
 
 The original Dev split is missing. An explicit Train-only split command writes separate derived files without changing the originals. Dataset auditing also found Train/Test text overlaps; the new final evaluator rejects these or explicitly reports a filtered subset. Training never opens Test by default. Original serving checkpoints and app choices remain unchanged; fresh runs are saved separately under `experiments/`.
 
@@ -47,7 +47,10 @@ Tokenizer BKAI được tìm theo thứ tự: `ABSA_TOKENIZER_PATH`, `.cache/tok
 | `transformer_absa/` | Pipeline Transformer và registry Experiment 1B |
 | `experiment01/` | Giao thức, metric và báo cáo Experiment 1A |
 | `colab/`, `kaggle/` | Notebook, đóng gói và nhập kết quả từ GPU cloud |
-| `datasets/`, `artifacts/` | Dữ liệu gốc và bundle SVM |
+| `datasets/` | Dữ liệu gốc |
+| `artifacts/neural/`, `artifacts/svm*/` | Checkpoint neural và bundle SVM |
+| `requirements/` | Các nhóm thư viện cần cài |
+| `exports/` | Gói ZIP Colab/Kaggle và bản xuất Kaggle được sinh |
 | `experiments/`, `evaluations/` | Cấu hình, kết quả huấn luyện và đánh giá |
 | `docs/`, `tests/` | Hướng dẫn và kiểm tra hồi quy |
 
@@ -66,10 +69,10 @@ Chạy lệnh từ thư mục gốc dự án. Notebook trong gói Colab/Kaggle v
 | Tên trong app / tài liệu | Tài nguyên | Triển khai thực tế |
 | --- | --- | --- |
 | SVM | `artifacts/svm-probability/ML_Model`, `vectorizer_for_ML`, `metadata.json` | CountVectorizer tối đa 10.000 đặc trưng; 20 SVC RBF, C=10, gamma=0.01, probability=True, random_state=42 |
-| LSTM Raw | `CAE_checkpoint50.pth` | Embedding 150 → BiLSTM 75 mỗi hướng → mean pooling → 10 đầu ACD và 10 đầu SC; ngưỡng 0.40 |
-| LSTM + Attention | `ATAE_checkpoint20.pth` | Embedding 300 → LSTM 128 → bilinear attention với query học được; ngưỡng 0.25 |
-| Joint Model Share | `CAE_checkpoint41.pth` | Embedding 150 + BiLSTM; aspect/sentiment attention ở hai tầng; một MLP SC dùng chung; ngưỡng 0.40 |
-| Joint Model w/o Share | `CAE_woshare_checkpoint20.pth` | Joint attention; một MLP SC riêng cho từng khía cạnh; ngưỡng 0.25 |
+| LSTM Raw | `artifacts/neural/CAE_checkpoint50.pth` | Embedding 150 → BiLSTM 75 mỗi hướng → mean pooling → 10 đầu ACD và 10 đầu SC; ngưỡng 0.40 |
+| LSTM + Attention | `artifacts/neural/ATAE_checkpoint20.pth` | Embedding 300 → LSTM 128 → bilinear attention với query học được; ngưỡng 0.25 |
+| Joint Model Share | `artifacts/neural/CAE_checkpoint41.pth` | Embedding 150 + BiLSTM; aspect/sentiment attention ở hai tầng; một MLP SC dùng chung; ngưỡng 0.40 |
+| Joint Model w/o Share | `artifacts/neural/CAE_woshare_checkpoint20.pth` | Joint attention; một MLP SC riêng cho từng khía cạnh; ngưỡng 0.25 |
 
 “LSTM Raw” là tên baseline trong report. Kiểm tra code huấn luyện `LSTMBase` gốc và checkpoint xác nhận nó là BiLSTM, **không có Conv1D hay average+max pooling kép trong hình slide 24**. Không thêm tầng vào mô hình đã huấn luyện hoặc đổi trọng số để giả vờ khớp hình. Attention cũng không có bước nối aspect embedding trong phần lý thuyết ATAE của report. Hai khác biệt được công khai trên trang hiệu năng và trong audit.
 
@@ -160,7 +163,7 @@ Quy ước được ghi rõ: ACD macro trên mảng phẳng binary; SC macro ph�
 ## Kiểm tra
 
 ```bash
-.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pip install -r requirements/dev.txt
 .venv/bin/python -m pytest -q
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
@@ -193,7 +196,7 @@ Phương pháp xác suất và khác biệt giữa `predict`/`predict_proba` đ�
 | `GRADIO_SERVER_NAME` | `127.0.0.1` | Dùng `0.0.0.0` nếu cần lắng nghe từ container |
 | `GRADIO_SERVER_PORT` | `7860` | Cổng máy chủ |
 | `GRADIO_SHARE` | `false` | Chỉ tạo liên kết công khai khi chủ động đặt `true` |
-| `ABSA_MODEL_DIR` | Thư mục mã nguồn | Thư mục 4 checkpoint neural |
+| `ABSA_MODEL_DIR` | `artifacts/neural/` | Thư mục 4 checkpoint neural |
 | `ABSA_SVM_DIR` | `artifacts/svm-probability` cạnh mã nguồn | Bundle SVM có metadata/checksum |
 | `ABSA_TOKENIZER_PATH` | Tự tìm như trên | Tokenizer đã tải để chạy offline |
 | `HF_HOME` | Theo Hugging Face | Cache tải tokenizer |

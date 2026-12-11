@@ -212,7 +212,7 @@
     },
     "README_KAGGLE.md": {
       "source": "kaggle/README.md",
-      "source_sha256": "70197194a340a8d9fc1a49f32a351fcf19d8b24b014828adfb156284cf73c2d7",
+      "source_sha256": "ae89e733650d3a86c598ea4489e3129ef08d7252dc80204321c1157c8583b4c5",
       "portable_metadata_rewrite": false
     },
     "import_results.py": {

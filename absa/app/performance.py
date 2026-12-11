@@ -47,7 +47,7 @@ def performance_plot():
 def measured_results():
     path = ROOT / "evaluations" / "checkpoint_evaluation.json"
     if not path.is_file():
-        return [], "Chưa có kết quả đánh giá checkpoint được lưu. Xem MODEL_AUDIT.md."
+        return [], "Chưa có kết quả đánh giá checkpoint được lưu. Xem docs/MODEL_AUDIT.md."
     try:
         payload = json.loads(path.read_text())
         rows = [

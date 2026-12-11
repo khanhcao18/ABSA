@@ -9,7 +9,7 @@ from pathlib import Path
 from threading import RLock
 from time import perf_counter
 
-from absa.paths import ROOT
+from absa.paths import CHECKPOINT_DIR, ROOT
 
 MAX_CHARACTERS = 5000
 MAX_TOKENS = 128
@@ -154,7 +154,7 @@ def _load_model(key):
     if key not in NEURAL_MODELS:
         raise InferenceError("SVM dùng loader và vectorizer riêng.")
     spec = MODELS[key]
-    checkpoint = Path(os.environ.get("ABSA_MODEL_DIR", ROOT)) / spec.checkpoint
+    checkpoint = Path(os.environ.get("ABSA_MODEL_DIR", CHECKPOINT_DIR)) / spec.checkpoint
     if not checkpoint.is_file():
         raise InferenceError(
             f"Thiếu tệp mô hình {spec.checkpoint}. Hãy đặt tệp vào thư mục mô hình."
@@ -348,7 +348,7 @@ def model_status(verify=False):
                 artifact_dir() / n for n in ("ML_Model", "vectorizer_for_ML", "metadata.json")
             ]
         else:
-            required = [Path(os.environ.get("ABSA_MODEL_DIR", ROOT)) / spec.checkpoint]
+            required = [Path(os.environ.get("ABSA_MODEL_DIR", CHECKPOINT_DIR)) / spec.checkpoint]
         missing = [p.name for p in required if not p.is_file()]
         reason = "Thiếu " + ", ".join(missing) if missing else "Đủ tệp; chưa kiểm tra suy luận."
         available = not missing

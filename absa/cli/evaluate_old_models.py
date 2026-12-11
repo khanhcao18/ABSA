@@ -12,6 +12,7 @@ from threadpoolctl import threadpool_limits
 
 from absa.core.evaluation import scores, targets
 from absa.core.inference import MAX_TOKENS, MODELS, ROOT, _load_model, get_tokenizer
+from absa.paths import CHECKPOINT_DIR
 from experiment01.metrics import measure
 from experiment01.predictors import NeuralPredictor, SVMPredictor
 from training.data import read_split, sha256, transform_for
@@ -56,7 +57,9 @@ def evaluate(args):
             # Resolve the same optional model-directory override as the serving loader.
             import os
 
-            checkpoint = Path(os.environ.get("ABSA_MODEL_DIR", ROOT)) / MODELS[name].checkpoint
+            checkpoint = (
+                Path(os.environ.get("ABSA_MODEL_DIR", CHECKPOINT_DIR)) / MODELS[name].checkpoint
+            )
             inputs = [checkpoint]
             identity = dict(
                 model=name,

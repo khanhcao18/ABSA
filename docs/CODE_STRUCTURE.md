@@ -29,6 +29,11 @@ training/                  Dữ liệu, vòng lặp huấn luyện neural và mo
 transformer_absa/          Pipeline Transformer: train, resume, evaluate, audit
 experiment01/              Giao thức và metric dùng cho Experiment 1A
 colab/, kaggle/            Notebook, exporter và công cụ nhận kết quả
+artifacts/neural/          Bốn checkpoint neural dùng khi suy luận
+artifacts/svm*/            Bundle SVM và vectorizer
+requirements/             Các nhóm thư viện base, dev, training, transformers
+exports/                  ZIP Colab/Kaggle và thư mục Kaggle được sinh
+docs/                     Hướng dẫn, bản đồ mã nguồn và MODEL_AUDIT.md
 tests/                     Kiểm tra hồi quy
 ```
 
@@ -66,8 +71,10 @@ Các lệnh Python trước đây ở thư mục gốc được chuyển vào `a
 
 ## Tài nguyên và tệp được sinh
 
-Dữ liệu gốc ở `datasets/`, bundle SVM ở `artifacts/`, bốn checkpoint neural vẫn ở thư mục gốc. Kết quả nghiên cứu ở `experiments/` và `evaluations/`; việc sắp xếp mã không di chuyển chúng.
+Dữ liệu gốc ở `datasets/`, bundle SVM ở `artifacts/svm*/`, bốn checkpoint neural ở `artifacts/neural/`. Kết quả nghiên cứu ở `experiments/` và `evaluations/`.
 
-`kaggle_export/`, `absa_kaggle.zip` và `absa_colab.zip` được tạo từ mã nguồn bằng hai exporter. Sửa mã nguồn rồi tạo lại gói; các tệp chạy ở gốc của gói cloud chỉ chuyển tiếp vào `absa/cli/` để notebook hiện tại tiếp tục hoạt động.
+`exports/kaggle/`, `exports/absa_kaggle.zip` và `exports/absa_colab.zip` được tạo từ mã nguồn bằng hai exporter. Sửa mã nguồn rồi tạo lại gói; các tệp chạy ở gốc của gói cloud chỉ chuyển tiếp vào `absa/cli/` để notebook hiện tại tiếp tục hoạt động.
+
+Các nhóm thư viện ở `requirements/base.txt`, `requirements/dev.txt`, `requirements/training.txt` và `requirements/transformers.txt`. Tệp `requirements.txt` ở gốc chuyển tiếp đến nhóm base để lệnh cài đặt quen thuộc vẫn hoạt động.
 
 Các package `__init__.py` không nạp mô hình. Giao diện gọi `absa.core.inference`, nơi nạp từng mô hình khi cần; các lệnh Transformer dùng trực tiếp pipeline nghiên cứu để tránh phụ thuộc Gradio.

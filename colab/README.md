@@ -4,7 +4,7 @@ Reuse of the existing full-encoder ABSA trainer and final evaluation. This adds 
 
 ## Start
 
-1. Upload the generated **absa_colab.zip** to **My Drive/ABSA_Experiment1B/absa_colab.zip** using Google Drive. It includes the exact Train 6,813 / derived Dev 973 / frozen clean Test 2,217, sample IDs, split/audit manifests, actual 1A benchmark/predictions, current CUDA trainer, canonical labels, preprocessing asset hashes and four notebooks. Keep the data/results private and preserve source notices.
+1. Upload the generated **exports/absa_colab.zip** to **My Drive/ABSA_Experiment1B/absa_colab.zip** using Google Drive. It includes the exact Train 6,813 / derived Dev 973 / frozen clean Test 2,217, sample IDs, split/audit manifests, actual 1A benchmark/predictions, current CUDA trainer, canonical labels, preprocessing asset hashes and four notebooks. Keep the data/results private and preserve source notices.
 2. Open https://colab.research.google.com/ → **File → Upload notebook**. Upload one of `colab/train_phobert.ipynb`, `train_bamibert.ipynb`, `train_goibert.ipynb`, `train_cafebert.ipynb` from this workspace. Each notebook is independent.
 3. **Runtime → Change runtime type → GPU**; choose **T4** if offered. GPU type and availability depend on your allocation. There is no CPU training fallback or multi-GPU/DDP assumption.
 4. For gated model access, use Colab's **Secrets** (key icon), add **HF_TOKEN** with your approved Hugging Face account's Read token, and enable notebook access. Do not put the token in cells, Git URLs, Drive packages or notebook outputs. Model-page access approval is still required independently of token login.

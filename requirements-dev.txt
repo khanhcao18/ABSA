@@ -1,3 +1,0 @@
--r requirements-training.txt
-pytest>=9,<10
-ruff>=0.17,<1

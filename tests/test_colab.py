@@ -57,7 +57,7 @@ def test_colab_notebooks_compile_and_have_expected_profiles():
 
 
 def test_colab_archive_is_complete_portable_and_standalone(tmp_path):
-    with zipfile.ZipFile(ROOT / "absa_colab.zip") as z:
+    with zipfile.ZipFile(ROOT / "exports/absa_colab.zip") as z:
         assert z.testzip() is None
         manifest = json.loads(z.read("PACKAGE_MANIFEST.json"))
         assert set(z.namelist()) == set(manifest["files"]) | {"PACKAGE_MANIFEST.json"}
@@ -96,7 +96,7 @@ assert 'gradio' not in sys.modules
 
 def test_package_setup_is_idempotent_and_protects_existing_outputs(tmp_path):
     repository = tmp_path / "repository"
-    archive = ROOT / "absa_colab.zip"
+    archive = ROOT / "exports/absa_colab.zip"
     support.prepare_package(archive, repository)
     keep = repository / "experiments/exp01b_sota/runs/keep.txt"
     keep.parent.mkdir(parents=True)

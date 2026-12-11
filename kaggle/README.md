@@ -108,4 +108,4 @@ The ZIP and notebooks are generated and checked locally, without full Mac traini
 .venv/bin/python kaggle/build_export.py
 ```
 
-The builder replaces only its marked generated `kaggle_export/` directory and regenerates `absa_kaggle.zip`. It never writes to local experiment run directories. Notebook formatting is optional; generated cells are plain executable Python.
+The builder replaces only its marked generated `exports/kaggle/` directory and regenerates `exports/absa_kaggle.zip`. It never writes to local experiment run directories. Notebook formatting is optional; generated cells are plain executable Python.
