@@ -13,8 +13,8 @@ done
 root=experiments/exp01b_sota
 mkdir -p "$root/logs" "$root/runs"
 .venv/bin/python -m transformer_absa.audit > "$root/logs/preflight_experiment1a.log" 2>&1
-if [[ " ${models[*]} " == *" phobert "* ]]; then .venv/bin/python setup_transformers.py --segmenter; fi
-.venv/bin/python audit_transformer_data.py --models "${models[@]}" cafebert | tee "$root/logs/preflight_data_$(date +%Y%m%d_%H%M%S).log"
+if [[ " ${models[*]} " == *" phobert "* ]]; then .venv/bin/python -m absa.cli.setup_transformers --segmenter; fi
+.venv/bin/python -m absa.cli.audit_transformer_data --models "${models[@]}" cafebert | tee "$root/logs/preflight_data_$(date +%Y%m%d_%H%M%S).log"
 .venv/bin/python - "${models[@]}" <<'PY'
 import json,sys
 from pathlib import Path
@@ -57,7 +57,7 @@ PY
   fi
   log="$root/logs/${model}_seed42_$(date +%Y%m%d_%H%M%S).log"
   echo "FULL fine-tuning: $model; log=$log"
-  HF_HUB_DISABLE_XET=1 .venv/bin/python -u train_transformer.py \
+  HF_HUB_DISABLE_XET=1 .venv/bin/python -u -m absa.cli.train_transformer \
     --model-name "$model" --output "$output" \
     --epochs 5 --learning-rate 2e-5 \
     --batch-size "${ABSA_MICRO_BATCH:-8}" \

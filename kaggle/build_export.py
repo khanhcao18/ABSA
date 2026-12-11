@@ -22,7 +22,7 @@ def extracted(relative, names, header):
         for n in tree.body
         if isinstance(n, (ast.FunctionDef, ast.ClassDef))
     }
-    return header + "\n\n" + "\n\n".join(definitions[name] for name in names) + "\n"
+    return header + "\n\n\n" + "\n\n\n".join(definitions[name] for name in names) + "\n"
 
 
 def portable(value):
@@ -65,14 +65,27 @@ def build(output=None, archive=None):
         )
 
     for name in [
-        "train_transformer.py",
-        "evaluate_transformer.py",
-        "audit_transformer_data.py",
-        "verify_transformer_smoke.py",
-        "setup_transformers.py",
-        "evaluation.py",
+        "absa/__init__.py",
+        "absa/cli/__init__.py",
+        "absa/core/__init__.py",
+        "absa/models/__init__.py",
+        "absa/core/evaluation.py",
     ]:
         copy(name)
+    # Same source layout locally and in exports; adapters preserve notebook commands.
+    for command in [
+        "train_transformer",
+        "evaluate_transformer",
+        "audit_transformer_data",
+        "verify_transformer_smoke",
+        "setup_transformers",
+    ]:
+        copy(f"absa/cli/{command}.py")
+        (output / f"{command}.py").write_text(
+            f'"""Notebook entry point; see absa.cli.{command}."""\n\n'
+            f"from absa.cli.{command} import main\n\n"
+            'if __name__ == "__main__":\n    main()\n'
+        )
     for file in (REPO / "transformer_absa").glob("*.py"):
         if file.name != "audit.py":
             copy(str(file.relative_to(REPO)))
@@ -87,26 +100,29 @@ def build(output=None, archive=None):
         extracted(
             "training/data.py",
             ["sha256", "review_key", "read_split"],
-            '"""Exact existing data helpers; unused recurrent preprocessing dependencies omitted."""\nimport hashlib\nimport re\nimport unicodedata\nfrom pathlib import Path\nimport pandas as pd\nfrom evaluation import targets',
+            '"""Exact existing data helpers; unused recurrent preprocessing dependencies omitted."""\n\nimport hashlib\nimport re\nimport unicodedata\nfrom pathlib import Path\n\nimport pandas as pd\n\nfrom absa.core.evaluation import targets',
         )
     )
     (output / "training/models.py").write_text(
         extracted(
             "training/models.py",
             ["seed_everything", "choose_device"],
-            '"""Exact existing device/seed functions; no Gradio or legacy model import."""\nimport os\nimport random\nimport numpy as np\nimport torch',
+            '"""Exact existing device/seed functions; no Gradio or legacy model import."""\n\nimport os\nimport random\n\nimport numpy as np\nimport torch',
         )
     )
-    tree = ast.parse((REPO / "m_ml.py").read_text())
-    constants = {}
+    model_source = (REPO / "absa/models/svm.py").read_text()
+    tree = ast.parse(model_source)
+    constants = []
     for node in tree.body:
-        if isinstance(node, ast.Assign):
-            for target in node.targets:
-                if isinstance(target, ast.Name) and target.id in ("ASPECTS", "SENTIMENTS"):
-                    constants[target.id] = ast.literal_eval(node.value)
-    (output / "m_ml.py").write_text(
-        '"""Canonical constants only; no SVM artifacts or UI required."""\n'
-        + "".join(f"{k} = {v!r}\n" for k, v in constants.items())
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id in ("ASPECTS", "SENTIMENTS")
+            for target in node.targets
+        ):
+            constants.append(ast.get_source_segment(model_source, node))
+    (output / "absa/models/svm.py").write_text(
+        '"""Canonical constants only; no SVM artifacts or UI required."""\n\n'
+        + "\n".join(constants)
+        + "\n"
     )
     for relative in [
         "experiments/splits/derived_seed42/train.csv",

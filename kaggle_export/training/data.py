@@ -1,16 +1,22 @@
 """Exact existing data helpers; unused recurrent preprocessing dependencies omitted."""
+
 import hashlib
 import re
 import unicodedata
 from pathlib import Path
+
 import pandas as pd
-from evaluation import targets
+
+from absa.core.evaluation import targets
+
 
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
+
 def review_key(text):
     return re.sub(r"\s+", " ", unicodedata.normalize("NFC", text).casefold()).strip()
+
 
 def read_split(path):
     path = Path(path)

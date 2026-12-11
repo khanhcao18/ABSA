@@ -8,8 +8,8 @@ import numpy as np
 import torch
 from sklearn.metrics import confusion_matrix
 
-from evaluation import SENTIMENT_INDEX
-from m_ml import ASPECTS
+from absa.core.evaluation import SENTIMENT_INDEX
+from absa.models.svm import ASPECTS
 from training.data import read_split, sha256
 from transformer_absa.common import write_json
 from transformer_absa.runtime import synchronize

@@ -183,7 +183,7 @@ def download_pretrained(model, log_directory="/kaggle/working/logs"):
         if json.loads(asset_manifest.read_text()) != json.loads(expected.read_text()):
             raise ValueError("Segmenter manifest differs from frozen preprocessing assets")
         run_logged(
-            [sys.executable, "setup_transformers.py", "--segmenter"],
+            [sys.executable, "-m", "absa.cli.setup_transformers", "--segmenter"],
             Path(log_directory) / "segmenter.log",
         )
     return result
@@ -221,7 +221,7 @@ def audited_protocol(model, log_directory="/kaggle/working/logs"):
     from transformer_absa.common import ROOT
 
     run_logged(
-        [sys.executable, "audit_transformer_data.py", "--models", model],
+        [sys.executable, "-m", "absa.cli.audit_transformer_data", "--models", model],
         Path(log_directory) / (model + "_data_audit.log"),
     )
     pointer = json.loads((ROOT / "protocols/latest.json").read_text())
@@ -255,7 +255,8 @@ def training_command(
     command = [
         sys.executable,
         "-u",
-        "train_transformer.py",
+        "-m",
+        "absa.cli.train_transformer",
         "--model-name",
         model,
         "--output",

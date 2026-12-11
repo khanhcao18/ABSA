@@ -7,7 +7,7 @@ import pytest
 import torch
 from transformers import BertTokenizerFast, RobertaConfig, RobertaModel
 
-from evaluation import targets
+from absa.core.evaluation import targets
 from experiment01.metrics import measure
 from training.data import sha256
 from transformer_absa import engine
@@ -261,7 +261,7 @@ def test_latency_percentiles_are_batch_percentiles():
 def test_final_test_explicit_guard_and_smoke_rejection(tmp_path):
     from types import SimpleNamespace
 
-    from evaluate_transformer import run
+    from absa.cli.evaluate_transformer import run
 
     with pytest.raises(ValueError, match="final-test"):
         run(SimpleNamespace(final_test=False))

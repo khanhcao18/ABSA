@@ -9,9 +9,9 @@ import pandas as pd
 import pytest
 import torch
 
-from evaluate_trained import checked_frame, evaluate, reference_frame
-from inference import NEURAL_MODELS, get_tokenizer
-from plot_training import plot_runs
+from absa.cli.evaluate_trained import checked_frame, evaluate, reference_frame
+from absa.cli.plot_training import plot_runs
+from absa.core.inference import NEURAL_MODELS, get_tokenizer
 from training.data import derive_splits, ensure_disjoint, read_split
 from training.engine import train_neural
 from training.models import choose_device, forward, make_model, seed_everything
@@ -198,7 +198,7 @@ def test_original_splits_not_mutated_and_transformed_duplicates_grouped(tmp_path
     result = derive_splits(source, tmp_path / "split", fraction=0.33, seed=2)
     assert source.read_bytes() == original and not result["original_dev_available"]
     left, right = read_split(tmp_path / "split/train.csv"), read_split(tmp_path / "split/dev.csv")
-    from preprocessing import preprocess_svm
+    from absa.core.preprocessing import preprocess_svm
 
     ensure_disjoint(left, right, preprocess_svm)
     assert result["rows"]["train"] + result["rows"]["dev"] == 6

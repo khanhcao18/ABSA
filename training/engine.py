@@ -13,8 +13,8 @@ import torch
 from torch.utils.data import DataLoader
 from tqdm.auto import tqdm
 
-from evaluation import SENTIMENT_INDEX, scores
-from m_ml import ASPECTS
+from absa.core.evaluation import SENTIMENT_INDEX, scores
+from absa.models.svm import ASPECTS
 from training.data import encode_frame, ensure_disjoint, read_split, sha256, transform_for
 from training.models import (
     choose_device,
@@ -194,8 +194,8 @@ def train_neural(config, tokenizer):
             str(p): sha256(p)
             for p in [
                 Path(module.__file__),
-                Path("model_utils.py"),
-                Path("preprocessing.py"),
+                Path("absa/models/utils.py"),
+                Path("absa/core/preprocessing.py"),
                 Path(__file__),
                 Path("training/models.py"),
                 Path("training/data.py"),

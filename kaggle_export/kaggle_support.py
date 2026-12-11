@@ -57,13 +57,13 @@ def verify_package(root="."):
     )
 
 
-def assert_cuda():
+def assert_cuda(platform="Kaggle"):
     import torch
     from packaging.version import Version
 
     if Version(torch.__version__.split("+")[0]) < Version("2.6"):
         raise RuntimeError(
-            "Existing PyTorch is too old. Select a recent Kaggle GPU image; this package does not replace Torch/CUDA automatically."
+            f"Existing PyTorch is too old. Select a recent {platform} GPU runtime; this package does not replace Torch/CUDA automatically."
         )
     if not torch.cuda.is_available():
         raise RuntimeError(
@@ -84,13 +84,13 @@ def assert_cuda():
     )
 
 
-def install_missing(model):
+def install_missing(model, requirements="requirements-kaggle.txt"):
     """Install only incompatible/missing non-Torch requirements; retain Kaggle CUDA."""
     from packaging.requirements import Requirement
 
     before = importlib.metadata.version("torch")
     requested = []
-    for line in Path("requirements-kaggle.txt").read_text().splitlines():
+    for line in Path(requirements).read_text().splitlines():
         line = line.strip()
         if line and not line.startswith("#"):
             requested.append(line)
@@ -148,7 +148,7 @@ def authenticate():
     print("HF_TOKEN configured:", bool(os.environ.get("HF_TOKEN")))
 
 
-def download_pretrained(model):
+def download_pretrained(model, log_directory="/kaggle/working/logs"):
     from huggingface_hub import snapshot_download
 
     from transformer_absa.common import MODELS, ROOT
@@ -183,8 +183,8 @@ def download_pretrained(model):
         if json.loads(asset_manifest.read_text()) != json.loads(expected.read_text()):
             raise ValueError("Segmenter manifest differs from frozen preprocessing assets")
         run_logged(
-            [sys.executable, "setup_transformers.py", "--segmenter"],
-            Path("/kaggle/working/logs/segmenter.log"),
+            [sys.executable, "-m", "absa.cli.setup_transformers", "--segmenter"],
+            Path(log_directory) / "segmenter.log",
         )
     return result
 
@@ -217,12 +217,12 @@ def run_logged(command, log):
             raise subprocess.CalledProcessError(code, command)
 
 
-def audited_protocol(model):
+def audited_protocol(model, log_directory="/kaggle/working/logs"):
     from transformer_absa.common import ROOT
 
     run_logged(
-        [sys.executable, "audit_transformer_data.py", "--models", model],
-        Path("/kaggle/working/logs") / (model + "_data_audit.log"),
+        [sys.executable, "-m", "absa.cli.audit_transformer_data", "--models", model],
+        Path(log_directory) / (model + "_data_audit.log"),
     )
     pointer = json.loads((ROOT / "protocols/latest.json").read_text())
     manifest = Path(pointer["manifest"])
@@ -255,7 +255,8 @@ def training_command(
     command = [
         sys.executable,
         "-u",
-        "train_transformer.py",
+        "-m",
+        "absa.cli.train_transformer",
         "--model-name",
         model,
         "--output",

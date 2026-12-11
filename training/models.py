@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from inference import NEURAL_MODELS
+from absa.core.inference import NEURAL_MODELS
 from training.data import sha256
 
 

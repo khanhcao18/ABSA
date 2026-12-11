@@ -11,9 +11,9 @@ import pandas as pd
 import torch
 from torch.utils.data import TensorDataset
 
-from evaluation import SENTIMENT_INDEX, targets
-from m_ml import ASPECTS
-from preprocessing import preprocess_attention, preprocess_neural_original, preprocess_svm
+from absa.core.evaluation import SENTIMENT_INDEX, targets
+from absa.core.preprocessing import preprocess_attention, preprocess_neural_original, preprocess_svm
+from absa.models.svm import ASPECTS
 
 
 def sha256(path):

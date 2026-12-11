@@ -6,12 +6,18 @@ from unittest.mock import patch
 import pytest
 import torch
 
-from inference import NEURAL_MODELS, InferenceError, _load_model, predict, validate_request
+from absa.core.inference import (
+    NEURAL_MODELS,
+    InferenceError,
+    _load_model,
+    predict,
+    validate_request,
+)
 
 
 @pytest.mark.parametrize("text", [None, "", " \n ", "123 !!!", "😀", "a" * 5001])
 def test_invalid_reviews_are_rejected_before_loading_resources(text):
-    with patch("inference.get_tokenizer") as tokenizer:
+    with patch("absa.core.inference.get_tokenizer") as tokenizer:
         with pytest.raises(ValueError):
             predict(text)
         tokenizer.assert_not_called()

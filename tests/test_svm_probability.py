@@ -6,10 +6,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from inference import InferenceError, predict
-from m_ml import ROOT, SENTIMENTS, artifact_dir, load_svm, predict_svm_with_scores
-from preprocessing import preprocess_svm
-from train_svm import train
+from absa.cli.train_svm import train
+from absa.core.inference import InferenceError, predict
+from absa.core.preprocessing import preprocess_svm
+from absa.models.svm import ROOT, SENTIMENTS, artifact_dir, load_svm, predict_svm_with_scores
 
 TEXT = "Camera chụp đẹp nhưng pin yếu và giá hơi cao."
 

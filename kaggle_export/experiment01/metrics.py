@@ -3,7 +3,7 @@
 import numpy as np
 from sklearn.metrics import f1_score
 
-from m_ml import ASPECTS
+from absa.models.svm import ASPECTS
 
 
 def ratio(numerator, denominator):

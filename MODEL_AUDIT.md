@@ -21,7 +21,7 @@ At the user's request, the default SVM has been changed to a **new Train-only, p
 - Do not renormalize away the original sentiment absence class (-1). Absent aspects retain null sentiment/SC score. If a detected aspect receives SC=-1, retain “Chưa gán nhãn” and no SC confidence. The original independent-output limitation remains explicit.
 - `load_svm` validates probability metadata against fitted estimator flags/calibration parameters. Score decoding verifies class order, distribution shape, finiteness, bounds and normalization. Invalid probability outputs produce errors, not invented percentages.
 - Single-review results, comparison, batches and CSV/JSON exports use the same fitted probabilities. Exported `score_method=libsvm_platt_cv5` distinguishes these values from neural sigmoid/softmax and from the original SVM's null scores.
-- Reproduction command: `.venv/bin/python train_svm.py --probability --seed 42 --output artifacts/svm-probability-new`. Never overwrite the original bundle; the trainer refuses nonempty output directories.
+- Reproduction command: `.venv/bin/python -m absa.cli.train_svm --probability --seed 42 --output artifacts/svm-probability-new`. Never overwrite the original bundle; the trainer refuses nonempty output directories.
 - Training parameters, split hashes, artifact hashes and newly measured Test F1 are saved in the new bundle's `metadata.json`. Current all-model metrics are in `evaluations/checkpoint_evaluation.json`; probability quality (Brier/log loss with explicit definitions) is in `evaluations/svm_probability_evaluation.json`. These are separate from the **reported experimental results**, which remain unchanged.
 - The previous original-SVM diagnostics are preserved in `evaluations/checkpoint_evaluation_original_svm.json`. The leakage warning below refers to that original model; it is not a claim that the newly trained variant uses Test for fitting.
 
@@ -75,7 +75,7 @@ These are source-material/provenance limitations. They remain visible in the app
 | Original application issue | Resolution / remaining limit |
 | --- | --- |
 | Only four neural options, inconsistent names | Registry now contains the five exact names; old Python IDs remain aliases |
-| `m_ml.py` only raised NotImplementedError | Integrated original fitted SVM and vectorizer, checked shapes, classes, version and SHA-256 |
+| `absa/models/svm.py` only raised NotImplementedError | Integrated original fitted SVM and vectorizer, checked shapes, classes, version and SHA-256 |
 | sklearn 1.9.1 could not run pickled 1.6.0 SVC (`_effective_probability` missing) | Pinned **scikit-learn 1.6.0**; verified actual predictions |
 | All neural models used one modified preprocessing transform | Separate source-based transforms for Attention, baseline/Joint and SVM |
 | Generic label conversion could conflate sentiment orders | Preserve each model's actual order and decode to canonical aspect/sentiment names |
@@ -176,7 +176,7 @@ Missing assets:
 - Full neural training logs, exact original split membership, embedding initialization files and independently verified checkpoint-to-reported-score correspondence.
 - A trained model implementing all layers in the LSTM slide diagram, or a checkpoint for the theoretical aspect-concatenated ATAE variant.
 
-**No full-dataset model retraining was necessary for integration**, because fitted SVM artifacts were found and run successfully. A portable reconstruction is provided in `train_svm.py`: CountVectorizer and the same 20 RBF SVC estimators, same labels/transform, but vocabulary/classifiers fit **Train only**. Provided Dev/Test stay separate. No missing Dev is invented, no Test tuning occurs, and output goes to a new directory with metadata, mappings, hashes and explicit metrics. This train-only correction is a documented methodological change from the leaked original training script; resulting scores are not claimed as original report scores.
+**No full-dataset model retraining was necessary for integration**, because fitted SVM artifacts were found and run successfully. A portable reconstruction is provided in `absa/cli/train_svm.py`: CountVectorizer and the same 20 RBF SVC estimators, same labels/transform, but vocabulary/classifiers fit **Train only**. Provided Dev/Test stay separate. No missing Dev is invented, no Test tuning occurs, and output goes to a new directory with metadata, mappings, hashes and explicit metrics. This train-only correction is a documented methodological change from the leaked original training script; resulting scores are not claimed as original report scores.
 
 The test suite actually fits this trainer on **400 real labelled reviews in a temporary fixture**, reloads the saved model and verifies a test-only token is absent from its vocabulary. That temporary model is not integrated into the app and its scores are not published as project results. Default serving remains the recovered original SVM.
 
@@ -198,7 +198,7 @@ Best **according to the report**: Joint Model w/o Share for both metrics. Differ
 
 ### Independently measured artifact diagnostics
 
-Run: `python evaluate.py`, all **2,224 Test.csv rows**, default serving thresholds, current source-based preprocessing, CPU, fixed tokenizer revision. Full figures and identities are in `evaluations/checkpoint_evaluation.json`. These values are **not interchangeable with the report's table**.
+Run: `python -m absa.cli.evaluate`, all **2,224 Test.csv rows**, default serving thresholds, current source-based preprocessing, CPU, fixed tokenizer revision. Full figures and identities are in `evaluations/checkpoint_evaluation.json`. These values are **not interchangeable with the report's table**.
 
 | Model | ACD flat macro F1 (%) | SC flat macro incl. absence (%) | SC macro on gold-present aspects (%) |
 | --- | ---: | ---: | ---: |

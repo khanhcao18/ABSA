@@ -52,7 +52,7 @@ def import_results(archive, destination):
         # Validate local population and metric definitions before installing any new run.
         import numpy as np
 
-        from evaluation import targets
+        from absa.core.evaluation import targets
         from experiment01.metrics import measure
         from transformer_absa.evaluation import frozen_frame, load_protocol
 

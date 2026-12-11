@@ -10,9 +10,9 @@ Experiment 1A: 6,813 Train / 973 derived Dev; four neural runs completed 20 epoc
 
 ```bash
 .venv/bin/python -m pip install -r requirements-transformers.txt
-.venv/bin/python setup_transformers.py --segmenter
+.venv/bin/python -m absa.cli.setup_transformers --segmenter
 .venv/bin/python -m transformer_absa.audit
-.venv/bin/python audit_transformer_data.py --models phobert bamibert cafebert
+.venv/bin/python -m absa.cli.audit_transformer_data --models phobert bamibert cafebert
 .venv/bin/python -m pytest tests/test_experiment01.py tests/test_transformer_absa.py -q
 ```
 
@@ -29,12 +29,12 @@ Four full-width, pretrained MPS runs were tested: PhoBERT and BamiBERT with 4 Tr
 To run a new bounded smoke test, choose a NEW output:
 
 ```bash
-.venv/bin/python train_transformer.py --model-name phobert \
+.venv/bin/python -m absa.cli.train_transformer --model-name phobert \
   --output experiments/exp01b_sota/smoke_tests/phobert_user_check \
   --smoke --epochs 1 --train-limit 32 --dev-limit 8 \
   --batch-size 8 --gradient-accumulation-steps 2 --max-length 128 \
   --gradient-checkpointing --device mps
-.venv/bin/python verify_transformer_smoke.py \
+.venv/bin/python -m absa.cli.verify_transformer_smoke \
   --run experiments/exp01b_sota/smoke_tests/phobert_user_check --device mps
 ```
 
@@ -71,7 +71,7 @@ The script always checks existing run metadata before skipping; keep different h
 PhoBERT:
 
 ```bash
-.venv/bin/python -u train_transformer.py --model-name phobert \
+.venv/bin/python -u -m absa.cli.train_transformer --model-name phobert \
   --output experiments/exp01b_sota/runs/phobert_seed42 \
   --epochs 5 --learning-rate 2e-5 --batch-size 8 \
   --gradient-accumulation-steps 2 --max-length 128 \
@@ -83,7 +83,7 @@ PhoBERT:
 BamiBERT:
 
 ```bash
-.venv/bin/python -u train_transformer.py --model-name bamibert \
+.venv/bin/python -u -m absa.cli.train_transformer --model-name bamibert \
   --output experiments/exp01b_sota/runs/bamibert_seed42 \
   --epochs 5 --learning-rate 2e-5 --batch-size 8 \
   --gradient-accumulation-steps 2 --max-length 128 \
@@ -95,8 +95,8 @@ BamiBERT:
 Optional GoiBERT-M (paper name GoiBERT-large), after access approval:
 
 ```bash
-.venv/bin/python audit_transformer_data.py --models phobert bamibert cafebert goibert
-.venv/bin/python train_transformer.py --model-name goibert \
+.venv/bin/python -m absa.cli.audit_transformer_data --models phobert bamibert cafebert goibert
+.venv/bin/python -m absa.cli.train_transformer --model-name goibert \
   --output experiments/exp01b_sota/runs/goibert_seed42 \
   --epochs 5 --learning-rate 2e-5 --batch-size 8 \
   --gradient-accumulation-steps 2 --max-length 128 \
@@ -111,7 +111,7 @@ Upload the current repository code, the two derived CSVs, and Experiment 1A's da
 
 ```bash
 python -m pip install -r requirements-transformers.txt
-python -u train_transformer.py --model-name cafebert \
+python -u -m absa.cli.train_transformer --model-name cafebert \
   --train experiments/splits/derived_seed42/train.csv \
   --dev experiments/splits/derived_seed42/dev.csv \
   --output experiments/exp01b_sota/runs/cafebert_seed42 \
@@ -120,14 +120,14 @@ python -u train_transformer.py --model-name cafebert \
   --gradient-checkpointing --seed 42 --patience 2 --device cuda
 ```
 
-This explicitly uses a smaller microbatch with effective batch 16, float32 and the same other defaults. Replace `cafebert` with `phobert`/`bamibert` to train those on CUDA. PhoBERT additionally needs Java and `python setup_transformers.py --segmenter`. No multi-GPU/DDP or mixed-precision claim is made. Copy the finished run directory (including encoder config, tokenizer, checkpoints and logs) back to your Mac for same-hardware inference comparisons. If training-reference absolute paths differ, keep the recorded metadata intact and use `--train-reference`/`--dev-reference` on evaluation to locate byte-identical CSVs.
+This explicitly uses a smaller microbatch with effective batch 16, float32 and the same other defaults. Replace `cafebert` with `phobert`/`bamibert` to train those on CUDA. PhoBERT additionally needs Java and `python -m absa.cli.setup_transformers --segmenter`. No multi-GPU/DDP or mixed-precision claim is made. Copy the finished run directory (including encoder config, tokenizer, checkpoints and logs) back to your Mac for same-hardware inference comparisons. If training-reference absolute paths differ, keep the recorded metadata intact and use `--train-reference`/`--dev-reference` on evaluation to locate byte-identical CSVs.
 
 ## Safe recovery
 
 A failed run is not overwritten. `last.pt` records the last completed epoch, optimizer/scheduler/RNG and shuffle state. Resume into a NEW directory with identical schedule/hyperparameters (example for the PhoBERT defaults):
 
 ```bash
-.venv/bin/python train_transformer.py --model-name phobert \
+.venv/bin/python -m absa.cli.train_transformer --model-name phobert \
   --output experiments/exp01b_sota/runs/phobert_seed42_recovered \
   --resume experiments/exp01b_sota/runs/phobert_seed42/last.pt \
   --epochs 5 --learning-rate 2e-5 --batch-size 8 \
@@ -145,7 +145,7 @@ After full local PhoBERT/BamiBERT training:
 
 ```bash
 for model in phobert bamibert; do
-  .venv/bin/python evaluate_transformer.py \
+  .venv/bin/python -m absa.cli.evaluate_transformer \
     --run "experiments/exp01b_sota/runs/${model}_seed42" \
     --output "experiments/exp01b_sota/metrics/${model}_seed42" \
     --final-test --device mps --batch-size 32 --repeats 3
@@ -155,7 +155,7 @@ done
 CafeBERT after copying its CUDA-trained run back (CPU evaluation is slower but avoids larger MPS allocations):
 
 ```bash
-.venv/bin/python evaluate_transformer.py \
+.venv/bin/python -m absa.cli.evaluate_transformer \
   --run experiments/exp01b_sota/runs/cafebert_seed42 \
   --output experiments/exp01b_sota/metrics/cafebert_seed42 \
   --train-reference experiments/splits/derived_seed42/train.csv \
@@ -170,19 +170,19 @@ Optional GoiBERT evaluation: use the same command with `goibert_seed42` after it
 After all desired full models are trained, obtain comparable latency on the same CPU/batch/samples (this can be slow for Transformers):
 
 ```bash
-.venv/bin/python benchmark_absa_efficiency.py --include-baselines \
+.venv/bin/python -m absa.cli.benchmark_absa_efficiency --include-baselines \
   --transformer-runs experiments/exp01b_sota/runs/phobert_seed42 \
                      experiments/exp01b_sota/runs/bamibert_seed42 \
   --batch-size 32 --repeats 3 \
   --output experiments/exp01b_sota/metrics/efficiency_cpu_all
-.venv/bin/python generate_exp01b_report.py \
+.venv/bin/python -m absa.cli.generate_exp01b_report \
   --efficiency experiments/exp01b_sota/metrics/efficiency_cpu_all/efficiency.json
 ```
 
 Without new full models:
 
 ```bash
-.venv/bin/python generate_exp01b_report.py
+.venv/bin/python -m absa.cli.generate_exp01b_report
 ```
 
 The generator accepts only full-model metrics on matching frozen IDs and retains pending entries as null. It produces CSV/JSON/LaTeX tables, actual per-aspect/confusion/size plots, learning curves with explicit smoke labels, and same-hardware efficiency plots. Literature rows are kept in separate files and are not benchmark measurements from our project.

@@ -91,7 +91,7 @@ From the repository root:
 
 ```bash
 .venv/bin/python -m pytest tests/test_experiment01.py -q
-.venv/bin/python run_experiment01.py --output experiments/exp01_main_reproduction --batch-size 32 --repeats 3
+.venv/bin/python -m absa.cli.run_experiment01 --output experiments/exp01_main_reproduction --batch-size 32 --repeats 3
 ```
 
 The output must be new/empty. Existing experiments and model runs are not overwritten. To regenerate figures/tables from recorded artifacts without inference:

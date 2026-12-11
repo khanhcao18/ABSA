@@ -4,9 +4,9 @@ from unittest.mock import patch
 
 import gradio as gr
 
-from data import preprocess_text
-from inference import InferenceError, Prediction
-from main import build_app, compare_models, infer_single_comment
+from absa.app.main import build_app, compare_models, infer_single_comment
+from absa.core.inference import InferenceError, Prediction
+from absa.core.legacy_data import preprocess_text
 
 
 def test_preprocessing_unicode_and_whitespace():
@@ -42,7 +42,7 @@ def sample_result(truncated=False):
 
 
 def test_ui_shows_scores_and_truncation_without_losing_input():
-    with patch("main.predict", return_value=sample_result(True)):
+    with patch("absa.app.main.predict", return_value=sample_result(True)):
         summary, status, rows, details, original = infer_single_comment("Camera đẹp", "CAE")
     assert "Tích cực" in summary
     assert "128 token" in status
@@ -52,7 +52,9 @@ def test_ui_shows_scores_and_truncation_without_losing_input():
 
 
 def test_error_clears_stale_results_and_escapes_html():
-    with patch("main.predict", side_effect=InferenceError("Lỗi <script>alert(1)</script>")):
+    with patch(
+        "absa.app.main.predict", side_effect=InferenceError("Lỗi <script>alert(1)</script>")
+    ):
         summary, _, rows, details, original = infer_single_comment("Pin tốt")
     assert "<script>" not in summary
     assert rows == [] and details == {} and original == ""
@@ -65,7 +67,7 @@ def test_comparison_retains_successful_models_on_partial_failure():
         return replace(sample_result(), model=key)
 
     with patch(
-        "analysis_tools.predict",
+        "absa.app.analysis_tools.predict",
         side_effect=independent_prediction,
     ):
         rows, status = compare_models("Camera đẹp")
@@ -75,7 +77,7 @@ def test_comparison_retains_successful_models_on_partial_failure():
 
 
 def test_build_ui_without_starting_server_or_loading_models():
-    with patch("main.predict", side_effect=AssertionError("Eager inference")):
+    with patch("absa.app.main.predict", side_effect=AssertionError("Eager inference")):
         app = build_app()
     assert isinstance(app, gr.Blocks)
     assert app.enable_queue

@@ -6,7 +6,7 @@ Implemented and tested on 2026-12-11. These commands train models independently 
 
 | Model | Before this implementation | Now |
 | --- | --- | --- |
-| SVM | Working `train_svm.py`, fitted BoW + 20 RBF SVCs, metadata/evaluation | Retained; added split-overlap guards, fit-stage CSV/JSON logs, Dev support, and explicit final-Test access |
+| SVM | Working `absa/cli/train_svm.py`, fitted BoW + 20 RBF SVCs, metadata/evaluation | Retained; added split-overlap guards, fit-stage CSV/JSON logs, Dev support, and explicit final-Test access |
 | LSTM Raw | BiLSTM architecture and inference checkpoint; loss computed but discarded | Real forward/loss/backward/Adam loop, Dev evaluation and checkpoints |
 | LSTM + Attention | LSTM + learned-query bilinear attention; loss discarded | Same architecture is trainable; no invented aspect-concatenation ATAE layers |
 | Joint Model Share | Two-level aspect/sentiment attention, shared SC MLP; loss discarded | Same model is trainable with shared sentiment parameters |
@@ -44,7 +44,7 @@ If the original Dev is recovered, provide its path directly and keep the origina
 If Dev cannot be recovered, explicitly create a **new, derived holdout from Train only**:
 
 ```bash
-.venv/bin/python prepare_experiment_data.py \
+.venv/bin/python -m absa.cli.prepare_experiment_data \
   --train datasets/UIT-ViSFD/Train.csv \
   --output experiments/splits/derived_seed42 \
   --dev-fraction 0.125 --seed 42
@@ -86,7 +86,7 @@ These are full-run commands for you to launch after reviewing cost. **They were 
 LSTM Raw:
 
 ```bash
-.venv/bin/python train_neural.py --model 'LSTM Raw' \
+.venv/bin/python -m absa.cli.train_neural --model 'LSTM Raw' \
   --train experiments/splits/derived_seed42/train.csv \
   --dev experiments/splits/derived_seed42/dev.csv \
   --output experiments/runs/lstm_raw_seed42 \
@@ -97,7 +97,7 @@ LSTM Raw:
 LSTM + Attention:
 
 ```bash
-.venv/bin/python train_neural.py --model 'LSTM + Attention' \
+.venv/bin/python -m absa.cli.train_neural --model 'LSTM + Attention' \
   --train experiments/splits/derived_seed42/train.csv \
   --dev experiments/splits/derived_seed42/dev.csv \
   --output experiments/runs/lstm_attention_seed42 \
@@ -108,7 +108,7 @@ LSTM + Attention:
 Joint Model Share:
 
 ```bash
-.venv/bin/python train_neural.py --model 'Joint Model Share' \
+.venv/bin/python -m absa.cli.train_neural --model 'Joint Model Share' \
   --train experiments/splits/derived_seed42/train.csv \
   --dev experiments/splits/derived_seed42/dev.csv \
   --output experiments/runs/joint_share_seed42 \
@@ -119,7 +119,7 @@ Joint Model Share:
 Joint Model w/o Share:
 
 ```bash
-.venv/bin/python train_neural.py --model 'Joint Model w/o Share' \
+.venv/bin/python -m absa.cli.train_neural --model 'Joint Model w/o Share' \
   --train experiments/splits/derived_seed42/train.csv \
   --dev experiments/splits/derived_seed42/dev.csv \
   --output experiments/runs/joint_without_share_seed42 \
@@ -131,7 +131,7 @@ Additional controls: `--weight-decay 0.01`, `--sentiment-weight 1`, `--clip-norm
 
 The forward loss is the original source's **sum of per-aspect mean BCEWithLogits losses plus the weighted sum of per-aspect sentiment CE losses**. SC loss ignores missing gold aspects (`-1`) and never treats absence as Neutral. Empty SC masks yield a differentiable zero loss instead of NaN. Epoch loss is the sample-weighted average of batch losses; this definition is stored with each run.
 
-Each batch performs zero_grad → forward → both losses → backward → finite-gradient check/clipping → Adam step. Development evaluation uses eval mode and no gradients. Test is not opened. Best selection defaults to **Dev per-aspect positive-class macro ACD F1**; `--selection-metric` can select any explicitly named metric in `evaluation.py`. Choose the criterion and any detection threshold using Dev only, before final Test evaluation.
+Each batch performs zero_grad → forward → both losses → backward → finite-gradient check/clipping → Adam step. Development evaluation uses eval mode and no gradients. Test is not opened. Best selection defaults to **Dev per-aspect positive-class macro ACD F1**; `--selection-metric` can select any explicitly named metric in `absa/core/evaluation.py`. Choose the criterion and any detection threshold using Dev only, before final Test evaluation.
 
 The two Joint implementations have different original dropout defaults (Share 0.5, w/o Share 0.2). For a controlled parameter-sharing ablation, pass the **same** dropout, initialization, data, seed and other hyperparameters to both, e.g. `--dropout 0.5`. Attention's existing dropout is on a projected attention output unused by its original forward; changing that module alone does not create the report's claimed LSTM dropout.
 
@@ -140,7 +140,7 @@ The two Joint implementations have different original dropout defaults (Share 0.
 Original report-style RBF fitting, with no artificial epochs:
 
 ```bash
-.venv/bin/python train_svm.py \
+.venv/bin/python -m absa.cli.train_svm \
   --train experiments/splits/derived_seed42/train.csv \
   --dev experiments/splits/derived_seed42/dev.csv \
   --output experiments/runs/svm_seed42 --seed 42 --jobs 4
@@ -157,7 +157,7 @@ Add `--probability` only if probability estimation is required; libsvm's Train-o
 Development evaluation can be rerun independently:
 
 ```bash
-.venv/bin/python evaluate_trained.py \
+.venv/bin/python -m absa.cli.evaluate_trained \
   --run experiments/runs/lstm_raw_seed42 \
   --data experiments/splits/derived_seed42/dev.csv --split dev \
   --output experiments/runs/lstm_raw_seed42/dev_evaluation.json --device cpu
@@ -167,7 +167,7 @@ After freezing all training/Dev choices, evaluate each selected neural checkpoin
 
 ```bash
 for run in lstm_raw_seed42 lstm_attention_seed42 joint_share_seed42 joint_without_share_seed42; do
-  .venv/bin/python evaluate_trained.py \
+  .venv/bin/python -m absa.cli.evaluate_trained \
     --run "experiments/runs/$run" --checkpoint best.pt \
     --data datasets/UIT-ViSFD/Test.csv --split test --final-test \
     --exclude-overlap --output "experiments/runs/$run/final_test.json" --device cpu
@@ -177,7 +177,7 @@ done
 SVM final evaluation:
 
 ```bash
-.venv/bin/python evaluate_trained.py \
+.venv/bin/python -m absa.cli.evaluate_trained \
   --svm-dir experiments/runs/svm_seed42 \
   --data datasets/UIT-ViSFD/Test.csv --split test --final-test \
   --exclude-overlap --output experiments/runs/svm_seed42/final_test.json
@@ -187,7 +187,7 @@ Because the source splits contain duplicated texts, these commands explicitly re
 
 `--final-test` is mandatory to open Test through the new evaluator. Training/reference data hashes are checked; if a run moves, `--train-reference`/`--dev-reference` must point to identical files. New neural checkpoints include tokenizer snapshots and checksums. `best.pt` is the default; `--checkpoint last.pt` evaluates the last epoch explicitly. Existing output JSON files are not silently overwritten.
 
-The legacy `evaluate.py` remains for serving-checkpoint diagnostics and historical comparisons. Use `evaluate_trained.py` for these new experiment runs and leakage guards.
+The legacy `absa/cli/evaluate.py` remains for serving-checkpoint diagnostics and historical comparisons. Use `absa/cli/evaluate_trained.py` for these new experiment runs and leakage guards.
 
 ## Live progress, logs and checkpoint contents
 
@@ -211,7 +211,7 @@ Progress labels use **ACD per-aspect positive macro F1** and **SC end-to-end thr
 ## Plot learning and convergence curves
 
 ```bash
-.venv/bin/python plot_training.py \
+.venv/bin/python -m absa.cli.plot_training \
   --runs experiments/runs/lstm_raw_seed42 \
          experiments/runs/lstm_attention_seed42 \
          experiments/runs/joint_share_seed42 \
@@ -260,7 +260,7 @@ The previous full serving SVM probability fit took about **488 seconds** on 7,78
 Re-measure a bounded probe if needed:
 
 ```bash
-.venv/bin/python benchmark_training.py \
+.venv/bin/python -m absa.cli.benchmark_training \
   --train experiments/smoke_cpu/data/neural_train.csv \
   --device cpu --batch-size 8 --steps 3 \
   --output experiments/resource_estimate_cpu_new.json

@@ -9,7 +9,7 @@ import pandas as pd
 import pytest
 import torch
 
-from analysis_tools import (
+from absa.app.analysis_tools import (
     comparison_rows,
     distribution_frame,
     export_records,
@@ -17,8 +17,12 @@ from analysis_tools import (
     process_batch,
     read_batch_csv,
 )
-from evaluation import parse_label
-from inference import (
+from absa.app.main import build_app, infer_single_comment, model_settings
+from absa.app.performance import REPORTED_RESULTS, performance_plot
+from absa.app.ui_sections import batch_callback, refresh_availability
+from absa.cli.train_svm import train
+from absa.core.evaluation import parse_label
+from absa.core.inference import (
     ASPECT_LABELS,
     MODELS,
     NEURAL_MODELS,
@@ -28,12 +32,8 @@ from inference import (
     model_status,
     predict,
 )
-from m_ml import ROOT, artifact_dir, load_svm
-from main import build_app, infer_single_comment, model_settings
-from performance import REPORTED_RESULTS, performance_plot
-from preprocessing import preprocess_attention, preprocess_neural_original, preprocess_svm
-from train_svm import train
-from ui_sections import batch_callback, refresh_availability
+from absa.core.preprocessing import preprocess_attention, preprocess_neural_original, preprocess_svm
+from absa.models.svm import ROOT, artifact_dir, load_svm
 
 REVIEWS = [
     "Camera chụp rất đẹp nhưng pin tụt nhanh và giá hơi cao.",
@@ -123,7 +123,9 @@ def test_actual_svm_configuration_integrity_and_no_tokenizer_dependency():
     )
     assert metadata["origin"] == "reconstructed_train_only"
     assert metadata["probability_method"] == "libsvm_platt_cv5"
-    with patch("inference.get_tokenizer", side_effect=AssertionError("SVM called tokenizer")):
+    with patch(
+        "absa.core.inference.get_tokenizer", side_effect=AssertionError("SVM called tokenizer")
+    ):
         result = predict(REVIEWS[0], "SVM")
     assert result.token_count is None and result.threshold is None
 
@@ -141,7 +143,9 @@ def test_svm_hash_rejected_before_unpickling(tmp_path):
     source = ROOT / "artifacts/svm"
     (tmp_path / "metadata.json").write_text((source / "metadata.json").read_text())
     (tmp_path / "ML_Model").write_bytes(b"invalid artifact")
-    with patch("m_ml.pickle.loads", side_effect=AssertionError("Must validate hash first")):
+    with patch(
+        "absa.models.svm.pickle.loads", side_effect=AssertionError("Must validate hash first")
+    ):
         with pytest.raises(ValueError, match="toàn vẹn"):
             load_svm(str(tmp_path))
 

@@ -1,8 +1,11 @@
 """Exact existing device/seed functions; no Gradio or legacy model import."""
+
 import os
 import random
+
 import numpy as np
 import torch
+
 
 def seed_everything(seed, deterministic=True):
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
@@ -16,6 +19,7 @@ def seed_everything(seed, deterministic=True):
     torch.use_deterministic_algorithms(deterministic, warn_only=False)
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = deterministic
+
 
 def choose_device(request):
     choices = {

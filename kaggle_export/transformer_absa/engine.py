@@ -15,9 +15,9 @@ from torch.utils.data import DataLoader, RandomSampler, Subset
 from tqdm.auto import tqdm
 from transformers import AutoTokenizer, get_linear_schedule_with_warmup
 
-from evaluation import SENTIMENT_INDEX
+from absa.core.evaluation import SENTIMENT_INDEX
+from absa.models.svm import ASPECTS
 from experiment01.metrics import measure, select_threshold
-from m_ml import ASPECTS
 from training.data import read_split, sha256
 from training.models import choose_device, seed_everything
 from transformer_absa.common import MODELS, fresh_directory, write_csv, write_json
@@ -44,6 +44,27 @@ def save_atomic(value, path):
     temporary = path.with_suffix(".tmp")
     torch.save(value, temporary)
     temporary.replace(path)
+
+
+def resume_best_files(source, best_epoch):
+    """Find the best paired with committed last.pt after an interrupted epoch save."""
+    source = Path(source)
+    for stem in ("best", "previous_best"):
+        checkpoint = source / (stem + ".pt")
+        if not checkpoint.exists():
+            continue
+        for metadata in (source / (stem + ".json"), source / "best.json"):
+            try:
+                epoch = json.loads(metadata.read_text())["epoch"]
+            except (OSError, ValueError, KeyError):
+                continue
+            if epoch == best_epoch:
+                saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
+                if saved["epoch"] == best_epoch:
+                    return checkpoint, metadata, saved
+                del saved
+                break
+    raise ValueError("Resume sibling best checkpoint does not match last checkpoint provenance")
 
 
 def rng_state(generator, device):
@@ -316,7 +337,7 @@ def _train(config, output, history, started):
             str(p): sha256(p)
             for p in [
                 *Path("transformer_absa").glob("*.py"),
-                Path("train_transformer.py"),
+                Path("absa/cli/train_transformer.py"),
                 Path("experiment01/metrics.py"),
             ]
         },
@@ -379,13 +400,13 @@ def _train(config, output, history, started):
         bad_epochs = resume["bad_epochs"]
         updates = resume["optimizer_updates"]
         history.extend(resume["history"])
-        previous_best = torch.load(source / "best.pt", map_location="cpu", weights_only=True)
+        best_file, best_metadata, previous_best = resume_best_files(source, best_epoch)
         if previous_best["epoch"] != best_epoch:
             raise ValueError(
                 "Resume sibling best checkpoint does not match last checkpoint provenance"
             )
-        shutil.copy2(source / "best.pt", output / "best.pt")
-        shutil.copy2(source / "best.json", output / "best.json")
+        shutil.copy2(best_file, output / "best.pt")
+        shutil.copy2(best_metadata, output / "best.json")
         shutil.copy2(config["resume"], output / "last.pt")
         del previous_best, resume
     sample_parameter = next(p for n, p in model.encoder.named_parameters() if "query.weight" in n)
@@ -525,6 +546,9 @@ def _train(config, output, history, started):
                 history=history.copy(),
             )
             if improved:
+                if config.get("preserve_resume_pair") and (output / "best.pt").exists():
+                    (output / "best.pt").replace(output / "previous_best.pt")
+                    (output / "best.json").replace(output / "previous_best.json")
                 save_atomic(checkpoint, output / "best.pt")
                 write_json(
                     output / "best.json",
@@ -538,6 +562,9 @@ def _train(config, output, history, started):
                 scaler_state_dict=scaler.state_dict(),
             )
             save_atomic(last, output / "last.pt")
+            if config.get("preserve_resume_pair"):
+                for name in ("previous_best.pt", "previous_best.json"):
+                    (output / name).unlink(missing_ok=True)
             write_json(output / "history.json", history)
             write_csv(output / "history.csv", history)
             write_json(

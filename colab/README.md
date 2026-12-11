@@ -70,3 +70,21 @@ Rebuild without training:
 .venv/bin/python colab/generate_notebooks.py
 .venv/bin/python colab/build_export.py
 ```
+
+## Unified sequential notebook
+
+Open **colab/train_all_models.ipynb** to run selected models in order **GoiBERT → PhoBERT → BamiBERT → CafeBERT**. It reuses the existing `absa_colab.zip` unchanged: no replacement ZIP/upload is required. Setup, Drive mount, authentication and minimal dependency installation happen once. The batch runner is embedded in the notebook, so it does not depend on a newly pushed Python file. Four individual notebooks remain available.
+
+Edit `MODELS_TO_TRAIN` in the first configuration cell, then run top to bottom. Default profiles/settings match the individual notebooks. `RESUME_FROM` optionally maps model names to specific last.pt paths; otherwise compatible completed training is skipped and interrupted training resumes into a new attempt. Use `FRESH_MODELS` only for an explicit restart after no epoch checkpoint was saved. No concurrent notebook should write to the same model/output root.
+
+Each training/evaluation runs in its own subprocess. Its CUDA context exits before the next model; the notebook additionally collects Python garbage and clears its CUDA cache. A failed model's logs/checkpoints remain on Drive, and the default continues to the next selected model (`STOP_ON_ERROR=True` changes that). User interruption stops the sequence and preserves committed results. Completed training with missing/partial evaluation is evaluated without retraining; partial evaluation folders are retained and a new retry folder is used.
+
+CafeBERT pending training is skipped with an explicit warning when free VRAM is below the configurable **12 GiB conservative guard**. This guard is an estimate, not a guarantee of fitting. An actual CUDA OOM during smoke/full training is recorded as a memory skip, with original failure logs/checkpoints preserved; host-RAM kills and other errors are reported as failures, not mislabelled as measured GPU OOMs. No automatic LoRA/frozen-encoder fallback occurs. Actual Drive quota and Colab runtime lifetime still limit a sequential session.
+
+After each model, `combined/<UTC-session>/model_status.json` records completion/failure/skip and `benchmark.json`/`benchmark.csv` contains **only verified final evaluations** of selected models, sorted by Pair Micro-F1. Saved predictions are checked against frozen Test IDs/gold labels, and metrics are recomputed before admitting a row. Empty sessions get an empty JSON benchmark without invented CSV scores. Each row retains measured GPU/timing settings; compare timings only under matching hardware. All original per-model outputs stay under `runs/`, `logs/`, `metrics/` and `protocols/` on Drive.
+
+Regenerate the additional notebook without training:
+
+```bash
+.venv/bin/python colab/generate_all_notebook.py
+```

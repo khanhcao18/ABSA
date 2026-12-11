@@ -6,7 +6,7 @@ import numpy as np
 import torch
 from torch.utils.data import TensorDataset, default_collate
 
-from evaluation import targets
+from absa.core.evaluation import targets
 from training.data import review_key
 
 

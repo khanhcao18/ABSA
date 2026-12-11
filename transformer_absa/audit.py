@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from evaluation import targets
+from absa.core.evaluation import targets
 from experiment01.metrics import measure
 from training.data import read_split, sha256
 from transformer_absa.common import write_json
@@ -55,7 +55,7 @@ def audit_experiment_a(root="experiments/exp01_main"):
             if k in calculated and k != "per_aspect"
         )
         if row["model"] == "SVM":
-            from m_ml import load_svm
+            from absa.models.svm import load_svm
 
             fitted, _, meta = load_svm(str(run.resolve()))
             log = json.loads((run / "fit_log.json").read_text())

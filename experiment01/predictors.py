@@ -12,8 +12,8 @@ import numpy as np
 import torch
 from transformers import AutoTokenizer
 
-from evaluation import SENTIMENT_INDEX
-from m_ml import ASPECTS, SENTIMENTS, load_svm
+from absa.core.evaluation import SENTIMENT_INDEX
+from absa.models.svm import ASPECTS, SENTIMENTS, load_svm
 from training.data import sha256, transform_for
 from training.models import forward, make_model
 

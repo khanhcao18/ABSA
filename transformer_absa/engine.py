@@ -15,9 +15,9 @@ from torch.utils.data import DataLoader, RandomSampler, Subset
 from tqdm.auto import tqdm
 from transformers import AutoTokenizer, get_linear_schedule_with_warmup
 
-from evaluation import SENTIMENT_INDEX
+from absa.core.evaluation import SENTIMENT_INDEX
+from absa.models.svm import ASPECTS
 from experiment01.metrics import measure, select_threshold
-from m_ml import ASPECTS
 from training.data import read_split, sha256
 from training.models import choose_device, seed_everything
 from transformer_absa.common import MODELS, fresh_directory, write_csv, write_json
@@ -337,7 +337,7 @@ def _train(config, output, history, started):
             str(p): sha256(p)
             for p in [
                 *Path("transformer_absa").glob("*.py"),
-                Path("train_transformer.py"),
+                Path("absa/cli/train_transformer.py"),
                 Path("experiment01/metrics.py"),
             ]
         },

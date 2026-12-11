@@ -6,7 +6,7 @@
 
 ## Independent model training and experiments
 
-Full instructions and exact per-model commands are in **[docs/TRAINING.md](docs/TRAINING.md)**. New tools: `train_neural.py`, `prepare_experiment_data.py`, `evaluate_trained.py`, `plot_training.py`, `smoke_train.py` and `benchmark_training.py`. Install optional training/plotting dependencies with `.venv/bin/python -m pip install -r requirements-training.txt`.
+Full instructions and exact per-model commands are in **[docs/TRAINING.md](docs/TRAINING.md)**. New tools: `absa/cli/train_neural.py`, `absa/cli/prepare_experiment_data.py`, `absa/cli/evaluate_trained.py`, `absa/cli/plot_training.py`, `absa/cli/smoke_train.py` and `absa/cli/benchmark_training.py`. Install optional training/plotting dependencies with `.venv/bin/python -m pip install -r requirements-training.txt`.
 
 The original Dev split is missing. An explicit Train-only split command writes separate derived files without changing the originals. Dataset auditing also found Train/Test text overlaps; the new final evaluator rejects these or explicitly reports a filtered subset. Training never opens Test by default. Original serving checkpoints and app choices remain unchanged; fresh runs are saved separately under `experiments/`.
 
@@ -37,20 +37,29 @@ Tokenizer BKAI được tìm theo thứ tự: `ABSA_TOKENIZER_PATH`, `.cache/tok
 
 | Tệp / thư mục | Vai trò |
 | --- | --- |
-| `main.py`, `styles.css` | Giao diện và callbacks phân tích một đánh giá |
-| `ui_sections.py` | CSV, phân bố cảm xúc, Model Performance, trạng thái mô hình |
-| `inference.py` | Registry 5 mô hình, kiểm tra đầu vào, lazy loading và kết quả thống nhất |
-| `m_lstm.py`, `demo_cvd.py`, `m_cae.py`, `m_cae_wo_share.py` | Bốn kiến trúc neural tương thích checkpoint |
-| `m_ml.py`, `artifacts/svm-probability/` | SVM có xác suất, fitted CountVectorizer và metadata/checksum; bản gốc giữ ở `artifacts/svm/` |
-| `preprocessing.py` | Ba pipeline đầu vào được phiên bản hóa theo source gốc |
-| `data.py`, `model_utils.py` | Tiện ích tiền xử lý/nhãn cũ và chuyển logits neural |
-| `analysis_tools.py` | So sánh, xử lý CSV, phân bố và xuất dữ liệu |
-| `performance.py` | Số liệu báo cáo, biểu đồ và số liệu checkpoint riêng |
-| `train_svm.py` | Huấn luyện SVM tái dựng với vectorizer chỉ fit trên Train |
-| `evaluate.py`, `evaluation.py` | Đánh giá checkpoint với quy ước metric được ghi rõ |
-| `datasets/UIT-ViSFD/` | Train/Test gốc cùng provenance |
-| `evaluations/` | Kết quả đo, kiểm tra kiến trúc, nguồn và smoke test |
-| `tests/`, `smoke_test.py` | Kiểm tra hồi quy và kiểm thử qua máy chủ thật |
+| `main.py` | Điểm khởi động Gradio, vẫn chạy bằng `python main.py` |
+| `absa/app/` | Giao diện, callbacks, CSS, biểu đồ và xuất kết quả |
+| `absa/core/` | Tiền xử lý, suy luận, nhãn cũ và quy ước đánh giá |
+| `absa/models/` | SVM, LSTM, Attention, hai Joint Model và tiện ích logits |
+| `absa/cli/` | Các lệnh huấn luyện, đánh giá, benchmark và tạo báo cáo |
+| `absa/paths.py` | Đường dẫn gốc dùng chung để tìm checkpoint và tài nguyên |
+| `training/` | Pipeline huấn luyện SVM/neural và quản lý dữ liệu |
+| `transformer_absa/` | Pipeline Transformer và registry Experiment 1B |
+| `experiment01/` | Giao thức, metric và báo cáo Experiment 1A |
+| `colab/`, `kaggle/` | Notebook, đóng gói và nhập kết quả từ GPU cloud |
+| `datasets/`, `artifacts/` | Dữ liệu gốc và bundle SVM |
+| `experiments/`, `evaluations/` | Cấu hình, kết quả huấn luyện và đánh giá |
+| `docs/`, `tests/` | Hướng dẫn và kiểm tra hồi quy |
+
+Xem [bản đồ mã nguồn](docs/CODE_STRUCTURE.md) để biết sửa chức năng nào ở đâu. Các lệnh trước đây nằm ở thư mục gốc nay chạy theo dạng:
+
+```bash
+.venv/bin/python -m absa.cli.train_neural --help
+.venv/bin/python -m absa.cli.train_transformer --help
+.venv/bin/python -m absa.cli.evaluate_trained --help
+```
+
+Chạy lệnh từ thư mục gốc dự án. Notebook trong gói Colab/Kaggle vẫn dùng các tệp khởi động tương thích được tạo khi đóng gói.
 
 ## Năm mô hình
 
@@ -91,7 +100,7 @@ Dữ liệu đã tìm thấy trong checkout ABSA gốc và sao chép **nguyên v
 - **Thiếu Dev 1.112 đánh giá** mà report mô tả. Không tạo lại hoặc gộp Test vào Train để bù.
 - Checksum và nguồn nằm trong `datasets/UIT-ViSFD/provenance.json`.
 
-Ba transform trong `preprocessing.py`:
+Ba transform trong `absa/core/preprocessing.py`:
 
 - `svm-training-v1`: NFC → chữ thường → xóa dấu câu ASCII → xóa chữ số → PyVi → xóa emoji. Giữ nguyên token có underscore cho fitted BoW; sửa lỗi đường inference cũ xóa underscore sau khi tách từ.
 - `neural-original-v1` cho LSTM Raw và hai Joint: NFC → chữ thường → xóa dấu câu ASCII → PyVi → xóa emoji/newline, theo inference gốc. Thiếu các CSV đã tiền xử lý dùng lúc train nên chưa chứng minh đây là toàn bộ pipeline huấn luyện của ba checkpoint này.
@@ -108,7 +117,7 @@ Bộ SVM gốc và fitted vectorizer được giữ nguyên tại `artifacts/svm
 Để tạo một bản SVM mới, chuẩn bị Train/Dev độc lập theo `docs/TRAINING.md`, dùng cùng BoW + 20 RBF SVC và **chỉ fit Train**. Không tự đánh giá Test trong vòng huấn luyện:
 
 ```bash
-.venv/bin/python train_svm.py \
+.venv/bin/python -m absa.cli.train_svm \
   --train experiments/splits/derived_seed42/train.csv \
   --dev experiments/splits/derived_seed42/dev.csv \
   --output artifacts/svm-retrained --probability
@@ -141,7 +150,7 @@ Tab **Model Performance** hiển thị bảng và biểu đồ cột nhóm từ 
 Đo lại riêng các artifact đang dùng:
 
 ```bash
-.venv/bin/python evaluate.py
+.venv/bin/python -m absa.cli.evaluate
 ```
 
 Đầu ra mặc định là `evaluations/checkpoint_evaluation.json`; app đọc và hiển thị trong mục riêng. Có `--models 'SVM' 'LSTM Raw'`, `--test`, `--batch-size` và `--limit` cho chẩn đoán (subset được ghi rõ). Số liệu có checksum dataset/checkpoint và cảnh báo nguồn gốc.
@@ -162,7 +171,7 @@ Test thực chạy cả năm artifact với tiếng Việt, nhiều khía cạnh
 Sau khi mở máy chủ, chạy smoke test qua API thật:
 
 ```bash
-.venv/bin/python smoke_test.py
+.venv/bin/python -m absa.cli.smoke_test
 ```
 
 Kiểm tra 5 mô hình độc lập, trạng thái mô hình, so sánh, upload CSV, phân bố và tải tệp; lưu bằng chứng tại `evaluations/smoke_test.json`.
@@ -170,7 +179,7 @@ Kiểm tra 5 mô hình độc lập, trạng thái mô hình, so sánh, upload C
 ## Kiểm tra chất lượng xác suất SVM
 
 ```bash
-.venv/bin/python evaluate_svm_probability.py
+.venv/bin/python -m absa.cli.evaluate_svm_probability
 ```
 
 Kết quả trong `evaluations/svm_probability_evaluation.json` gồm Brier score ACD và log loss với định nghĩa cụ thể. Chỉ đo trên Test sau khi đã fit xong; không chọn tham số theo điểm Test. Các điểm F1 của SVM gốc trước cập nhật được lưu riêng trong `evaluations/checkpoint_evaluation_original_svm.json`; `checkpoint_evaluation.json` phản ánh cấu hình hiện tại sau khi đo lại.
