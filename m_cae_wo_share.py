@@ -151,35 +151,9 @@ class Cae(nn.Module):
             final_sentiment_output = fc_clf(sentiment_output)
             final_sentiment_outputs.append(final_sentiment_output)
 
-        loss = 0
-        if labels is not None:
-            category_labels = labels[:, : self.category_num]
-            polarity_labels = labels[:, self.category_num :]
-
-            for i in range(self.category_num):
-                category_mask = category_labels[:, i] != -1  # Mask out ignored labels
-                sentiment_mask = polarity_labels[:, i] != -1
-
-                if category_mask.any():  # Only calculate if there are valid labels
-                    category_temp_loss = self.category_loss(
-                        final_category_outputs[i].squeeze(-1)[category_mask],
-                        category_labels[:, i][category_mask],
-                    )
-                    loss += category_temp_loss
-
-                if sentiment_mask.any():  # Only calculate if there are valid labels
-                    sentiment_temp_loss = self.sentiment_loss(
-                        final_sentiment_outputs[i][sentiment_mask],
-                        polarity_labels[:, i][sentiment_mask].long(),
-                    )
-                    loss += sentiment_temp_loss
-
-        #         output = {
-        #             'pred_category': [torch.sigmoid(e) for e in final_category_outputs],
-        #             'pred_sentiment': [torch.softmax(e, dim=-1) for e in final_sentiment_outputs]
-        #         }
-        # formatting output
-        return format_predictions(final_category_outputs, final_sentiment_outputs, threshold)
+        return format_predictions(
+            final_category_outputs, final_sentiment_outputs, threshold, labels
+        )
 
 
 def infer_cae_wo_share(comment):

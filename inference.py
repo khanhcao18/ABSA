@@ -32,11 +32,12 @@ MODELS = {
     "SVM": ModelSpec(
         "m_ml",
         "MultiOutputClassifier",
-        "artifacts/svm/ML_Model",
+        "artifacts/svm-probability/ML_Model",
         None,
         "SVM",
         "Bag-of-words 10.000 đặc trưng; 20 SVC RBF (C=10, gamma=0,01). "
-        "Không có xác suất; classifier cảm xúc có thể trả về chưa gán nhãn.",
+        "Bản huấn luyện lại trên Train có xác suất ước lượng bằng Platt scaling; "
+        "quyết định nhãn vẫn theo SVC.predict. Classifier cảm xúc có thể chưa gán nhãn.",
         "svm-training-v1",
     ),
     "LSTM Raw": ModelSpec(
@@ -115,6 +116,7 @@ class Prediction:
     threshold: float | None
     preprocessing: str = "neural-original-v1"
     warnings: list[str] = field(default_factory=list)
+    score_method: str | None = "sigmoid_softmax"
 
 
 def canonical_model(key):
@@ -203,10 +205,11 @@ def predict(comment, model_choice="Joint Model Share", threshold=None):
     spec = MODELS[key]
     try:
         if key == "SVM":
-            from m_ml import ASPECTS, SENTIMENTS, predict_svm
+            from m_ml import ASPECTS, SENTIMENTS, predict_svm_with_scores
 
             with _resource_lock:
-                decisions, normalized_text = predict_svm([comment])
+                svm = predict_svm_with_scores([comment])
+            decisions = svm["decisions"]
             warnings = []
             aspects = []
             for i, aspect in enumerate(ASPECTS):
@@ -216,10 +219,18 @@ def predict(comment, model_choice="Joint Model Share", threshold=None):
                     warnings.append(
                         f"{ASPECT_LABELS[aspect]}: SVM phát hiện khía cạnh nhưng chưa gán cảm xúc (-1)."
                     )
-                aspects.append(_aspect_row(aspect, detected, sentiment, None, None))
+                aspects.append(
+                    _aspect_row(
+                        aspect,
+                        detected,
+                        sentiment,
+                        svm["aspect_scores"][0][i],
+                        svm["sentiment_scores"][0][i],
+                    )
+                )
             return Prediction(
                 key,
-                normalized_text[0],
+                svm["normalized"][0],
                 aspects,
                 perf_counter() - start,
                 False,
@@ -227,6 +238,7 @@ def predict(comment, model_choice="Joint Model Share", threshold=None):
                 None,
                 spec.preprocessing,
                 warnings,
+                svm["probability_method"],
             )
 
         import torch

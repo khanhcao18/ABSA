@@ -28,7 +28,7 @@ from inference import (
     model_status,
     predict,
 )
-from m_ml import artifact_dir, load_svm
+from m_ml import ROOT, artifact_dir, load_svm
 from main import build_app, infer_single_comment, model_settings
 from performance import REPORTED_RESULTS, performance_plot
 from preprocessing import preprocess_attention, preprocess_neural_original, preprocess_svm
@@ -69,7 +69,9 @@ def test_real_single_review_schema_absence_and_probabilities(key, review):
         for field in ("aspect_score", "sentiment_score"):
             assert row[field] is None or 0 <= row[field] <= 1
         if key == "SVM":
-            assert row["aspect_score"] is None and row["sentiment_score"] is None
+            assert 0 <= row["aspect_score"] <= 1
+            if row["detected"] and row["sentiment"] is not None:
+                assert 0 <= row["sentiment_score"] <= 1
     if "không" in review:
         assert "không" in result.normalized_text
 
@@ -113,13 +115,14 @@ def test_each_model_rejects_bad_input(key, review):
 
 def test_actual_svm_configuration_integrity_and_no_tokenizer_dependency():
     model, vectorizer, metadata = load_svm(str(artifact_dir()))
-    assert model.n_features_in_ == len(vectorizer.vocabulary_) == 10000
+    assert model.n_features_in_ == len(vectorizer.vocabulary_) <= 10000
     assert len(model.estimators_) == 20
     assert all(
-        (e.C, e.gamma, e.kernel, e.probability) == (10, 0.01, "rbf", False)
+        (e.C, e.gamma, e.kernel, e.probability) == (10, 0.01, "rbf", True)
         for e in model.estimators_
     )
-    assert metadata["origin"] == "original_project_artifacts"
+    assert metadata["origin"] == "reconstructed_train_only"
+    assert metadata["probability_method"] == "libsvm_platt_cv5"
     with patch("inference.get_tokenizer", side_effect=AssertionError("SVM called tokenizer")):
         result = predict(REVIEWS[0], "SVM")
     assert result.token_count is None and result.threshold is None
@@ -134,7 +137,6 @@ def test_svm_missing_artifacts_are_unavailable(monkeypatch, tmp_path):
 
 
 def test_svm_hash_rejected_before_unpickling(tmp_path):
-    from m_ml import ROOT
 
     source = ROOT / "artifacts/svm"
     (tmp_path / "metadata.json").write_text((source / "metadata.json").read_text())
@@ -144,11 +146,13 @@ def test_svm_hash_rejected_before_unpickling(tmp_path):
             load_svm(str(tmp_path))
 
 
-def test_single_ui_handles_real_svm_without_fake_scores_and_exports():
+def test_single_ui_handles_real_svm_probabilities_and_exports():
     _, status, rows, details, original = infer_single_comment(REVIEWS[0], "SVM")
-    assert "không cung cấp xác suất" in status
+    assert "xác suất ước lượng SVM" in status
     assert details["model"] == "SVM"
-    assert all(row[2:] == [None, None] for row in rows)
+    assert rows and all(0 <= row[2] <= 100 for row in rows)
+    assert all(row[3] is None or 0 <= row[3] <= 100 for row in rows)
+    assert details["score_method"] == "libsvm_platt_cv5"
     path = export_single(details, original, "json")
     saved = json.loads(Path(path).read_text())
     assert len(saved) == 10 and saved[0]["review"] == REVIEWS[0]
@@ -169,7 +173,8 @@ def test_real_batch_preserves_blank_errors_all_models_and_distribution(tmp_path)
     assert counted["count"].sum() == sum(bool(r.get("detected")) for r in records)
     exported = pd.read_csv(export_records(records), keep_default_na=False)
     assert len(exported) == len(records)
-    assert exported.loc[exported.model == "SVM", "aspect_score"].eq("").all()
+    svm_scores = exported.loc[(exported.model == "SVM") & (exported.error == ""), "aspect_score"]
+    assert pd.to_numeric(svm_scores).between(0, 1).all()
     decoded = json.loads(Path(export_records(records, "json")).read_text())
     assert len(decoded) == len(records)
     rows = comparison_rows(records)

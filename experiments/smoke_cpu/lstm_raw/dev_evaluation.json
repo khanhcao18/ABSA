@@ -1,0 +1,30 @@
+{
+  "loss": 16.361488342285156,
+  "acd_loss": 6.727653503417969,
+  "sc_loss": 9.633835792541504,
+  "seconds": 0.01613716594874859,
+  "acd_flat_macro_f1": 23.0769,
+  "acd_per_aspect_positive_macro_f1": 41.7692,
+  "sc_flat_macro_with_absence_f1": 19.7118,
+  "sc_gold_aspects_macro_f1": 56.9522,
+  "sc_end_to_end_three_polarities_macro_f1": 26.2824,
+  "model": "LSTM Raw",
+  "checkpoint": "experiments/smoke_cpu/lstm_raw/best.pt",
+  "checkpoint_sha256": "f090b9b5fd1e65bb3bbe54963c2b05fb56bcbcb23e5b8f84ebc24d471f68e04f",
+  "epoch": 1,
+  "initialization": {
+    "kind": "seeded_random",
+    "caveat": "Random-embedding baseline; not a reproduction of the report's FastText initialization. No existing trained checkpoint was used."
+  },
+  "device": "cpu",
+  "selection_metric": "acd_per_aspect_positive_macro_f1",
+  "split": "dev",
+  "samples": 16,
+  "data": "/Users/khanhcao/github/deploy-with-gradio/experiments/smoke_cpu/data/dev.csv",
+  "data_sha256": "857d58f706daebe63672b509610fdf616bd04fcc3bb39f9bfd46384e0faeaac3",
+  "final_test": false,
+  "source_samples": 16,
+  "excluded_source_row_positions": [],
+  "evaluation_kind": "full_disjoint_split",
+  "metric_definitions": "See evaluation.py; SC with absence, SC on gold aspects and three-polarity end-to-end scores are distinct."
+}

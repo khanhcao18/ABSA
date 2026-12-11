@@ -184,33 +184,9 @@ class ATAE_LSTM(nn.Module):
             final_category_outputs.append(category_output)
             final_sentiment_outputs.append(sentiment_output)
 
-        loss = 0
-        if labels is not None:
-            category_labels = labels[:, : self.num_aspects]
-            polarity_labels = labels[:, self.num_aspects :]
-
-            for i in range(self.num_aspects):
-                if polarity_labels.size(1) <= i:
-                    continue
-
-                category_mask = category_labels[:, i] != -1
-                sentiment_mask = polarity_labels[:, i] != -1
-
-                if category_mask.any():
-                    category_temp_loss = self.category_loss(
-                        final_category_outputs[i].squeeze(-1)[category_mask],
-                        category_labels[:, i][category_mask],
-                    )
-                    loss += category_temp_loss
-
-                if sentiment_mask.any():
-                    sentiment_temp_loss = self.sentiment_loss(
-                        final_sentiment_outputs[i][sentiment_mask],
-                        polarity_labels[:, i][sentiment_mask].long(),
-                    )
-                    loss += sentiment_temp_loss
-
-        return format_predictions(final_category_outputs, final_sentiment_outputs, threshold)
+        return format_predictions(
+            final_category_outputs, final_sentiment_outputs, threshold, labels
+        )
 
 
 def infer_LSTM_attention_model(comment):

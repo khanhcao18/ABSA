@@ -1,0 +1,3 @@
+stage,samples,seconds,acd_flat_macro_f1,acd_per_aspect_positive_macro_f1,sc_flat_macro_with_absence_f1,sc_gold_aspects_macro_f1,sc_end_to_end_three_polarities_macro_f1
+fit,6813,20.741,,,,,
+dev,973,8.782974916044623,89.8356,76.9431,69.5192,64.283,61.5993

@@ -2,6 +2,51 @@
 
 Audit date: **2026-12-10**. Scope: the current `deploy-with-gradio` workspace, the supplied **AIIII.pptx** (42 slides), **Group26_Report (1).pdf** (15 pages), and original source/artifacts found in the sibling `ABSA` checkout. No commit or push was performed.
 
+## Training restoration update — 2026-12-11
+
+Complete independent neural training, split preparation, checkpoint evaluation, live progress, CSV/JSON epoch logs, loss/F1/convergence plots and device controls are now implemented. The SVM trainer is retained with fit-stage logs and stricter split guards. **No full-scale neural experiment was run**; actual CPU and MPS smoke results and the remaining limitations are documented in [docs/TRAINING.md](docs/TRAINING.md).
+
+The four original `.pth` artifacts remain unchanged and contain no epoch metadata; filename numbers cannot verify their original training epoch. Newly trained checkpoints store explicit epochs. The original Dev and FastText initialization/alignment assets remain missing. The old sibling source checkout is no longer available locally; historical parity checks remain as earlier evidence.
+
+The original raw Train/Test files also contain overlapping texts (5 normalized shared texts; 7 with Attention preprocessing). New final evaluation refuses contamination unless explicitly instructed to report an overlap-filtered subset with excluded row positions and actual counts. Source files stay untouched. See `experiments/training_audit.json` for the machine-readable audit. Historical evaluation tables below are preserved as earlier diagnostics, not reclassified as leakage-free benchmarks.
+
+## Current update: SVM with estimated probabilities
+
+At the user's request, the default SVM has been changed to a **new Train-only, probability-enabled variant** in `artifacts/svm-probability/`. The original fitted model and vectorizer under `artifacts/svm/` remain unchanged and can still be selected through `ABSA_SVM_DIR=./artifacts/svm`.
+
+- Same source methodology: CountVectorizer (maximum 10,000 features), 20 independent RBF SVC outputs, **C=10, gamma=0.01**. The requested change is **probability=True**, with **random_state=42** recorded for reproducibility.
+- Fit the vocabulary and all 20 classifiers on the **7,786 Train reviews only**. Test has **2,224 reviews** and is only transformed/evaluated after fitting; it is not concatenated into training or used for calibration/tuning. The original missing Dev split is not invented.
+- Libsvm estimates probabilities using internal 5-fold calibration on Train (binary Platt scaling, extended by pairwise coupling for multiclass outputs). This produces **estimated class probabilities**, not a guarantee that each prediction is correct. See the [scikit-learn method documentation](https://scikit-learn.org/1.6/modules/svm.html#scores-and-probabilities).
+- Keep `SVC.predict` for aspect/sentiment labels. Its decision can differ from `predict_proba` argmax. `aspect_score` is **P(aspect present)**; `sentiment_score` is **P(the actual predicted sentiment)**, never the probability of a different class. The probability slider remains disabled for SVM because inference still uses the SVC decision boundary.
+- Do not renormalize away the original sentiment absence class (-1). Absent aspects retain null sentiment/SC score. If a detected aspect receives SC=-1, retain “Chưa gán nhãn” and no SC confidence. The original independent-output limitation remains explicit.
+- `load_svm` validates probability metadata against fitted estimator flags/calibration parameters. Score decoding verifies class order, distribution shape, finiteness, bounds and normalization. Invalid probability outputs produce errors, not invented percentages.
+- Single-review results, comparison, batches and CSV/JSON exports use the same fitted probabilities. Exported `score_method=libsvm_platt_cv5` distinguishes these values from neural sigmoid/softmax and from the original SVM's null scores.
+- Reproduction command: `.venv/bin/python train_svm.py --probability --seed 42 --output artifacts/svm-probability-new`. Never overwrite the original bundle; the trainer refuses nonempty output directories.
+- Training parameters, split hashes, artifact hashes and newly measured Test F1 are saved in the new bundle's `metadata.json`. Current all-model metrics are in `evaluations/checkpoint_evaluation.json`; probability quality (Brier/log loss with explicit definitions) is in `evaluations/svm_probability_evaluation.json`. These are separate from the **reported experimental results**, which remain unchanged.
+- The previous original-SVM diagnostics are preserved in `evaluations/checkpoint_evaluation_original_svm.json`. The leakage warning below refers to that original model; it is not a claim that the newly trained variant uses Test for fitting.
+
+### Measured outcome of the probability update
+
+The full training run completed successfully (487.749 seconds for fitting). On the separate **2,224-review Test** split, the newly trained SVM produced:
+
+| Metric | Measured value |
+| --- | ---: |
+| ACD flat macro F1 (%) | 89.0767 |
+| SC flat macro F1 including absence (%) | 70.1016 |
+| SC macro F1 on gold-present aspects (%) | 65.2689 |
+| Mean binary ACD Brier score | 0.067487 |
+| Mean log loss across 20 outputs (SC includes absence) | 0.308857 |
+
+These are new measurements for the probability-enabled Train-only model, not the report's original SVM results. Brier/log loss are recorded as diagnostics; no claim of perfect calibration is made. Lower loss is better, but no improvement claim is made without a comparable baseline.
+
+Current classifier SHA-256: `a4c1cdb5fed4ce45cdbb65966fd7e4bf4b1f510b2b182ad6877b96e201763ffb`; vectorizer SHA-256: `e6344475105fd69c381dd53523b9f385b69c242fc6ef237223d1a3086f61f7c3`. Checks confirmed both original SVM artifacts remain unchanged.
+
+**86 automated tests passed**, including direct equality of displayed scores with the fitted model's class probabilities, preserved SVC decisions, legacy original-model support, invalid/NaN distributions, CSV exports and model comparison. The trainer also supports `--jobs 4` for future runs while keeping the same data, parameters and seed.
+
+## Baseline audit before the probability update
+
+The following sections document the recovered original artifacts and the earlier integration. References to the original SVM as the serving default and to its missing probabilities describe that earlier baseline; the current default is the probability-enabled model described above.
+
 ## Outcome and boundaries
 
 All five named configurations now perform real inference independently: **SVM, LSTM Raw, LSTM + Attention, Joint Model Share, Joint Model w/o Share**. The original four neural checkpoints remain byte-for-byte unchanged. The original SVM and fitted vectorizer were recovered and copied without retraining.

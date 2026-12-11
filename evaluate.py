@@ -121,6 +121,8 @@ def main():
                     else "SVM huấn luyện mới; xem metadata và checksum tập dữ liệu"
                 )
                 row["artifact_hashes"] = metadata["hashes"]
+                row["probability_method"] = metadata.get("probability_method")
+                row["classifier"] = metadata["classifier"]
             else:
                 row["evaluation_status"] = "Đo checkpoint; chưa xác minh tập huấn luyện gốc"
                 path = (

@@ -1,0 +1,5 @@
+{
+  "epoch": 20,
+  "selection_metric": "acd_per_aspect_positive_macro_f1",
+  "selection_value": 35.698
+}

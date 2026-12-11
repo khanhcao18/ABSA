@@ -1,0 +1,24 @@
+{
+  "model": "SVM",
+  "acd_flat_macro_f1": 81.577,
+  "acd_per_aspect_positive_macro_f1": 45.3922,
+  "sc_flat_macro_with_absence_f1": 57.7089,
+  "sc_gold_aspects_macro_f1": 48.9464,
+  "sc_end_to_end_three_polarities_macro_f1": 47.1637,
+  "seconds": 0.02428916608914733,
+  "artifact_hashes": {
+    "ML_Model": "f1ecb0226db76726b50623566a02684a0383271ebd854c7db728f6a47a1fc2e9",
+    "vectorizer_for_ML": "babf3987b5fc37387194e57a0458257b6afe801ff00dc4d246104572c4904bcc"
+  },
+  "probability_method": null,
+  "device": "cpu",
+  "split": "dev",
+  "samples": 16,
+  "data": "/Users/khanhcao/github/deploy-with-gradio/experiments/smoke_cpu/data/dev.csv",
+  "data_sha256": "857d58f706daebe63672b509610fdf616bd04fcc3bb39f9bfd46384e0faeaac3",
+  "final_test": false,
+  "source_samples": 16,
+  "excluded_source_row_positions": [],
+  "evaluation_kind": "full_disjoint_split",
+  "metric_definitions": "See evaluation.py; SC with absence, SC on gold aspects and three-polarity end-to-end scores are distinct."
+}

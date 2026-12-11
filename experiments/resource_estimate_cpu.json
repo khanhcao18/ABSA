@@ -1,0 +1,61 @@
+{
+  "machine": "arm64",
+  "torch": "2.15.0",
+  "estimated_train_rows": 6813,
+  "estimated_epochs": 20,
+  "models": [
+    {
+      "model": "LSTM Raw",
+      "device": "cpu",
+      "batch_size": 8,
+      "measured_steps": 3,
+      "seconds_per_train_step": 0.03559640267242988,
+      "parameters": 9834310,
+      "fp32_parameter_bytes": 39337240,
+      "approx_parameter_gradient_adam_bytes": 157348960,
+      "estimated_training_only_seconds_per_epoch": 30.32813507691026,
+      "estimated_training_only_seconds_total": 606.5627015382051,
+      "approximate_best_plus_last_checkpoint_bytes": 157348960
+    },
+    {
+      "model": "LSTM + Attention",
+      "device": "cpu",
+      "batch_size": 8,
+      "measured_steps": 3,
+      "seconds_per_train_step": 0.041781986287484564,
+      "parameters": 19570088,
+      "fp32_parameter_bytes": 78280352,
+      "approx_parameter_gradient_adam_bytes": 313121408,
+      "estimated_training_only_seconds_per_epoch": 35.59825231693685,
+      "estimated_training_only_seconds_total": 711.965046338737,
+      "approximate_best_plus_last_checkpoint_bytes": 313121408
+    },
+    {
+      "model": "Joint Model Share",
+      "device": "cpu",
+      "batch_size": 8,
+      "measured_steps": 3,
+      "seconds_per_train_step": 0.05351095832884312,
+      "parameters": 10321381,
+      "fp32_parameter_bytes": 41285524,
+      "approx_parameter_gradient_adam_bytes": 165142096,
+      "estimated_training_only_seconds_per_epoch": 45.591336496174335,
+      "estimated_training_only_seconds_total": 911.8267299234867,
+      "approximate_best_plus_last_checkpoint_bytes": 165142096
+    },
+    {
+      "model": "Joint Model w/o Share",
+      "device": "cpu",
+      "batch_size": 8,
+      "measured_steps": 3,
+      "seconds_per_train_step": 0.0523680136539042,
+      "parameters": 10408960,
+      "fp32_parameter_bytes": 41635840,
+      "approx_parameter_gradient_adam_bytes": 166543360,
+      "estimated_training_only_seconds_per_epoch": 44.61754763312638,
+      "estimated_training_only_seconds_total": 892.3509526625276,
+      "approximate_best_plus_last_checkpoint_bytes": 166543360
+    }
+  ],
+  "caveat": "Extrapolation from a few full-width steps, not a measured full training run. Excludes preprocessing, Dev passes, checkpoint I/O, backend warm-up and thermal effects. Parameter-memory calculation excludes activations and framework overhead. SVM has fitting time, not epochs."
+}

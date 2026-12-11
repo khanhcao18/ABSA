@@ -1,8 +1,16 @@
 # Lăng kính · Vietnamese ABSA
 
-Ứng dụng Gradio phân tích cảm xúc theo khía cạnh trong đánh giá điện thoại tiếng Việt. Có **5 mô hình chạy suy luận thật**, 10 khía cạnh và 3 cảm xúc. Giữ giao diện Lăng kính và bốn checkpoint neural ban đầu; bổ sung SVM gốc, CSV hàng loạt, so sánh, phân bố cảm xúc, xuất kết quả và trang Model Performance.
+Ứng dụng Gradio phân tích cảm xúc theo khía cạnh trong đánh giá điện thoại tiếng Việt. Có **5 mô hình chạy suy luận thật**, 10 khía cạnh và 3 cảm xúc. Giữ giao diện Lăng kính và bốn checkpoint neural ban đầu; bổ sung SVM có xác suất ước lượng, CSV hàng loạt, so sánh, phân bố cảm xúc, xuất kết quả và trang Model Performance.
 
 **Phạm vi xác minh:** các checkpoint nạp tương thích và chạy được. Điều đó không chứng minh chúng tái lập điểm trong báo cáo. Sơ đồ LSTM ở slide 24 và phần lý thuyết ATAE trong report có khác biệt với code gốc; xem [MODEL_AUDIT.md](MODEL_AUDIT.md).
+
+## Independent model training and experiments
+
+Full instructions and exact per-model commands are in **[docs/TRAINING.md](docs/TRAINING.md)**. New tools: `train_neural.py`, `prepare_experiment_data.py`, `evaluate_trained.py`, `plot_training.py`, `smoke_train.py` and `benchmark_training.py`. Install optional training/plotting dependencies with `.venv/bin/python -m pip install -r requirements-training.txt`.
+
+The original Dev split is missing. An explicit Train-only split command writes separate derived files without changing the originals. Dataset auditing also found Train/Test text overlaps; the new final evaluator rejects these or explicitly reports a filtered subset. Training never opens Test by default. Original serving checkpoints and app choices remain unchanged; fresh runs are saved separately under `experiments/`.
+
+Actual CPU and MPS smoke logs/curves are under `experiments/smoke_cpu/` and `experiments/smoke_mps/`; these small runs are **not** reproduced paper results. Default-width resource estimates are in `experiments/resource_estimate_cpu.json`. No full-scale neural training was run in this implementation.
 
 ## Cài đặt trên macOS
 
@@ -33,7 +41,7 @@ Tokenizer BKAI được tìm theo thứ tự: `ABSA_TOKENIZER_PATH`, `.cache/tok
 | `ui_sections.py` | CSV, phân bố cảm xúc, Model Performance, trạng thái mô hình |
 | `inference.py` | Registry 5 mô hình, kiểm tra đầu vào, lazy loading và kết quả thống nhất |
 | `m_lstm.py`, `demo_cvd.py`, `m_cae.py`, `m_cae_wo_share.py` | Bốn kiến trúc neural tương thích checkpoint |
-| `m_ml.py`, `artifacts/svm/` | SVM gốc, fitted CountVectorizer và metadata/checksum |
+| `m_ml.py`, `artifacts/svm-probability/` | SVM có xác suất, fitted CountVectorizer và metadata/checksum; bản gốc giữ ở `artifacts/svm/` |
 | `preprocessing.py` | Ba pipeline đầu vào được phiên bản hóa theo source gốc |
 | `data.py`, `model_utils.py` | Tiện ích tiền xử lý/nhãn cũ và chuyển logits neural |
 | `analysis_tools.py` | So sánh, xử lý CSV, phân bố và xuất dữ liệu |
@@ -48,7 +56,7 @@ Tokenizer BKAI được tìm theo thứ tự: `ABSA_TOKENIZER_PATH`, `.cache/tok
 
 | Tên trong app / tài liệu | Tài nguyên | Triển khai thực tế |
 | --- | --- | --- |
-| SVM | `artifacts/svm/ML_Model`, `vectorizer_for_ML`, `metadata.json` | CountVectorizer 10.000 đặc trưng; MultiOutputClassifier với 20 SVC RBF, C=10, gamma=0.01, probability=False |
+| SVM | `artifacts/svm-probability/ML_Model`, `vectorizer_for_ML`, `metadata.json` | CountVectorizer tối đa 10.000 đặc trưng; 20 SVC RBF, C=10, gamma=0.01, probability=True, random_state=42 |
 | LSTM Raw | `CAE_checkpoint50.pth` | Embedding 150 → BiLSTM 75 mỗi hướng → mean pooling → 10 đầu ACD và 10 đầu SC; ngưỡng 0.40 |
 | LSTM + Attention | `ATAE_checkpoint20.pth` | Embedding 300 → LSTM 128 → bilinear attention với query học được; ngưỡng 0.25 |
 | Joint Model Share | `CAE_checkpoint41.pth` | Embedding 150 + BiLSTM; aspect/sentiment attention ở hai tầng; một MLP SC dùng chung; ngưỡng 0.40 |
@@ -58,7 +66,7 @@ Tokenizer BKAI được tìm theo thứ tự: `ABSA_TOKENIZER_PATH`, `.cache/tok
 
 Các nhãn đầu ra là `BATTERY`, `CAMERA`, `DESIGN`, `FEATURES`, `GENERAL`, `PERFORMANCE`, `PRICE`, `SCREEN`, `SER&ACC`, `STORAGE`; cảm xúc là `Positive`, `Negative`, `Neutral`. Mỗi checkpoint giữ ánh xạ nhãn riêng trước khi chuyển sang schema chung.
 
-**Vắng mặt khác trung tính:** khía cạnh không phát hiện có `detected=false`, `sentiment=null`. SVM gốc có thể phát hiện khía cạnh nhưng classifier SC độc lập trả `-1`: app ghi “Chưa gán nhãn” và cảnh báo, không chuyển thành Neutral hay mượn dự đoán của mô hình khác. SVM không cung cấp xác suất, nên hai trường score là `null`; neural trả sigmoid/softmax chưa hiệu chuẩn.
+**Vắng mặt khác trung tính:** khía cạnh không phát hiện có `detected=false`, `sentiment=null`. SVM gốc có thể phát hiện khía cạnh nhưng classifier SC độc lập trả `-1`: app ghi “Chưa gán nhãn” và cảnh báo, không chuyển thành Neutral hay mượn dự đoán của mô hình khác. SVM mặc định trả **xác suất ước lượng** qua Platt scaling/libsvm: `aspect_score` là P(khía cạnh có mặt), `sentiment_score` là xác suất của đúng nhãn SC được `SVC.predict` chọn (khi có nhãn). Không lấy xác suất lớn nhất rồi gán cho nhãn khác. `predict` và argmax của `predict_proba` có thể khác nhau; vì vậy SVM vẫn khóa thanh ngưỡng. Đây không phải phần trăm bảo đảm mô hình đúng. Neural trả sigmoid/softmax chưa hiệu chuẩn. Nếu chủ động chọn SVM gốc không xác suất, hai score vẫn là `null`.
 
 ## Sử dụng và xuất dữ liệu
 
@@ -91,20 +99,22 @@ Ba transform trong `preprocessing.py`:
 
 ## Huấn luyện SVM
 
-App mặc định **tái sử dụng SVM đã huấn luyện của dự án**, không cần train lại. Bộ artifact đã được xác nhận là `MultiOutputClassifier` 20 đầu ra, vectorizer 10.000 chiều và đúng tham số báo cáo.
+App mặc định dùng **bản SVM mới có xác suất**, huấn luyện trên toàn bộ **7.786 mẫu Train**, giữ **2.224 mẫu Test** riêng. Vẫn là BoW + 20 SVC RBF với C=10, gamma=0.01; bật `probability=True`, seed 42. Libsvm dùng cross-validation 5-fold bên trong Train để ước lượng sigmoid/coupling; Test không tham gia fit vectorizer, classifier hoặc hiệu chuẩn. Đây là thay đổi được yêu cầu để bổ sung xác suất, không phải bản SVM đã tạo ra điểm trong report.
 
-**Hạn chế của bản gốc:** script gốc nối Train+Test trước khi fit BoW và chia ngẫu nhiên lại dữ liệu không lưu seed/chỉ số. Vì vậy Test.csv không phải holdout độc lập đã được xác minh cho SVM này. Không coi điểm đo lại của nó là điểm tổng quát hóa.
+Bộ SVM gốc và fitted vectorizer được giữ nguyên tại `artifacts/svm/`. Chọn lại bằng `ABSA_SVM_DIR=./artifacts/svm .venv/bin/python main.py`; bản này không có xác suất.
 
-Để tạo một bản SVM mới, dùng cùng BoW + 20 RBF SVC nhưng **chỉ fit Train**, giữ Test và Dev riêng nếu có:
+**Hạn chế của bản gốc dự phòng (không phải bản mặc định có xác suất):** script gốc nối Train+Test trước khi fit BoW và chia ngẫu nhiên lại dữ liệu không lưu seed/chỉ số. Vì vậy Test.csv không phải holdout độc lập đã được xác minh cho SVM này. Không coi điểm đo lại của nó là điểm tổng quát hóa.
+
+Để tạo một bản SVM mới, chuẩn bị Train/Dev độc lập theo `docs/TRAINING.md`, dùng cùng BoW + 20 RBF SVC và **chỉ fit Train**. Không tự đánh giá Test trong vòng huấn luyện:
 
 ```bash
 .venv/bin/python train_svm.py \
-  --train datasets/UIT-ViSFD/Train.csv \
-  --test datasets/UIT-ViSFD/Test.csv \
-  --output artifacts/svm-retrained
+  --train experiments/splits/derived_seed42/train.csv \
+  --dev experiments/splits/derived_seed42/dev.csv \
+  --output artifacts/svm-retrained --probability
 ```
 
-Nếu có Dev gốc, thêm `--dev /path/to/Dev.csv`. Không có Dev thì không giả lập Dev, không tune trên Test. Script lưu classifier, fitted vectorizer, ánh xạ nhãn, checksum, phiên bản sklearn, các quyết định phương pháp và điểm đánh giá vào bundle mới; từ chối ghi đè thư mục có dữ liệu. Cần ít nhất hai lớp cho mỗi classifier SVC. Kiến trúc 20 classifier độc lập (kể cả lớp SC -1) được giữ theo source; không tự chuyển sang TF-IDF, linear SVM hay pipeline điều kiện khác.
+Nếu có Dev gốc, thêm `--dev /path/to/Dev.csv`. Không có Dev thì không giả lập Dev, không tune trên Test. Script lưu classifier, fitted vectorizer, ánh xạ nhãn, checksum, phiên bản sklearn, các quyết định phương pháp và điểm đánh giá vào bundle mới; từ chối ghi đè thư mục có dữ liệu. Cần ít nhất hai lớp cho mỗi classifier SVC; khi dùng `--probability`, yêu cầu ít nhất 5 mẫu mỗi lớp cho hiệu chuẩn 5-fold. Bỏ cờ này nếu cần tái dựng bản không xác suất; dùng `--seed` để chọn seed hiệu chuẩn. Kiến trúc 20 classifier độc lập (kể cả lớp SC -1) được giữ theo source; không tự chuyển sang TF-IDF, linear SVM hay pipeline điều kiện khác.
 
 Chọn bản mới bằng:
 
@@ -112,7 +122,7 @@ Chọn bản mới bằng:
 ABSA_SVM_DIR=./artifacts/svm-retrained .venv/bin/python main.py
 ```
 
-Chưa huấn luyện lại các mô hình neural. Muốn tái tạo sơ đồ Conv1D hoặc ATAE trong tài liệu phải có specification thống nhất, tập Dev, cấu hình embedding, train script và checkpoint tương ứng; các trọng số hiện tại không chứng minh những tầng chưa tồn tại.
+Đã bổ sung pipeline huấn luyện neural đầy đủ và chạy smoke test nhỏ; chưa chạy lại toàn bộ dữ liệu. Xem `docs/TRAINING.md`. Tái tạo sơ đồ Conv1D hoặc ATAE trong tài liệu vẫn cần chốt kiến trúc và huấn luyện trọng số tương ứng; pipeline mới tái sử dụng các kiến trúc đang có.
 
 ## Hiệu năng được báo cáo và đo lại
 
@@ -157,6 +167,16 @@ Sau khi mở máy chủ, chạy smoke test qua API thật:
 
 Kiểm tra 5 mô hình độc lập, trạng thái mô hình, so sánh, upload CSV, phân bố và tải tệp; lưu bằng chứng tại `evaluations/smoke_test.json`.
 
+## Kiểm tra chất lượng xác suất SVM
+
+```bash
+.venv/bin/python evaluate_svm_probability.py
+```
+
+Kết quả trong `evaluations/svm_probability_evaluation.json` gồm Brier score ACD và log loss với định nghĩa cụ thể. Chỉ đo trên Test sau khi đã fit xong; không chọn tham số theo điểm Test. Các điểm F1 của SVM gốc trước cập nhật được lưu riêng trong `evaluations/checkpoint_evaluation_original_svm.json`; `checkpoint_evaluation.json` phản ánh cấu hình hiện tại sau khi đo lại.
+
+Phương pháp xác suất và khác biệt giữa `predict`/`predict_proba` được mô tả trong [tài liệu scikit-learn](https://scikit-learn.org/1.6/modules/svm.html#scores-and-probabilities). Các file xuất có thêm cột `score_method` để phân biệt `libsvm_platt_cv5`, sigmoid/softmax neural và bản SVM không xác suất.
+
 ## Cấu hình
 
 | Biến | Mặc định | Ý nghĩa |
@@ -165,7 +185,7 @@ Kiểm tra 5 mô hình độc lập, trạng thái mô hình, so sánh, upload C
 | `GRADIO_SERVER_PORT` | `7860` | Cổng máy chủ |
 | `GRADIO_SHARE` | `false` | Chỉ tạo liên kết công khai khi chủ động đặt `true` |
 | `ABSA_MODEL_DIR` | Thư mục mã nguồn | Thư mục 4 checkpoint neural |
-| `ABSA_SVM_DIR` | `artifacts/svm` cạnh mã nguồn | Bundle SVM có metadata/checksum |
+| `ABSA_SVM_DIR` | `artifacts/svm-probability` cạnh mã nguồn | Bundle SVM có metadata/checksum |
 | `ABSA_TOKENIZER_PATH` | Tự tìm như trên | Tokenizer đã tải để chạy offline |
 | `HF_HOME` | Theo Hugging Face | Cache tải tokenizer |
 | `ABSA_TORCH_THREADS` | `1` trong evaluate.py | Số thread CPU khi đánh giá |

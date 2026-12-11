@@ -1,0 +1,17 @@
+[
+  {
+    "stage": "fit",
+    "samples": 400,
+    "seconds": 0.484
+  },
+  {
+    "stage": "dev",
+    "samples": 16,
+    "seconds": 0.022846666630357504,
+    "acd_flat_macro_f1": 81.577,
+    "acd_per_aspect_positive_macro_f1": 45.3922,
+    "sc_flat_macro_with_absence_f1": 57.7089,
+    "sc_gold_aspects_macro_f1": 48.9464,
+    "sc_end_to_end_three_polarities_macro_f1": 47.1637
+  }
+]

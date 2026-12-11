@@ -1,0 +1,55 @@
+{
+  "test_loaded": false,
+  "neural_width": "embedding=16, attention hidden=8",
+  "runs": [
+    {
+      "model": "LSTM Raw",
+      "epochs": 2,
+      "train_rows": 32,
+      "dev_rows": 16,
+      "best_checkpoint": "experiments/smoke_native/lstm_raw/best.pt",
+      "history_sha256": "40320cd399db4a06c7335a0e7c4ab0a44f64d3f9c0c053d38acb4b055f84fbb7",
+      "actual_device": "cpu",
+      "smoke_only": true
+    },
+    {
+      "model": "LSTM + Attention",
+      "epochs": 2,
+      "train_rows": 32,
+      "dev_rows": 16,
+      "best_checkpoint": "experiments/smoke_native/lstm_attention/best.pt",
+      "history_sha256": "e961deae1de8ab10ceaf36f38fba94a559505ddd8c9a020e4bcb7af64825c1a4",
+      "actual_device": "cpu",
+      "smoke_only": true
+    },
+    {
+      "model": "Joint Model Share",
+      "epochs": 2,
+      "train_rows": 32,
+      "dev_rows": 16,
+      "best_checkpoint": "experiments/smoke_native/joint_share/best.pt",
+      "history_sha256": "24c5790b4dc9e88a734edcf92766e2209c670dbd5e3ec0b30a99b9917c5b5d34",
+      "actual_device": "cpu",
+      "smoke_only": true
+    },
+    {
+      "model": "Joint Model w/o Share",
+      "epochs": 2,
+      "train_rows": 32,
+      "dev_rows": 16,
+      "best_checkpoint": "experiments/smoke_native/joint_without_share/best.pt",
+      "history_sha256": "752f6890159b9a26169b237d513ff4987c03c305bd56390fa063666e2bda3ab7",
+      "actual_device": "cpu",
+      "smoke_only": true
+    },
+    {
+      "model": "SVM",
+      "train_rows": 400,
+      "dev_rows": 16,
+      "probability": false,
+      "fit_seconds": 0.46,
+      "smoke_only": true
+    }
+  ],
+  "note": "Actual fitted models and logs from small real Train-only subsets; these scores are not project performance results."
+}

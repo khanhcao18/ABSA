@@ -64,7 +64,8 @@ def measured_results():
             "**Đo lại riêng trên Test.csv đi kèm; không phải tái lập bảng báo cáo.** "
             "ACD/SC phẳng dùng quy tắc flatten trong code gốc; SC phẳng tính cả lớp vắng mặt (-1). "
             "SC trên khía cạnh thật chỉ tính 3 cảm xúc ở vị trí nhãn thật có khía cạnh. "
-            "SVM gốc có rò rỉ Train/Test; kết quả của nó chỉ là chẩn đoán. "
+            "SVM có xác suất là bản huấn luyện lại chỉ trên Train; "
+            "bản SVM gốc có rò rỉ Train/Test và điểm của nó chỉ là chẩn đoán. "
             "Nguồn gốc tập huấn luyện của các checkpoint neural chưa được xác minh đầy đủ."
         )
     except (OSError, KeyError, TypeError, ValueError):

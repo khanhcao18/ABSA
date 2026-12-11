@@ -110,7 +110,11 @@ def infer_single_comment(comment, model_choice="Joint Model Share", threshold=No
     if result.threshold is not None:
         status += f" · {result.token_count} token · ngưỡng {result.threshold:.2f}"
     else:
-        status += " · quyết định SVM · không cung cấp xác suất"
+        status += (
+            " · xác suất ước lượng SVM (Platt scaling); nhãn theo biên phân lớp"
+            if result.score_method == "libsvm_platt_cv5"
+            else " · quyết định SVM · không cung cấp xác suất"
+        )
     if result.warnings:
         status += "\n\n" + "\n\n".join(result.warnings)
     if result.truncated:
@@ -257,7 +261,7 @@ def build_app():
                             compare_export = gr.Button("Xuất kết quả so sánh")
                         compare_download = gr.File(label="Tải kết quả so sánh", interactive=False)
                 gr.Markdown(
-                    "**Đọc kết quả:** Điểm là đầu ra của mô hình, chưa được hiệu chuẩn thành độ chính xác. Các mô hình có thể cho kết quả khác nhau; hãy đối chiếu với nội dung đánh giá.",
+                    "**Đọc kết quả:** SVM hiển thị xác suất ước lượng; neural hiển thị điểm sigmoid/softmax. Điểm không bảo đảm dự đoán đúng cho từng câu; hãy đối chiếu với nội dung đánh giá.",
                     elem_classes="result-note",
                 )
         with gr.Accordion("App hiểu những khía cạnh nào?", open=False):

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "origin": "reconstructed_train_only",
+  "sklearn_version": "1.6.0",
+  "created_at": "2026-12-10T18:51:30.470687+00:00",
+  "aspects": [
+    "BATTERY",
+    "CAMERA",
+    "DESIGN",
+    "FEATURES",
+    "GENERAL",
+    "PERFORMANCE",
+    "PRICE",
+    "SCREEN",
+    "SER&ACC",
+    "STORAGE"
+  ],
+  "sentiments": {
+    "0": "Neutral",
+    "1": "Negative",
+    "2": "Positive"
+  },
+  "absent_sentiment": -1,
+  "preprocessing": "svm-training-v1",
+  "vectorizer": "CountVectorizer(max_features=10000)",
+  "classifier": "MultiOutputClassifier(SVC(C=10, gamma=0.01, kernel='rbf', probability=False, random_state=42))",
+  "probability": false,
+  "probability_method": null,
+  "random_state": 42,
+  "training_jobs": 4,
+  "fit_seconds": 20.741,
+  "decisions": [
+    "Preserve source 20 independent SVC outputs including sentiment -1.",
+    "Fit vocabulary and all classifiers on Train only; do not concatenate Test.",
+    "Use provided Dev/Test unchanged. No invented development split or hyperparameter search.",
+    "SVC.predict decisions are retained; scores correspond to the selected class, not necessarily probability argmax.",
+    "No probability estimation requested."
+  ],
+  "datasets": {
+    "train": {
+      "path": "experiments/splits/derived_seed42/train.csv",
+      "rows": 6813,
+      "sha256": "aa08a56b8b721d01f216902d97d8208a4a4970bc25fc4f2150b585721ce3671c"
+    },
+    "dev": {
+      "path": "experiments/splits/derived_seed42/dev.csv",
+      "rows": 973,
+      "sha256": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d"
+    }
+  },
+  "evaluation": {
+    "dev": {
+      "acd_flat_macro_f1": 89.8356,
+      "acd_per_aspect_positive_macro_f1": 76.9431,
+      "sc_flat_macro_with_absence_f1": 69.5192,
+      "sc_gold_aspects_macro_f1": 64.283,
+      "sc_end_to_end_three_polarities_macro_f1": 61.5993
+    }
+  },
+  "hashes": {
+    "ML_Model": "33da3c3723f4c5746c3799888d33e5f561b0a88cbf8bf48ba88872a360d65ca0",
+    "vectorizer_for_ML": "3fb42b66aef1ba84931e448c5d346b87da647cd837c5e5f594e8311f61d83b19"
+  }
+}

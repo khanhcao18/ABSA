@@ -31,6 +31,7 @@ COLUMNS = [
     "threshold",
     "truncated",
     "preprocessing",
+    "score_method",
     "warnings",
     "error",
 ]
@@ -65,6 +66,7 @@ def prediction_records(result: Prediction, review, review_id=1):
             threshold=result.threshold,
             truncated=result.truncated,
             preprocessing=result.preprocessing,
+            score_method=result.score_method,
             warnings="; ".join(result.warnings),
             error="",
         )
@@ -133,9 +135,20 @@ def comparison_rows(records):
 def comparison_status(records):
     pairs = {(r["review_id"], r["model"]) for r in records}
     failed = {(r["review_id"], r["model"]) for r in records if r.get("error")}
+    svm_methods = {
+        row.get("score_method") for row in records if row["model"] == "SVM" and not row.get("error")
+    }
+    svm_note = (
+        "SVM: xác suất ước lượng Platt scaling, nhãn theo SVC.predict. "
+        if "libsvm_platt_cv5" in svm_methods
+        else "SVM gốc không cung cấp xác suất. "
+        if None in svm_methods
+        else ""
+    )
     return (
         f"Đã xử lý {len(pairs) - len(failed)}/{len(pairs)} lượt đánh giá–mô hình. "
-        "Ô điểm trống: mô hình không cung cấp xác suất. Điểm neural chưa được hiệu chuẩn."
+        + svm_note
+        + "Ô điểm trống: chưa có điểm/nhãn hợp lệ. Điểm không phải độ chính xác của dự đoán."
     )
 
 

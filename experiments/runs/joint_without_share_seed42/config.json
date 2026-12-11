@@ -1,0 +1,98 @@
+{
+  "model": "Joint Model w/o Share",
+  "train": "experiments/splits/derived_seed42/train.csv",
+  "dev": "experiments/splits/derived_seed42/dev.csv",
+  "output": "experiments/runs/joint_without_share_seed42",
+  "epochs": 20,
+  "batch_size": 8,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "sentiment_weight": 1,
+  "clip_norm": 5,
+  "threshold": 0.25,
+  "selection_metric": "acd_per_aspect_positive_macro_f1",
+  "device": "mps",
+  "seed": 42,
+  "threads": 1,
+  "embedding_dim": 150,
+  "hidden_dim": 128,
+  "random_embeddings": true,
+  "embedding_matrix": null,
+  "freeze_embeddings": false,
+  "dropout": null,
+  "save_every": 0,
+  "allow_nondeterministic": true,
+  "quiet": false,
+  "smoke": false,
+  "deterministic": false,
+  "vocab_size": 64001,
+  "max_tokens": 128,
+  "preprocessing": "neural-original-v1",
+  "initialization": {
+    "kind": "seeded_random",
+    "caveat": "Random-embedding baseline; not a reproduction of the report's FastText initialization. No existing trained checkpoint was used."
+  },
+  "actual_device": "mps",
+  "train_samples": 6813,
+  "dev_samples": 973,
+  "datasets": {
+    "train": {
+      "path": "/Users/khanhcao/github/deploy-with-gradio/experiments/splits/derived_seed42/train.csv",
+      "sha256": "aa08a56b8b721d01f216902d97d8208a4a4970bc25fc4f2150b585721ce3671c"
+    },
+    "dev": {
+      "path": "/Users/khanhcao/github/deploy-with-gradio/experiments/splits/derived_seed42/dev.csv",
+      "sha256": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d"
+    }
+  },
+  "python": "3.11.18",
+  "torch": "2.15.0",
+  "numpy": "2.4.6",
+  "package_versions": {
+    "transformers": "4.57.6",
+    "scikit-learn": "1.6.0",
+    "pyvi": "0.1.1",
+    "pandas": "2.3.3",
+    "tqdm": "4.70.1"
+  },
+  "parameter_count": 10408960,
+  "effective_dropout": {
+    "dropout_after_embedding": 0.2,
+    "dropout_after_lstm": 0.2
+  },
+  "source_hashes": {
+    "/Users/khanhcao/github/deploy-with-gradio/m_cae_wo_share.py": "d46aac93bfc279aa09aae2630cf2d8460adbcaadfb629ed318cfbc7a1010d6b6",
+    "model_utils.py": "31cf116bbb797cb680812084187495b892d93db94daa288aac69cf7085b1e142",
+    "preprocessing.py": "9ed2bcba5842527d05bc17b786af6cd5351128f49726a580f404c94d806e2ea2",
+    "/Users/khanhcao/github/deploy-with-gradio/training/engine.py": "90ebd541deaa80086d99f79ed0cdaf8b15763338c0629e406a681fee392ff755",
+    "training/models.py": "ed863eaab9b9409b7fd535f6c60009647057734d86a06d054e268525f25d0c17",
+    "training/data.py": "3668dd349648465d01fe1ad239b686c87f780749f4263026cef9d21a08adbdb0"
+  },
+  "label_mapping": {
+    "aspects": {
+      "CAMERA": 0,
+      "FEATURES": 1,
+      "BATTERY": 2,
+      "PERFORMANCE": 3,
+      "DESIGN": 4,
+      "GENERAL": 5,
+      "PRICE": 6,
+      "SCREEN": 7,
+      "SER&ACC": 8,
+      "STORAGE": 9
+    },
+    "sentiments": {
+      "Positive": 2,
+      "Neutral": 1,
+      "Negative": 0
+    }
+  },
+  "loss_definition": "Sum of per-aspect mean BCEWithLogits + sentiment_weight * sum of per-aspect CE over present gold aspects; epoch losses are batch losses weighted by batch sample count.",
+  "tokenizer_hashes": {
+    "added_tokens.json": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+    "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+    "special_tokens_map.json": "38d989b0fdad0fec0c67c14b1f3c8b68184022cf6d4adc5444526ced8653f738",
+    "tokenizer_config.json": "2d5d05bbce936e779e5cecc4e26d42418e9acfff3d159b55409f3de027f36a64",
+    "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+  }
+}

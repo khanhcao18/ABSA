@@ -1,113 +1,113 @@
 {
-  "tested_at": "2026-12-10T16:07:13.896802+00:00",
+  "tested_at": "2026-12-10T16:39:29.719235+00:00",
   "url": "http://127.0.0.1:7860",
   "single": [
     {
       "model": "SVM",
       "review": "Camera chụp rất đẹp nhưng pin tụt nhanh và giá hơi cao.",
-      "elapsed": 0.012377250008285046,
+      "elapsed": 0.024246416985988617,
       "detected": [
         {
           "aspect": "BATTERY",
           "label": "Pin",
           "detected": true,
-          "aspect_score": null,
+          "aspect_score": 0.9964828642979701,
           "sentiment": "Negative",
           "sentiment_label": "Tiêu cực",
-          "sentiment_score": null
+          "sentiment_score": 0.810155611299875
         },
         {
           "aspect": "CAMERA",
           "label": "Camera",
           "detected": true,
-          "aspect_score": null,
+          "aspect_score": 0.9999994040237195,
           "sentiment": "Positive",
           "sentiment_label": "Tích cực",
-          "sentiment_score": null
+          "sentiment_score": 0.7742209202299987
         },
         {
           "aspect": "PRICE",
           "label": "Giá cả",
           "detected": true,
-          "aspect_score": null,
+          "aspect_score": 0.8662009386346594,
           "sentiment": "Negative",
           "sentiment_label": "Tiêu cực",
-          "sentiment_score": null
+          "sentiment_score": 0.3923777353054937
         }
       ]
     },
     {
       "model": "SVM",
       "review": "Pin dùng cả ngày, máy chạy mượt và màn hình sắc nét.",
-      "elapsed": 0.011434500105679035,
+      "elapsed": 0.021819875109940767,
       "detected": [
         {
           "aspect": "BATTERY",
           "label": "Pin",
           "detected": true,
-          "aspect_score": null,
+          "aspect_score": 0.9691986751749185,
           "sentiment": "Positive",
           "sentiment_label": "Tích cực",
-          "sentiment_score": null
+          "sentiment_score": 0.8853298532500321
         },
         {
           "aspect": "PERFORMANCE",
           "label": "Hiệu năng",
           "detected": true,
-          "aspect_score": null,
+          "aspect_score": 0.9720286192994768,
           "sentiment": "Positive",
           "sentiment_label": "Tích cực",
-          "sentiment_score": null
+          "sentiment_score": 0.8438937119665191
         },
         {
           "aspect": "SCREEN",
           "label": "Màn hình",
           "detected": true,
-          "aspect_score": null,
+          "aspect_score": 0.9513695279137929,
           "sentiment": "Positive",
           "sentiment_label": "Tích cực",
-          "sentiment_score": null
+          "sentiment_score": 0.7926524944208125
         }
       ]
     },
     {
       "model": "SVM",
       "review": "Camera không đẹp, máy không mượt nhưng pin không yếu.",
-      "elapsed": 0.010170749854296446,
+      "elapsed": 0.02033408312126994,
       "detected": [
         {
           "aspect": "BATTERY",
           "label": "Pin",
           "detected": true,
-          "aspect_score": null,
+          "aspect_score": 0.9520122986463354,
           "sentiment": "Negative",
           "sentiment_label": "Tiêu cực",
-          "sentiment_score": null
+          "sentiment_score": 0.5588218023121628
         },
         {
           "aspect": "CAMERA",
           "label": "Camera",
           "detected": true,
-          "aspect_score": null,
+          "aspect_score": 0.9669892300506099,
           "sentiment": "Negative",
           "sentiment_label": "Tiêu cực",
-          "sentiment_score": null
+          "sentiment_score": 0.4223899677220723
         },
         {
           "aspect": "PERFORMANCE",
           "label": "Hiệu năng",
           "detected": true,
-          "aspect_score": null,
+          "aspect_score": 0.9212268140508855,
           "sentiment": "Positive",
           "sentiment_label": "Tích cực",
-          "sentiment_score": null
+          "sentiment_score": 0.7285286410702553
         }
       ]
     },
     {
       "model": "LSTM Raw",
       "review": "Camera chụp rất đẹp nhưng pin tụt nhanh và giá hơi cao.",
-      "elapsed": 0.0027686250396072865,
+      "elapsed": 0.003574749920517206,
       "detected": [
         {
           "aspect": "BATTERY",
@@ -141,7 +141,7 @@
     {
       "model": "LSTM Raw",
       "review": "Pin dùng cả ngày, máy chạy mượt và màn hình sắc nét.",
-      "elapsed": 0.003349625039845705,
+      "elapsed": 0.00276387482881546,
       "detected": [
         {
           "aspect": "BATTERY",
@@ -175,7 +175,7 @@
     {
       "model": "LSTM Raw",
       "review": "Camera không đẹp, máy không mượt nhưng pin không yếu.",
-      "elapsed": 0.0023054173216223717,
+      "elapsed": 0.0030951248481869698,
       "detected": [
         {
           "aspect": "BATTERY",
@@ -209,7 +209,7 @@
     {
       "model": "LSTM + Attention",
       "review": "Camera chụp rất đẹp nhưng pin tụt nhanh và giá hơi cao.",
-      "elapsed": 0.002338999882340431,
+      "elapsed": 0.0028786249458789825,
       "detected": [
         {
           "aspect": "BATTERY",
@@ -243,7 +243,7 @@
     {
       "model": "LSTM + Attention",
       "review": "Pin dùng cả ngày, máy chạy mượt và màn hình sắc nét.",
-      "elapsed": 0.0024549998342990875,
+      "elapsed": 0.002823708113282919,
       "detected": [
         {
           "aspect": "BATTERY",
@@ -277,7 +277,7 @@
     {
       "model": "LSTM + Attention",
       "review": "Camera không đẹp, máy không mượt nhưng pin không yếu.",
-      "elapsed": 0.0025831670500338078,
+      "elapsed": 0.003057041671127081,
       "detected": [
         {
           "aspect": "BATTERY",
@@ -311,7 +311,7 @@
     {
       "model": "Joint Model Share",
       "review": "Camera chụp rất đẹp nhưng pin tụt nhanh và giá hơi cao.",
-      "elapsed": 0.008618415798991919,
+      "elapsed": 0.00639074994251132,
       "detected": [
         {
           "aspect": "BATTERY",
@@ -345,7 +345,7 @@
     {
       "model": "Joint Model Share",
       "review": "Pin dùng cả ngày, máy chạy mượt và màn hình sắc nét.",
-      "elapsed": 0.006835790816694498,
+      "elapsed": 0.008498291950672865,
       "detected": [
         {
           "aspect": "BATTERY",
@@ -379,7 +379,7 @@
     {
       "model": "Joint Model Share",
       "review": "Camera không đẹp, máy không mượt nhưng pin không yếu.",
-      "elapsed": 0.0071362080052495,
+      "elapsed": 0.0060555413365364075,
       "detected": [
         {
           "aspect": "BATTERY",
@@ -413,7 +413,7 @@
     {
       "model": "Joint Model w/o Share",
       "review": "Camera chụp rất đẹp nhưng pin tụt nhanh và giá hơi cao.",
-      "elapsed": 0.00694345822557807,
+      "elapsed": 0.005717792082577944,
       "detected": [
         {
           "aspect": "BATTERY",
@@ -447,7 +447,7 @@
     {
       "model": "Joint Model w/o Share",
       "review": "Pin dùng cả ngày, máy chạy mượt và màn hình sắc nét.",
-      "elapsed": 0.005775250028818846,
+      "elapsed": 0.005456707905977964,
       "detected": [
         {
           "aspect": "BATTERY",
@@ -481,7 +481,7 @@
     {
       "model": "Joint Model w/o Share",
       "review": "Camera không đẹp, máy không mượt nhưng pin không yếu.",
-      "elapsed": 0.006728125270456076,
+      "elapsed": 0.006403542123734951,
       "detected": [
         {
           "aspect": "BATTERY",

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "origin": "reconstructed_train_only",
+  "sklearn_version": "1.6.0",
+  "created_at": "2026-12-10T17:22:27.016053+00:00",
+  "aspects": [
+    "BATTERY",
+    "CAMERA",
+    "DESIGN",
+    "FEATURES",
+    "GENERAL",
+    "PERFORMANCE",
+    "PRICE",
+    "SCREEN",
+    "SER&ACC",
+    "STORAGE"
+  ],
+  "sentiments": {
+    "0": "Neutral",
+    "1": "Negative",
+    "2": "Positive"
+  },
+  "absent_sentiment": -1,
+  "preprocessing": "svm-training-v1",
+  "vectorizer": "CountVectorizer(max_features=10000)",
+  "classifier": "MultiOutputClassifier(SVC(C=10, gamma=0.01, kernel='rbf', probability=False, random_state=42))",
+  "probability": false,
+  "probability_method": null,
+  "random_state": 42,
+  "training_jobs": 1,
+  "fit_seconds": 0.432,
+  "decisions": [
+    "Preserve source 20 independent SVC outputs including sentiment -1.",
+    "Fit vocabulary and all classifiers on Train only; do not concatenate Test.",
+    "Use provided Dev/Test unchanged. No invented development split or hyperparameter search.",
+    "SVC.predict decisions are retained; scores correspond to the selected class, not necessarily probability argmax.",
+    "No probability estimation requested."
+  ],
+  "datasets": {
+    "train": {
+      "path": "experiments/smoke_mps/data/train.csv",
+      "rows": 400,
+      "sha256": "62b105383eec14cc41e4428255678287a3a4a25aa982a4def6a2fd4c6e25332a"
+    },
+    "dev": {
+      "path": "experiments/smoke_mps/data/dev.csv",
+      "rows": 16,
+      "sha256": "857d58f706daebe63672b509610fdf616bd04fcc3bb39f9bfd46384e0faeaac3"
+    }
+  },
+  "evaluation": {
+    "dev": {
+      "acd_flat_macro_f1": 81.577,
+      "acd_per_aspect_positive_macro_f1": 45.3922,
+      "sc_flat_macro_with_absence_f1": 57.7089,
+      "sc_gold_aspects_macro_f1": 48.9464,
+      "sc_end_to_end_three_polarities_macro_f1": 47.1637
+    }
+  },
+  "hashes": {
+    "ML_Model": "f1ecb0226db76726b50623566a02684a0383271ebd854c7db728f6a47a1fc2e9",
+    "vectorizer_for_ML": "d7bc253929f079b62bd99dcfc0232bfd791371b16a64f74705678288d001090e"
+  }
+}

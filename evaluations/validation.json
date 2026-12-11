@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-10T16:09:10.856559+00:00",
+  "checked_at": "2026-12-10T16:40:40.418531+00:00",
   "pytest": {
-    "passed": 81,
+    "passed": 86,
     "failed": 0
   },
   "ruff_check": "passed",
@@ -9,7 +9,7 @@
   "pip_check": "No broken requirements found",
   "git_diff_check": "passed",
   "original_neural_checkpoint_hashes": "all four unchanged",
-  "gradio_smoke_test": "passed; see smoke_test.json",
+  "gradio_smoke_test": "passed after enabling SVM probabilities; see smoke_test.json",
   "browser_checks": [
     "refreshed app at localhost:7860",
     "single-review sample produced real aspect/sentiment cards",
@@ -17,7 +17,13 @@
     "model availability page shows five models verified by inference"
   ],
   "runtime_url": "http://127.0.0.1:7860/",
-  "full_dataset_retraining": false,
-  "default_svm_origin": "reused original fitted project artifact",
-  "checkpoint_test_samples_per_model": 2224
+  "full_dataset_retraining": true,
+  "default_svm_origin": "reconstructed_train_only",
+  "checkpoint_test_samples_per_model": 2224,
+  "svm_probability_method": "libsvm_platt_cv5",
+  "svm_train_reviews": 7786,
+  "svm_test_reviews": 2224,
+  "original_svm_hashes": "unchanged",
+  "svm_probability_browser_check": "Verified SVM selected; aspect percentages and corresponding sentiment percentages present in results table",
+  "svm_probability_quality": "see svm_probability_evaluation.json"
 }

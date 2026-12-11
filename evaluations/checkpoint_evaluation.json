@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "measured_at": "2026-12-10T15:57:18.462417+00:00",
+  "measured_at": "2026-12-10T16:37:53.946201+00:00",
   "dataset": "datasets/UIT-ViSFD/Test.csv",
   "dataset_sha256": "e16a465f411997c6299106b990eceb800eda64d9bebfd1ffceef811c5efda950",
   "subset_limit": null,
@@ -8,23 +8,25 @@
     {
       "model": "SVM",
       "samples": 2224,
-      "elapsed_seconds": 21.422,
+      "elapsed_seconds": 24.004,
       "truncated_reviews": 0,
-      "acd_flat_macro_f1": 96.6842,
-      "acd_per_aspect_positive_macro_f1": 94.3572,
-      "sc_flat_macro_with_absence_f1": 92.8457,
-      "sc_gold_aspects_macro_f1": 92.2655,
-      "sc_end_to_end_three_polarities_macro_f1": 91.1602,
-      "evaluation_status": "Chẩn đoán; SVM gốc có rò rỉ Train/Test",
+      "acd_flat_macro_f1": 89.0767,
+      "acd_per_aspect_positive_macro_f1": 79.6367,
+      "sc_flat_macro_with_absence_f1": 70.1016,
+      "sc_gold_aspects_macro_f1": 65.2689,
+      "sc_end_to_end_three_polarities_macro_f1": 62.4213,
+      "evaluation_status": "SVM huấn luyện mới; xem metadata và checksum tập dữ liệu",
       "artifact_hashes": {
-        "ML_Model": "b40987e0043c5e9a11d344d98e6ff31daae3baba5c9d822676a7282ef164ede3",
-        "vectorizer_for_ML": "061bc4a079baf9375aee51748739602bc69091497bc5f1246eb5313cd021f395"
-      }
+        "ML_Model": "a4c1cdb5fed4ce45cdbb65966fd7e4bf4b1f510b2b182ad6877b96e201763ffb",
+        "vectorizer_for_ML": "e6344475105fd69c381dd53523b9f385b69c242fc6ef237223d1a3086f61f7c3"
+      },
+      "probability_method": "libsvm_platt_cv5",
+      "classifier": "MultiOutputClassifier(SVC(C=10, gamma=0.01, kernel='rbf', probability=True, random_state=42))"
     },
     {
       "model": "LSTM Raw",
       "samples": 2224,
-      "elapsed_seconds": 3.273,
+      "elapsed_seconds": 3.939,
       "truncated_reviews": 10,
       "acd_flat_macro_f1": 88.2712,
       "acd_per_aspect_positive_macro_f1": 73.4509,
@@ -37,7 +39,7 @@
     {
       "model": "LSTM + Attention",
       "samples": 2224,
-      "elapsed_seconds": 1.811,
+      "elapsed_seconds": 2.009,
       "truncated_reviews": 11,
       "acd_flat_macro_f1": 88.2678,
       "acd_per_aspect_positive_macro_f1": 74.5987,
@@ -50,7 +52,7 @@
     {
       "model": "Joint Model Share",
       "samples": 2224,
-      "elapsed_seconds": 4.195,
+      "elapsed_seconds": 4.611,
       "truncated_reviews": 10,
       "acd_flat_macro_f1": 89.5326,
       "acd_per_aspect_positive_macro_f1": 81.97,
@@ -63,7 +65,7 @@
     {
       "model": "Joint Model w/o Share",
       "samples": 2224,
-      "elapsed_seconds": 4.262,
+      "elapsed_seconds": 4.515,
       "truncated_reviews": 10,
       "acd_flat_macro_f1": 90.4334,
       "acd_per_aspect_positive_macro_f1": 84.1626,

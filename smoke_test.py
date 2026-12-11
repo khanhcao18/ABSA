@@ -66,7 +66,8 @@ def main():
     exported = client.submit("json", api_name="/export_comparison").result(timeout=90)
     records = json.loads(Path(exported).read_text())
     assert len(records) == 50 and {r["model"] for r in records} == set(MODELS)
-    assert all(r["aspect_score"] is None for r in records if r["model"] == "SVM")
+    assert all(0 <= r["aspect_score"] <= 1 for r in records if r["model"] == "SVM")
+    assert all(r["score_method"] == "libsvm_platt_cv5" for r in records if r["model"] == "SVM")
     evidence["workflows"].extend(
         [
             "model_status_5_verified",

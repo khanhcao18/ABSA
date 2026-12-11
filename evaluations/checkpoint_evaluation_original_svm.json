@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "measured_at": "2026-12-10T15:57:18.462417+00:00",
+  "dataset": "datasets/UIT-ViSFD/Test.csv",
+  "dataset_sha256": "e16a465f411997c6299106b990eceb800eda64d9bebfd1ffceef811c5efda950",
+  "subset_limit": null,
+  "models": [
+    {
+      "model": "SVM",
+      "samples": 2224,
+      "elapsed_seconds": 21.422,
+      "truncated_reviews": 0,
+      "acd_flat_macro_f1": 96.6842,
+      "acd_per_aspect_positive_macro_f1": 94.3572,
+      "sc_flat_macro_with_absence_f1": 92.8457,
+      "sc_gold_aspects_macro_f1": 92.2655,
+      "sc_end_to_end_three_polarities_macro_f1": 91.1602,
+      "evaluation_status": "Chẩn đoán; SVM gốc có rò rỉ Train/Test",
+      "artifact_hashes": {
+        "ML_Model": "b40987e0043c5e9a11d344d98e6ff31daae3baba5c9d822676a7282ef164ede3",
+        "vectorizer_for_ML": "061bc4a079baf9375aee51748739602bc69091497bc5f1246eb5313cd021f395"
+      }
+    },
+    {
+      "model": "LSTM Raw",
+      "samples": 2224,
+      "elapsed_seconds": 3.273,
+      "truncated_reviews": 10,
+      "acd_flat_macro_f1": 88.2712,
+      "acd_per_aspect_positive_macro_f1": 73.4509,
+      "sc_flat_macro_with_absence_f1": 68.9611,
+      "sc_gold_aspects_macro_f1": 66.135,
+      "sc_end_to_end_three_polarities_macro_f1": 60.9585,
+      "evaluation_status": "Đo checkpoint; chưa xác minh tập huấn luyện gốc",
+      "checkpoint_sha256": "54600dbbc49da088b0abdcaf7070acad175b833e083221fd3bf0aa8188fbd695"
+    },
+    {
+      "model": "LSTM + Attention",
+      "samples": 2224,
+      "elapsed_seconds": 1.811,
+      "truncated_reviews": 11,
+      "acd_flat_macro_f1": 88.2678,
+      "acd_per_aspect_positive_macro_f1": 74.5987,
+      "sc_flat_macro_with_absence_f1": 70.9727,
+      "sc_gold_aspects_macro_f1": 70.706,
+      "sc_end_to_end_three_polarities_macro_f1": 63.7485,
+      "evaluation_status": "Đo checkpoint; chưa xác minh tập huấn luyện gốc",
+      "checkpoint_sha256": "175ccc5b5f8a6e627f79e519d973e3f90e3f915f7e7bcb6aaec073de27470709"
+    },
+    {
+      "model": "Joint Model Share",
+      "samples": 2224,
+      "elapsed_seconds": 4.195,
+      "truncated_reviews": 10,
+      "acd_flat_macro_f1": 89.5326,
+      "acd_per_aspect_positive_macro_f1": 81.97,
+      "sc_flat_macro_with_absence_f1": 71.6944,
+      "sc_gold_aspects_macro_f1": 68.4748,
+      "sc_end_to_end_three_polarities_macro_f1": 64.3313,
+      "evaluation_status": "Đo checkpoint; chưa xác minh tập huấn luyện gốc",
+      "checkpoint_sha256": "445e7557d9e2ae70363f2aa4f886c9fafae3f949d64c83355383def7b82b799e"
+    },
+    {
+      "model": "Joint Model w/o Share",
+      "samples": 2224,
+      "elapsed_seconds": 4.262,
+      "truncated_reviews": 10,
+      "acd_flat_macro_f1": 90.4334,
+      "acd_per_aspect_positive_macro_f1": 84.1626,
+      "sc_flat_macro_with_absence_f1": 73.5534,
+      "sc_gold_aspects_macro_f1": 73.5001,
+      "sc_end_to_end_three_polarities_macro_f1": 66.7769,
+      "evaluation_status": "Đo checkpoint; chưa xác minh tập huấn luyện gốc",
+      "checkpoint_sha256": "65c3cbc87e339beab966e0dd864fc6d846e593eb119771244cc6a8f6e7e44363"
+    }
+  ],
+  "errors": []
+}

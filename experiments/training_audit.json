@@ -1,0 +1,103 @@
+{
+  "before_implementation": {
+    "SVM": "Complete fitting/evaluation trainer already present",
+    "neural": "Architectures and computed losses present; no returned loss or training loop",
+    "curves": "No epoch training log/curve pipeline"
+  },
+  "original_datasets": {
+    "Train": {
+      "rows": 7786,
+      "sha256": "8f00549d2b2b2a0c94b7e183120d3dff4dc3ab17727a74a06bbdd5fa170b4a4d"
+    },
+    "Test": {
+      "rows": 2224,
+      "sha256": "e16a465f411997c6299106b990eceb800eda64d9bebfd1ffceef811c5efda950"
+    },
+    "Dev": {
+      "available": false,
+      "reported_rows": 1112
+    }
+  },
+  "leakage_audit": {
+    "SVM": {
+      "unique_shared_transformed_texts": 5,
+      "test_row_positions_overlapping_train": [
+        177,
+        293,
+        793,
+        1164,
+        1541
+      ]
+    },
+    "LSTM Raw": {
+      "unique_shared_transformed_texts": 5,
+      "test_row_positions_overlapping_train": [
+        177,
+        293,
+        793,
+        1164,
+        1541
+      ]
+    },
+    "LSTM + Attention": {
+      "unique_shared_transformed_texts": 7,
+      "test_row_positions_overlapping_train": [
+        177,
+        242,
+        293,
+        793,
+        1164,
+        1541,
+        1544
+      ]
+    }
+  },
+  "checkpoints": {
+    "CAE_checkpoint50.pth": {
+      "sha256": "54600dbbc49da088b0abdcaf7070acad175b833e083221fd3bf0aa8188fbd695",
+      "embedding_shape": [
+        64001,
+        150
+      ],
+      "epoch_metadata": false,
+      "optimizer_state": false,
+      "filename_number_status": "Unverified; weights-only state_dict cannot establish the training epoch."
+    },
+    "CAE_checkpoint41.pth": {
+      "sha256": "445e7557d9e2ae70363f2aa4f886c9fafae3f949d64c83355383def7b82b799e",
+      "embedding_shape": [
+        64001,
+        150
+      ],
+      "epoch_metadata": false,
+      "optimizer_state": false,
+      "filename_number_status": "Unverified; weights-only state_dict cannot establish the training epoch."
+    },
+    "CAE_woshare_checkpoint20.pth": {
+      "sha256": "65c3cbc87e339beab966e0dd864fc6d846e593eb119771244cc6a8f6e7e44363",
+      "embedding_shape": [
+        64001,
+        150
+      ],
+      "epoch_metadata": false,
+      "optimizer_state": false,
+      "filename_number_status": "Unverified; weights-only state_dict cannot establish the training epoch."
+    },
+    "ATAE_checkpoint20.pth": {
+      "sha256": "175ccc5b5f8a6e627f79e519d973e3f90e3f915f7e7bcb6aaec073de27470709",
+      "embedding_shape": [
+        64000,
+        300
+      ],
+      "epoch_metadata": false,
+      "optimizer_state": false,
+      "filename_number_status": "Unverified; weights-only state_dict cannot establish the training epoch."
+    }
+  },
+  "missing": [
+    "Original Dev.csv",
+    "Original FastText embedding initialization/alignment assets",
+    "Original optimizer/training logs and seed/split membership for pretrained checkpoints"
+  ],
+  "original_source_status": "Sibling /Users/khanhcao/github/ABSA checkout no longer exists. Historical parity evidence remains in evaluations/original_architecture_parity.json. The report-linked GitHub source was not retrievable during this audit."
+}

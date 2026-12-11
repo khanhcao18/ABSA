@@ -1,0 +1,65 @@
+Training LSTM Raw on mps; initialization=seeded_random; Test is not loaded.
+Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=7.0288, SC=9.9371, loss=16.9659]Epoch 1/2 train:  25%|██▌       | 1/4 [00:00<00:02,  1.05it/s, ACD=7.0288, SC=9.9371, loss=16.9659]Epoch 1/2 train:  25%|██▌       | 1/4 [00:00<00:02,  1.05it/s, ACD=6.8685, SC=9.5210, loss=16.3894]Epoch 1/2 train:  25%|██▌       | 1/4 [00:01<00:02,  1.05it/s, ACD=6.8513, SC=10.0188, loss=16.8700]Epoch 1/2 train:  25%|██▌       | 1/4 [00:01<00:02,  1.05it/s, ACD=6.7954, SC=9.7596, loss=16.5550] Epoch 1/2 train: 100%|██████████| 4/4 [00:01<00:00,  4.58it/s, ACD=6.7954, SC=9.7596, loss=16.5550]                                                                                                   Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.7349, SC=8.4856, loss=15.2205]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.7190, SC=7.5060, loss=14.2250]                                                                                         Epoch 1/2 train_loss=16.69507 val_loss=14.72276 val_ACD_F1=41.769% val_SC_F1=26.282% seconds=1.20 best_acd_per_aspect_positive_macro_f1=41.769%
+Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7952, SC=9.6521, loss=16.4473]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7885, SC=9.9132, loss=16.7017]Epoch 2/2 train:  50%|█████     | 2/4 [00:00<00:00, 11.84it/s, ACD=6.7885, SC=9.9132, loss=16.7017]Epoch 2/2 train:  50%|█████     | 2/4 [00:00<00:00, 11.84it/s, ACD=6.5595, SC=6.2006, loss=12.7601]Epoch 2/2 train:  50%|█████     | 2/4 [00:00<00:00, 11.84it/s, ACD=6.7108, SC=9.5139, loss=16.2246]                                                                                                   Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.6006, SC=8.2638, loss=14.8644]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.5250, SC=7.2671, loss=13.7921]                                                                                         Epoch 2/2 train_loss=15.53343 val_loss=14.32824 val_ACD_F1=40.593% val_SC_F1=26.081% seconds=0.30 best_acd_per_aspect_positive_macro_f1=41.769%
+Training LSTM + Attention on mps; initialization=seeded_random; Test is not loaded.
+Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.8496, SC=10.1002, loss=16.9498]Epoch 1/2 train:  25%|██▌       | 1/4 [00:00<00:00,  3.61it/s, ACD=6.8496, SC=10.1002, loss=16.9498]Epoch 1/2 train:  25%|██▌       | 1/4 [00:00<00:00,  3.61it/s, ACD=6.8992, SC=9.7951, loss=16.6943] Epoch 1/2 train:  25%|██▌       | 1/4 [00:00<00:00,  3.61it/s, ACD=6.7867, SC=9.8848, loss=16.6714]Epoch 1/2 train:  25%|██▌       | 1/4 [00:00<00:00,  3.61it/s, ACD=6.7907, SC=10.1298, loss=16.9205]                                                                                                    Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.7674, SC=8.5476, loss=15.3150]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.6921, SC=7.7521, loss=14.4442]                                                                                         Epoch 1/2 train_loss=16.80902 val_loss=14.87959 val_ACD_F1=41.769% val_SC_F1=13.369% seconds=0.41 best_acd_per_aspect_positive_macro_f1=41.769%
+Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7811, SC=9.8056, loss=16.5867]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6680, SC=9.9255, loss=16.5935]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6293, SC=6.4030, loss=13.0322]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.5450, SC=9.3446, loss=15.8896]Epoch 2/2 train: 100%|██████████| 4/4 [00:00<00:00, 32.61it/s, ACD=6.5450, SC=9.3446, loss=15.8896]                                                                                                   Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.6220, SC=8.3600, loss=14.9820]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.4797, SC=7.5289, loss=14.0086]                                                                                         Epoch 2/2 train_loss=15.52549 val_loss=14.49530 val_ACD_F1=41.769% val_SC_F1=25.503% seconds=0.16 best_acd_per_aspect_positive_macro_f1=41.769%
+Training Joint Model Share on mps; initialization=seeded_random; Test is not loaded.
+Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7979, SC=9.6508, loss=16.4487]Epoch 1/2 train:  25%|██▌       | 1/4 [00:00<00:00,  6.69it/s, ACD=6.7979, SC=9.6508, loss=16.4487]Epoch 1/2 train:  25%|██▌       | 1/4 [00:00<00:00,  6.69it/s, ACD=6.7487, SC=9.7283, loss=16.4770]Epoch 1/2 train:  25%|██▌       | 1/4 [00:00<00:00,  6.69it/s, ACD=6.6971, SC=9.3016, loss=15.9987]Epoch 1/2 train:  25%|██▌       | 1/4 [00:00<00:00,  6.69it/s, ACD=6.6693, SC=9.6185, loss=16.2877]Epoch 1/2 train: 100%|██████████| 4/4 [00:00<00:00, 11.96it/s, ACD=6.6693, SC=9.6185, loss=16.2877]                                                                                                   Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.6702, SC=8.5626, loss=15.2328]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.5914, SC=7.4817, loss=14.0731]                                                                                         Epoch 1/2 train_loss=16.30305 val_loss=14.65297 val_ACD_F1=41.769% val_SC_F1=8.059% seconds=0.41 best_acd_per_aspect_positive_macro_f1=41.769%
+Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6346, SC=9.3991, loss=16.0337]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.5872, SC=9.6497, loss=16.2369]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.4364, SC=6.0591, loss=12.4956]Epoch 2/2 train:  75%|███████▌  | 3/4 [00:00<00:00, 21.77it/s, ACD=6.4364, SC=6.0591, loss=12.4956]Epoch 2/2 train:  75%|███████▌  | 3/4 [00:00<00:00, 21.77it/s, ACD=6.5681, SC=8.7290, loss=15.2971]                                                                                                   Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.5270, SC=8.4802, loss=15.0072]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.4053, SC=7.4119, loss=13.8172]                                                                                         Epoch 2/2 train_loss=15.01580 val_loss=14.41220 val_ACD_F1=41.769% val_SC_F1=8.835% seconds=0.24 best_acd_per_aspect_positive_macro_f1=41.769%
+Training Joint Model w/o Share on mps; initialization=seeded_random; Test is not loaded.
+Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.8017, SC=9.4792, loss=16.2809]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7438, SC=9.6492, loss=16.3930]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6913, SC=9.4952, loss=16.1865]Epoch 1/2 train:  75%|███████▌  | 3/4 [00:00<00:00, 25.87it/s, ACD=6.6913, SC=9.4952, loss=16.1865]Epoch 1/2 train:  75%|███████▌  | 3/4 [00:00<00:00, 25.87it/s, ACD=6.6718, SC=9.4671, loss=16.1389]                                                                                                   Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.6679, SC=8.1640, loss=14.8319]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.5895, SC=6.9326, loss=13.5220]                                                                                         Epoch 1/2 train_loss=16.24982 val_loss=14.17696 val_ACD_F1=41.769% val_SC_F1=20.464% seconds=0.22 best_acd_per_aspect_positive_macro_f1=41.769%
+Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6332, SC=9.2060, loss=15.8392]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.5906, SC=9.3192, loss=15.9098]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.4328, SC=5.7766, loss=12.2094]Epoch 2/2 train:  75%|███████▌  | 3/4 [00:00<00:00, 25.69it/s, ACD=6.4328, SC=5.7766, loss=12.2094]Epoch 2/2 train:  75%|███████▌  | 3/4 [00:00<00:00, 25.69it/s, ACD=6.5655, SC=9.4041, loss=15.9696]                                                                                                   Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.5215, SC=7.9573, loss=14.4788]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.4015, SC=6.6944, loss=13.0959]                                                                                         Epoch 2/2 train_loss=14.98201 val_loss=13.78735 val_ACD_F1=41.769% val_SC_F1=23.444% seconds=0.21 best_acd_per_aspect_positive_macro_f1=41.769%
+Fitting 20 RBF SVCs on 400 Train reviews; probability=False.
+Fit completed in 0.4s. Evaluating separate splits…
+dev: {'acd_flat_macro_f1': 81.577, 'acd_per_aspect_positive_macro_f1': 45.3922, 'sc_flat_macro_with_absence_f1': 57.7089, 'sc_gold_aspects_macro_f1': 48.9464, 'sc_end_to_end_three_polarities_macro_f1': 47.1637}
+[
+  {
+    "model": "LSTM Raw",
+    "epochs": 2,
+    "train_rows": 32,
+    "dev_rows": 16,
+    "best_checkpoint": "experiments/smoke_mps/lstm_raw/best.pt",
+    "history_sha256": "0da9ab18ca7bf345e5aa10f87f582857054b9274d756cc6679ab142a4a3e40ea",
+    "actual_device": "mps",
+    "smoke_only": true
+  },
+  {
+    "model": "LSTM + Attention",
+    "epochs": 2,
+    "train_rows": 32,
+    "dev_rows": 16,
+    "best_checkpoint": "experiments/smoke_mps/lstm_attention/best.pt",
+    "history_sha256": "0a1896c1a33dc95ff9d7f35e6be5425756c554b4c62adb1cb1934c72eefc3a8a",
+    "actual_device": "mps",
+    "smoke_only": true
+  },
+  {
+    "model": "Joint Model Share",
+    "epochs": 2,
+    "train_rows": 32,
+    "dev_rows": 16,
+    "best_checkpoint": "experiments/smoke_mps/joint_share/best.pt",
+    "history_sha256": "816175fe3f1a22806da5ea2661e92fef2e9faa8871ca08eabcc94f1c9fc3f3ef",
+    "actual_device": "mps",
+    "smoke_only": true
+  },
+  {
+    "model": "Joint Model w/o Share",
+    "epochs": 2,
+    "train_rows": 32,
+    "dev_rows": 16,
+    "best_checkpoint": "experiments/smoke_mps/joint_without_share/best.pt",
+    "history_sha256": "2d7fb64e81fa5ef4822cbcb2d711307b970af0e930634520492ca6d81c909993",
+    "actual_device": "mps",
+    "smoke_only": true
+  },
+  {
+    "model": "SVM",
+    "train_rows": 400,
+    "dev_rows": 16,
+    "probability": false,
+    "fit_seconds": 0.432,
+    "smoke_only": true
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "loss": 15.69972038269043,
+  "acd_loss": 6.629143238067627,
+  "sc_loss": 9.070576667785645,
+  "seconds": 0.02196504082530737,
+  "acd_flat_macro_f1": 23.0769,
+  "acd_per_aspect_positive_macro_f1": 41.7692,
+  "sc_flat_macro_with_absence_f1": 15.3481,
+  "sc_gold_aspects_macro_f1": 46.6015,
+  "sc_end_to_end_three_polarities_macro_f1": 20.4641,
+  "model": "Joint Model w/o Share",
+  "checkpoint": "experiments/smoke_cpu/joint_without_share/best.pt",
+  "checkpoint_sha256": "b8e2f99b73a7d7abc960530e42508dbf27bdaea6230feb7e94c44675c47d13c6",
+  "epoch": 1,
+  "initialization": {
+    "kind": "seeded_random",
+    "caveat": "Random-embedding baseline; not a reproduction of the report's FastText initialization. No existing trained checkpoint was used."
+  },
+  "device": "cpu",
+  "selection_metric": "acd_per_aspect_positive_macro_f1",
+  "split": "dev",
+  "samples": 16,
+  "data": "/Users/khanhcao/github/deploy-with-gradio/experiments/smoke_cpu/data/dev.csv",
+  "data_sha256": "857d58f706daebe63672b509610fdf616bd04fcc3bb39f9bfd46384e0faeaac3",
+  "final_test": false,
+  "source_samples": 16,
+  "excluded_source_row_positions": [],
+  "evaluation_kind": "full_disjoint_split",
+  "metric_definitions": "See evaluation.py; SC with absence, SC on gold aspects and three-polarity end-to-end scores are distinct."
+}

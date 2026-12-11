@@ -1,0 +1,24 @@
+{
+  "measured_at": "2026-12-10T16:38:17.398333+00:00",
+  "samples": 2224,
+  "dataset": "datasets/UIT-ViSFD/Test.csv",
+  "dataset_sha256": "e16a465f411997c6299106b990eceb800eda64d9bebfd1ffceef811c5efda950",
+  "artifact_hashes": {
+    "ML_Model": "a4c1cdb5fed4ce45cdbb65966fd7e4bf4b1f510b2b182ad6877b96e201763ffb",
+    "vectorizer_for_ML": "e6344475105fd69c381dd53523b9f385b69c242fc6ef237223d1a3086f61f7c3"
+  },
+  "probability_method": "libsvm_platt_cv5",
+  "acd_mean_binary_brier": 0.06748675806838658,
+  "mean_output_log_loss_including_absence": 0.3088567606907636,
+  "sc_mean_log_loss_on_gold_present_aspects": 1.118479577958794,
+  "definitions": {
+    "acd_mean_binary_brier": "Mean over 10 aspects of mean (P(present)-binary gold)^2; lower is better.",
+    "mean_output_log_loss_including_absence": "Unweighted mean log loss of 20 output classifiers; SC includes absence (-1).",
+    "sc_mean_log_loss_on_gold_present_aspects": "Mean per-aspect negative log P(gold sentiment), only where the gold aspect is present; probabilities retain the fourth absence class."
+  },
+  "caveats": [
+    "Test is used only for this measurement, not fitting or calibration.",
+    "Internal Train-only calibration does not guarantee well-calibrated probabilities on other data.",
+    "SVC.predict and predict_proba argmax can differ; UI scores refer to SVC.predict labels."
+  ]
+}

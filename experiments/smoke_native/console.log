@@ -1,0 +1,69 @@
+MPS probe unsupported; explicitly falling back to CPU: index_put_with_accumulate_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your application. You can also file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation.
+Training LSTM Raw on cpu; initialization=seeded_random; Test is not loaded.
+Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=7.0301, SC=9.9364, loss=16.9666]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.8691, SC=9.5177, loss=16.3868]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.8508, SC=10.0296, loss=16.8804]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7938, SC=9.7617, loss=16.5554]                                                                                            Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.7365, SC=8.4857, loss=15.2223]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.7188, SC=7.5052, loss=14.2240]                                                                                         Epoch 1/2 train_loss=16.69731 val_loss=14.72310 val_ACD_F1=41.769% val_SC_F1=26.282% seconds=0.09 best_acd_per_aspect_positive_macro_f1=41.769%
+Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7928, SC=9.6516, loss=16.4444]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7866, SC=9.9110, loss=16.6977]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.5605, SC=6.2128, loss=12.7733]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7074, SC=9.5081, loss=16.2155]                                                                                           Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.6020, SC=8.2644, loss=14.8665]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.5245, SC=7.2651, loss=13.7896]                                                                                         Epoch 2/2 train_loss=15.53272 val_loss=14.32804 val_ACD_F1=40.593% val_SC_F1=26.081% seconds=0.06 best_acd_per_aspect_positive_macro_f1=41.769%
+MPS probe unsupported; explicitly falling back to CPU: index_put_with_accumulate_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your application. You can also file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation.
+Training LSTM + Attention on cpu; initialization=seeded_random; Test is not loaded.
+Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.8496, SC=10.1002, loss=16.9498]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.8992, SC=9.7951, loss=16.6943] Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7867, SC=9.8848, loss=16.6714]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7907, SC=10.1298, loss=16.9205]                                                                                            Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.7674, SC=8.5476, loss=15.3150]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.6921, SC=7.7521, loss=14.4442]                                                                                         Epoch 1/2 train_loss=16.80902 val_loss=14.87959 val_ACD_F1=41.769% val_SC_F1=13.369% seconds=0.05 best_acd_per_aspect_positive_macro_f1=41.769%
+Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7811, SC=9.8056, loss=16.5867]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6680, SC=9.9255, loss=16.5935]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6293, SC=6.4030, loss=13.0322]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.5450, SC=9.3446, loss=15.8896]                                                                                           Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.6220, SC=8.3600, loss=14.9820]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.4797, SC=7.5289, loss=14.0086]                                                                                         Epoch 2/2 train_loss=15.52549 val_loss=14.49530 val_ACD_F1=41.769% val_SC_F1=25.503% seconds=0.04 best_acd_per_aspect_positive_macro_f1=41.769%
+MPS probe unsupported; explicitly falling back to CPU: index_put_with_accumulate_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your application. You can also file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation.
+Training Joint Model Share on cpu; initialization=seeded_random; Test is not loaded.
+Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.8067, SC=9.6496, loss=16.4564]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7442, SC=9.7228, loss=16.4670]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6933, SC=9.3187, loss=16.0119]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6765, SC=9.6345, loss=16.3110]                                                                                           Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.6682, SC=8.5623, loss=15.2304]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.5930, SC=7.4827, loss=14.0757]                                                                                         Epoch 1/2 train_loss=16.31159 val_loss=14.65308 val_ACD_F1=41.769% val_SC_F1=8.059% seconds=0.09 best_acd_per_aspect_positive_macro_f1=41.769%
+Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6426, SC=9.4135, loss=16.0562]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.5918, SC=9.6584, loss=16.2502]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.4383, SC=6.0619, loss=12.5003]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.5690, SC=8.7541, loss=15.3231]                                                                                           Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.5256, SC=8.4789, loss=15.0045]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.4064, SC=7.4136, loss=13.8200]                                                                                         Epoch 2/2 train_loss=15.03243 val_loss=14.41222 val_ACD_F1=41.769% val_SC_F1=8.835% seconds=0.08 best_acd_per_aspect_positive_macro_f1=41.769%
+MPS probe unsupported; explicitly falling back to CPU: index_put_with_accumulate_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your application. You can also file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation.
+Training Joint Model w/o Share on cpu; initialization=seeded_random; Test is not loaded.
+Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.8061, SC=9.4755, loss=16.2816]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.7443, SC=9.6469, loss=16.3913]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6959, SC=9.4898, loss=16.1857]Epoch 1/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6707, SC=9.4598, loss=16.1305]                                                                                           Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.6674, SC=8.1604, loss=14.8277]Epoch 1/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.5909, SC=6.9263, loss=13.5172]                                                                                         Epoch 1/2 train_loss=16.24729 val_loss=14.17245 val_ACD_F1=41.769% val_SC_F1=20.464% seconds=0.09 best_acd_per_aspect_positive_macro_f1=41.769%
+Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.6385, SC=9.2001, loss=15.8386]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.5901, SC=9.3153, loss=15.9054]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.4335, SC=5.7741, loss=12.2076]Epoch 2/2 train:   0%|          | 0/4 [00:00<?, ?it/s, ACD=6.5663, SC=9.4000, loss=15.9662]                                                                                           Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.5210, SC=7.9524, loss=14.4734]Epoch 2/2 dev:   0%|          | 0/2 [00:00<?, ?it/s, ACD=6.4031, SC=6.6865, loss=13.0896]                                                                                         Epoch 2/2 train_loss=14.97945 val_loss=13.78149 val_ACD_F1=41.769% val_SC_F1=23.444% seconds=0.09 best_acd_per_aspect_positive_macro_f1=41.769%
+Fitting 20 RBF SVCs on 400 Train reviews; probability=False.
+Fit completed in 0.5s. Evaluating separate splits…
+dev: {'acd_flat_macro_f1': 81.577, 'acd_per_aspect_positive_macro_f1': 45.3922, 'sc_flat_macro_with_absence_f1': 57.7089, 'sc_gold_aspects_macro_f1': 48.9464, 'sc_end_to_end_three_polarities_macro_f1': 47.1637}
+[
+  {
+    "model": "LSTM Raw",
+    "epochs": 2,
+    "train_rows": 32,
+    "dev_rows": 16,
+    "best_checkpoint": "experiments/smoke_native/lstm_raw/best.pt",
+    "history_sha256": "40320cd399db4a06c7335a0e7c4ab0a44f64d3f9c0c053d38acb4b055f84fbb7",
+    "actual_device": "cpu",
+    "smoke_only": true
+  },
+  {
+    "model": "LSTM + Attention",
+    "epochs": 2,
+    "train_rows": 32,
+    "dev_rows": 16,
+    "best_checkpoint": "experiments/smoke_native/lstm_attention/best.pt",
+    "history_sha256": "e961deae1de8ab10ceaf36f38fba94a559505ddd8c9a020e4bcb7af64825c1a4",
+    "actual_device": "cpu",
+    "smoke_only": true
+  },
+  {
+    "model": "Joint Model Share",
+    "epochs": 2,
+    "train_rows": 32,
+    "dev_rows": 16,
+    "best_checkpoint": "experiments/smoke_native/joint_share/best.pt",
+    "history_sha256": "24c5790b4dc9e88a734edcf92766e2209c670dbd5e3ec0b30a99b9917c5b5d34",
+    "actual_device": "cpu",
+    "smoke_only": true
+  },
+  {
+    "model": "Joint Model w/o Share",
+    "epochs": 2,
+    "train_rows": 32,
+    "dev_rows": 16,
+    "best_checkpoint": "experiments/smoke_native/joint_without_share/best.pt",
+    "history_sha256": "752f6890159b9a26169b237d513ff4987c03c305bd56390fa063666e2bda3ab7",
+    "actual_device": "cpu",
+    "smoke_only": true
+  },
+  {
+    "model": "SVM",
+    "train_rows": 400,
+    "dev_rows": 16,
+    "probability": false,
+    "fit_seconds": 0.46,
+    "smoke_only": true
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "audit_date": "2026-12-11",
+  "pytest": {
+    "passed": 101,
+    "failed": 0
+  },
+  "lint": "passed",
+  "format": "passed",
+  "pip_check": "No broken requirements found",
+  "original_neural_checkpoints": "all four SHA256 identities unchanged",
+  "serving_svm_bundles": "original and probability artifacts unchanged",
+  "original_datasets": "Train and Test SHA256 identities unchanged",
+  "cpu_smoke": "Four reduced-width neural models, 32 Train / 16 derived Dev, 2 epochs; SVM 400 Train / 16 Dev",
+  "native_auto_smoke": "MPS deterministic backward rejected by backend; explicit CPU fallback recorded",
+  "mps_smoke": "All four models completed on native MPS with --allow-nondeterministic",
+  "cuda": "unavailable; not hardware tested",
+  "original_test_used_for_smoke": false,
+  "original_test_used_for_audit": true,
+  "expensive_full_scale_training_launched": false,
+  "full_width_resource_probe": "One warm-up plus three actual optimizer steps per model; CPU batch8, not full training",
+  "checkpoint_reloads_and_dev_evaluation": "all four neural smoke checkpoints and SVM verified",
+  "exact_cpu_seed_repeatability": "identical losses and selected model weights in automated test",
+  "curves": "PNG/SVG generated from actual epoch CSVs and visually inspected",
+  "app_regression": "Isolated localhost server started; all five /analyze APIs passed; temporary server closed, existing app left running"
+}
