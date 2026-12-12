@@ -85,6 +85,7 @@ def build(output, archive=None):
     for command in [
         "train_transformer",
         "evaluate_transformer",
+        "evaluate_zero_shot",
         "audit_transformer_data",
         "verify_transformer_smoke",
         "setup_transformers",

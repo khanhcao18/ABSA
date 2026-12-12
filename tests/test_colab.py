@@ -99,6 +99,7 @@ assert 'gradio' not in sys.modules
     for command in (
         "train_transformer.py",
         "evaluate_transformer.py",
+        "evaluate_zero_shot.py",
         "audit_transformer_data.py",
         "verify_transformer_smoke.py",
         "setup_transformers.py",

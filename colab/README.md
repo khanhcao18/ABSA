@@ -88,3 +88,35 @@ Regenerate the additional notebook without training:
 ```bash
 .venv/bin/python colab/generate_all_notebook.py
 ```
+
+## Evaluate unchanged pretrained weights without training
+
+`evaluate_zero_shot` loads the pinned PhoBERT or BamiBERT encoder directly, freezes every parameter and never trains an ABSA head. It uses a fixed Vietnamese description for each aspect/status (absent, Positive, Negative, Neutral), mean-pools and normalizes the embeddings, then selects the most similar status per aspect. No templates or thresholds are selected using Test labels.
+
+This is a **zero-shot cosine-similarity baseline**, not a pretrained ABSA classifier. Its F1 measures this specific decoder and description set. These base encoders were not specifically trained for sentence cosine similarity; low scores alone do not establish that their fine-tuned ABSA performance is poor. `protocol.json` records descriptions, model revision, preprocessing and the zero trainable-parameter count.
+
+From the repository root in Colab, after cloning and installing dependencies:
+
+```python
+%pip install -q -r colab/requirements-colab.txt "pyvi>=0.1.1,<0.2"
+```
+
+For PhoBERT, first install its segmentation dependencies/assets:
+
+```python
+from colab import colab_support as support
+support.shared.install_missing("phobert", "colab/requirements-colab.txt")
+support.authenticate()
+!python -m absa.cli.setup_transformers --segmenter
+```
+
+Evaluate each encoder on the same 2,217 Test reviews as the old checkpoint evaluator:
+
+```bash
+python -m absa.cli.evaluate_zero_shot --model-name bamibert --device cuda \
+  --output /content/drive/MyDrive/ABSA_Finetune/zero_shot/bamibert_v1
+python -m absa.cli.evaluate_zero_shot --model-name phobert --device cuda \
+  --output /content/drive/MyDrive/ABSA_Finetune/zero_shot/phobert_v1
+```
+
+Mount Drive before using these output paths. Choose a new output folder per run. Results include `metrics.json`, `predictions.npz`, `per_aspect.csv` and `protocol.json`. All four console F1 values use the same definitions as the old-checkpoint evaluator; similarities themselves are not confidence probabilities. An optional `--limit` is for diagnostics and is recorded as a subset, never as a full Test score. The command works in a Git checkout and is also included in rebuilt Colab ZIPs.
