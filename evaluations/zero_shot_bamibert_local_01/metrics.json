@@ -1,0 +1,20 @@
+{
+  "acd_micro_precision": 0.3020620892816678,
+  "acd_micro_recall": 0.9955190440627334,
+  "acd_micro_f1": 0.4634909596662031,
+  "acd_macro_f1": 0.43528879645346297,
+  "sc_gold_macro_f1": 0.19972753329333534,
+  "pair_micro_precision": 0.06730115567641061,
+  "pair_micro_recall": 0.22180731889469754,
+  "pair_micro_f1": 0.10326842837273992,
+  "review_exact_match_accuracy": 0.0,
+  "gold_pairs": 6695,
+  "predicted_pairs": 22065,
+  "true_positive_pairs": 1485,
+  "unresolved_predicted_pairs": 0,
+  "sc_end_to_end_macro_f1": 0.11918699999999999,
+  "model": "bamibert",
+  "samples": 2217,
+  "method": "zero_shot_cosine_v1",
+  "metric_scale": "fractions 0..1"
+}

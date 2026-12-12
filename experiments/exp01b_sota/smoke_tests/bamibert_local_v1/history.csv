@@ -1,0 +1,2 @@
+epoch,train_loss,train_acd_loss,train_sc_loss,val_loss,val_acd_loss,val_sc_loss,val_pair_micro_f1,val_acd_micro_f1,val_acd_macro_f1,val_sc_gold_macro_f1,threshold,learning_rate,epoch_seconds,optimizer_updates
+1,1.7279155477881432,0.6722396928817034,1.0556758530437946,1.6651774123311043,0.6485957503318787,1.0165816619992256,0.2765957446808511,0.5531914893617021,0.21896969696969695,0.47826086956521746,0.5,0.0,8.210713958367705,4

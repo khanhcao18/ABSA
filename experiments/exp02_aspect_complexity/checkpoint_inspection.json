@@ -1,0 +1,217 @@
+{
+  "mode": "Read-only torch.load(weights_only=True), CPU; no inference or training",
+  "models": [
+    {
+      "model": "LSTM Raw",
+      "checkpoint": "artifacts/neural/CAE_checkpoint50.pth",
+      "checkpoint_sha256": "54600dbbc49da088b0abdcaf7070acad175b833e083221fd3bf0aa8188fbd695",
+      "top_level_keys": [
+        "word_embedder.weight",
+        "lstm.weight_ih_l0",
+        "lstm.weight_hh_l0",
+        "lstm.bias_ih_l0",
+        "lstm.bias_hh_l0",
+        "lstm.weight_ih_l0_reverse",
+        "lstm.weight_hh_l0_reverse",
+        "lstm.bias_ih_l0_reverse",
+        "lstm.bias_hh_l0_reverse",
+        "category_fcs.0.0.weight",
+        "category_fcs.0.0.bias",
+        "category_fcs.0.2.weight"
+      ],
+      "state_tensor_count": 89,
+      "state_tensor_elements": 9834310,
+      "example_tensor_shapes": {
+        "word_embedder.weight": [
+          64001,
+          150
+        ],
+        "lstm.weight_ih_l0": [
+          300,
+          150
+        ],
+        "lstm.weight_hh_l0": [
+          300,
+          75
+        ]
+      }
+    },
+    {
+      "model": "LSTM + Attention",
+      "checkpoint": "artifacts/neural/ATAE_checkpoint20.pth",
+      "checkpoint_sha256": "175ccc5b5f8a6e627f79e519d973e3f90e3f915f7e7bcb6aaec073de27470709",
+      "top_level_keys": [
+        "embed.weight",
+        "lstm.weight_ih_l0",
+        "lstm.weight_hh_l0",
+        "lstm.bias_ih_l0",
+        "lstm.bias_hh_l0",
+        "attention.weight",
+        "attention.q",
+        "attention.w_k.weight",
+        "attention.w_k.bias",
+        "attention.w_q.weight",
+        "attention.w_q.bias",
+        "attention.proj.weight"
+      ],
+      "state_tensor_count": 93,
+      "state_tensor_elements": 19570088,
+      "example_tensor_shapes": {
+        "embed.weight": [
+          64000,
+          300
+        ],
+        "lstm.weight_ih_l0": [
+          512,
+          300
+        ],
+        "lstm.weight_hh_l0": [
+          512,
+          128
+        ]
+      }
+    },
+    {
+      "model": "Joint Model Share",
+      "checkpoint": "artifacts/neural/CAE_checkpoint41.pth",
+      "checkpoint_sha256": "445e7557d9e2ae70363f2aa4f886c9fafae3f949d64c83355383def7b82b799e",
+      "top_level_keys": [
+        "word_embedder.weight",
+        "embedding_layer_fc.weight",
+        "embedding_layer_fc.bias",
+        "embedding_layer_aspect_attentions.0.W.weight",
+        "embedding_layer_aspect_attentions.0.W.bias",
+        "embedding_layer_aspect_attentions.0.uw.weight",
+        "embedding_layer_aspect_attentions.1.W.weight",
+        "embedding_layer_aspect_attentions.1.W.bias",
+        "embedding_layer_aspect_attentions.1.uw.weight",
+        "embedding_layer_aspect_attentions.2.W.weight",
+        "embedding_layer_aspect_attentions.2.W.bias",
+        "embedding_layer_aspect_attentions.2.uw.weight"
+      ],
+      "state_tensor_count": 115,
+      "state_tensor_elements": 10321381,
+      "example_tensor_shapes": {
+        "word_embedder.weight": [
+          64001,
+          150
+        ],
+        "embedding_layer_fc.weight": [
+          150,
+          150
+        ],
+        "embedding_layer_fc.bias": [
+          150
+        ]
+      }
+    },
+    {
+      "model": "Joint Model w/o Share",
+      "checkpoint": "artifacts/neural/CAE_woshare_checkpoint20.pth",
+      "checkpoint_sha256": "65c3cbc87e339beab966e0dd864fc6d846e593eb119771244cc6a8f6e7e44363",
+      "top_level_keys": [
+        "word_embedder.weight",
+        "embedding_layer_fc.weight",
+        "embedding_layer_fc.bias",
+        "embedding_layer_aspect_attentions.0.W.weight",
+        "embedding_layer_aspect_attentions.0.W.bias",
+        "embedding_layer_aspect_attentions.0.uw.weight",
+        "embedding_layer_aspect_attentions.1.W.weight",
+        "embedding_layer_aspect_attentions.1.W.bias",
+        "embedding_layer_aspect_attentions.1.uw.weight",
+        "embedding_layer_aspect_attentions.2.W.weight",
+        "embedding_layer_aspect_attentions.2.W.bias",
+        "embedding_layer_aspect_attentions.2.uw.weight"
+      ],
+      "state_tensor_count": 151,
+      "state_tensor_elements": 10408960,
+      "example_tensor_shapes": {
+        "word_embedder.weight": [
+          64001,
+          150
+        ],
+        "embedding_layer_fc.weight": [
+          150,
+          150
+        ],
+        "embedding_layer_fc.bias": [
+          150
+        ]
+      }
+    },
+    {
+      "model": "PhoBERT",
+      "checkpoint": "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/best.pt",
+      "checkpoint_sha256": "c05114834dff80003cec99cded0f272ecb1ffa9a25db2cc56cb69627f8b6309c",
+      "top_level_keys": [
+        "schema_version",
+        "epoch",
+        "config",
+        "model_state_dict",
+        "dev_metrics",
+        "threshold",
+        "best_score",
+        "best_epoch",
+        "bad_epochs",
+        "optimizer_updates",
+        "history"
+      ],
+      "state_tensor_count": 201,
+      "state_tensor_elements": 134438440,
+      "example_tensor_shapes": {
+        "encoder.embeddings.word_embeddings.weight": [
+          64001,
+          768
+        ],
+        "encoder.embeddings.position_embeddings.weight": [
+          258,
+          768
+        ],
+        "encoder.embeddings.token_type_embeddings.weight": [
+          1,
+          768
+        ]
+      },
+      "epoch": 5,
+      "threshold": 0.4258776867389679,
+      "saved_preprocessing_matches": true
+    },
+    {
+      "model": "BAmBERT",
+      "checkpoint": "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1/best.pt",
+      "checkpoint_sha256": "78c157c01cceb821a8209781043769527c87f7abd8e917f838544aae176ad4ac",
+      "top_level_keys": [
+        "schema_version",
+        "epoch",
+        "config",
+        "model_state_dict",
+        "dev_metrics",
+        "threshold",
+        "best_score",
+        "best_epoch",
+        "bad_epochs",
+        "optimizer_updates",
+        "history"
+      ],
+      "state_tensor_count": 201,
+      "state_tensor_elements": 102391336,
+      "example_tensor_shapes": {
+        "encoder.embeddings.word_embeddings.weight": [
+          20481,
+          768
+        ],
+        "encoder.embeddings.position_embeddings.weight": [
+          2050,
+          768
+        ],
+        "encoder.embeddings.token_type_embeddings.weight": [
+          1,
+          768
+        ]
+      },
+      "epoch": 5,
+      "threshold": 0.5,
+      "saved_preprocessing_matches": true
+    }
+  ]
+}

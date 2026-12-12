@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="417.6pt" viewBox="0 0 648 417.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-12T23:16:12.583126</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 417.6 
+L 648 417.6 
+L 648 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 77.76 338.256 
+L 628.56 338.256 
+L 628.56 45.936 
+L 77.76 45.936 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mb37008f2d6" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mb37008f2d6" x="156.796364" y="338.256" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'Times New Roman'; text-anchor: middle" x="156.796364" y="352.894125" transform="rotate(-0 156.796364 352.894125)">A: Single aspect</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mb37008f2d6" x="353.16" y="338.256" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'Times New Roman'" transform="translate(310.385469 353.718588)">B: Multiple aspects</text>
+      <text style="font-size: 11px; font-family: 'Times New Roman'" transform="translate(318.18 365.379662)">Same sentiment</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mb37008f2d6" x="549.523636" y="338.256" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'Times New Roman'" transform="translate(506.749105 353.718588)">C: Multiple aspects</text>
+      <text style="font-size: 11px; font-family: 'Times New Roman'" transform="translate(504.567152 365.379662)">Different sentiments</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 77.76 338.256 
+L 628.56 338.256 
+" clip-path="url(#p0c4e012854)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5">
+      <defs>
+       <path id="m18b23268fc" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m18b23268fc" x="77.76" y="338.256" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'Times New Roman'; text-anchor: end" x="70.76" y="342.069477" transform="rotate(-0 70.76 342.069477)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 77.76 286.984383 
+L 628.56 286.984383 
+" clip-path="url(#p0c4e012854)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m18b23268fc" x="77.76" y="286.984383" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'Times New Roman'; text-anchor: end" x="70.76" y="290.797859" transform="rotate(-0 70.76 290.797859)">200</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 77.76 235.712765 
+L 628.56 235.712765 
+" clip-path="url(#p0c4e012854)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m18b23268fc" x="77.76" y="235.712765" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'Times New Roman'; text-anchor: end" x="70.76" y="239.526242" transform="rotate(-0 70.76 239.526242)">400</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 77.76 184.441148 
+L 628.56 184.441148 
+" clip-path="url(#p0c4e012854)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m18b23268fc" x="77.76" y="184.441148" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'Times New Roman'; text-anchor: end" x="70.76" y="188.254624" transform="rotate(-0 70.76 188.254624)">600</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 77.76 133.16953 
+L 628.56 133.16953 
+" clip-path="url(#p0c4e012854)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m18b23268fc" x="77.76" y="133.16953" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'Times New Roman'; text-anchor: end" x="70.76" y="136.983007" transform="rotate(-0 70.76 136.983007)">800</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <path d="M 77.76 81.897913 
+L 628.56 81.897913 
+" clip-path="url(#p0c4e012854)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m18b23268fc" x="77.76" y="81.897913" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'Times New Roman'; text-anchor: end" x="70.76" y="85.711389" transform="rotate(-0 70.76 85.711389)">1000</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 12px; font-family: 'Times New Roman'; text-anchor: middle" x="42.170156" y="192.096" transform="rotate(-90 42.170156 192.096)">Number of reviews</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 77.76 338.256 
+L 77.76 45.936 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 77.76 338.256 
+L 628.56 338.256 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 102.796364 338.256 
+L 210.796364 338.256 
+L 210.796364 263.912155 
+L 102.796364 263.912155 
+z
+" clip-path="url(#p0c4e012854)" style="fill: #285577"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 299.16 338.256 
+L 407.16 338.256 
+L 407.16 105.739215 
+L 299.16 105.739215 
+z
+" clip-path="url(#p0c4e012854)" style="fill: #458b87"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 495.523636 338.256 
+L 603.523636 338.256 
+L 603.523636 86.256 
+L 495.523636 86.256 
+z
+" clip-path="url(#p0c4e012854)" style="fill: #c48d37"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'Times New Roman'; text-anchor: middle" x="156.796364" y="257.322311" transform="rotate(-0 156.796364 257.322311)">290</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'Times New Roman'; text-anchor: middle" x="353.16" y="99.149371" transform="rotate(-0 353.16 99.149371)">907</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'Times New Roman'; text-anchor: middle" x="549.523636" y="79.666156" transform="rotate(-0 549.523636 79.666156)">983</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 15px; font-family: 'Times New Roman'; text-anchor: middle" x="353.16" y="39.936" transform="rotate(-0 353.16 39.936)">Gold aspect-complexity distribution</text>
+   </g>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 10px; font-family: 'Times New Roman'; text-anchor: start" x="77.76" y="407.16" transform="rotate(-0 77.76 407.16)">Common Test: n=2,217; no supported gold aspect: n=37 (excluded).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0c4e012854">
+   <rect x="77.76" y="45.936" width="550.8" height="292.32"/>
+  </clipPath>
+ </defs>
+</svg>

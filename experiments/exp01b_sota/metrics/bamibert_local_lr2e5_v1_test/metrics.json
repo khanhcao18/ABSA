@@ -1,0 +1,70 @@
+{
+  "acd_micro_precision": 0.86612064892109,
+  "acd_micro_recall": 0.8213592233009709,
+  "acd_micro_f1": 0.8431462741490341,
+  "acd_macro_f1": 0.7105204208044235,
+  "sc_gold_macro_f1": 0.8076571113927186,
+  "pair_micro_precision": 0.7790203181603402,
+  "pair_micro_recall": 0.7387602688573562,
+  "pair_micro_f1": 0.7583563324133701,
+  "review_exact_match_accuracy": 0.32476319350473615,
+  "gold_pairs": 6695,
+  "predicted_pairs": 6349,
+  "true_positive_pairs": 4946,
+  "unresolved_predicted_pairs": 0,
+  "model": "bamibert",
+  "run": "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1",
+  "samples": 2217,
+  "evaluation_version": "exp01a-clean-v1",
+  "sc_gold_accuracy": 0.8881254667662435,
+  "threshold": 0.5,
+  "checkpoint_epoch": 5,
+  "checkpoint_sha256": "78c157c01cceb821a8209781043769527c87f7abd8e917f838544aae176ad4ac",
+  "total_parameters": 102391336,
+  "trainable_parameters": 102391336,
+  "checkpoint_size_bytes": 409625472,
+  "training_seconds": 1373.0801091250032,
+  "hardware": {
+    "device": "cpu",
+    "precision": "float32",
+    "machine": "arm64",
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "4.57.6",
+      "numpy": "2.4.6",
+      "scikit-learn": "1.6.0",
+      "sentencepiece": "0.2.1",
+      "py_vncorenlp": "0.1.4"
+    },
+    "memory_total_bytes": 17179869184,
+    "memory_available_bytes": 5415223296,
+    "cpu_threads": 1,
+    "cuda_device": null
+  },
+  "batch_size": 16,
+  "repeats": 2,
+  "precision": "float32",
+  "resources": {
+    "process_rss_bytes": 686882816,
+    "os_process_peak_rss_bytes": 1686880256
+  },
+  "latency_end_to_end": {
+    "batch_median_ms": 398.58933351933956,
+    "batch_p95_ms": 517.7607937250286,
+    "amortized_ms_per_review": 26.003851160200387,
+    "throughput_reviews_per_second": 38.4558423227144,
+    "timed_batches": 278,
+    "note": "Median/p95 are batch latencies, not per-review latency percentiles; amortized ms/review includes final partial batches."
+  },
+  "latency_model_forward": {
+    "batch_median_ms": 395.7549789920449,
+    "batch_p95_ms": 441.5434422437101,
+    "amortized_ms_per_review": 25.44650402439722,
+    "throughput_reviews_per_second": 39.29812908842939,
+    "timed_batches": 278,
+    "note": "Median/p95 are batch latencies, not per-review latency percentiles; amortized ms/review includes final partial batches."
+  },
+  "protocol_sha256": "6b2d3afb1d5d0b734463a4d2b2a1b846d68b33d1e77d78e742a6cf64ba4132a2",
+  "data_sha256": "df3b95628404ebdbb620cc99eeaaed2aaf242f23a1b37f23575c7ee781c3dc1f"
+}

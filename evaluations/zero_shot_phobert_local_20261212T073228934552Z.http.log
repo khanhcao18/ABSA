@@ -1,0 +1,6 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Error while downloading from https://huggingface.co/vinai/phobert-base-v2/resolve/86cd7fd4c148980922ac11a2cf5e257f2ba639e1/pytorch_model.bin: HTTPSConnectionPool(host='us.aws.cdn.hf.co', port=443): Read timed out.
+Trying to resume download...
+2026-12-12 14:40:21 INFO  WordSegmenter:24 - Loading Word Segmentation model
+phobert ZERO-SHOT | ACD macro=43.97% | SC end-to-end macro=13.26% | SC gold=28.48% | Pair micro=26.99%
+Saved: evaluations/zero_shot_phobert_local_20261212T073228934552Z

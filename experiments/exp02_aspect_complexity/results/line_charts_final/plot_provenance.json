@@ -1,0 +1,29 @@
+{
+  "source_run": "experiments/exp02_aspect_complexity/results/run_01",
+  "source_hashes": {
+    "validation.json": "aa9047ef51e490b58e73a087f5eb7168cf464c80f54f29199ca856cf07993b82",
+    "source_manifest.json": "6e70f1d643bbcd86ca3edb730447f771873ad02a193e1e38e6ee2e8b4809ade3",
+    "group_counts.csv": "7dc9c111ddbc270a45df0f914a84fa8486350d27b93f204408643640c73f3324",
+    "group_metrics.csv": "2cfad5ade8a631eea7be8f2b653858cd88a53c2b0acf21245635dd223ed8723f"
+  },
+  "created_utc": "2026-12-12T16:30:08.537923+00:00",
+  "data": "Exact measured group_metrics.csv; all seven models, no smoothing or invented points",
+  "x_axis": "Gold-defined categorical groups A/B/C; connecting lines are visual guides",
+  "y_axis": "F1 (%) from 50 to 100, same scale for every figure",
+  "source_results_unchanged": true,
+  "artifacts": [
+    "acd_micro_f1_dark.png",
+    "acd_micro_f1_dark.svg",
+    "sc_gold_macro_f1_dark.png",
+    "sc_gold_macro_f1_dark.svg",
+    "pair_micro_f1_dark.png",
+    "pair_micro_f1_dark.svg",
+    "acd_micro_f1_academic.png",
+    "acd_micro_f1_academic.svg",
+    "sc_gold_macro_f1_academic.png",
+    "sc_gold_macro_f1_academic.svg",
+    "pair_micro_f1_academic.png",
+    "pair_micro_f1_academic.svg"
+  ],
+  "plot_script_sha256": "97de6d7fcfd37e6c0260e19038380a95c8499db30ab091b0c8e4c2f5f0d82d04"
+}

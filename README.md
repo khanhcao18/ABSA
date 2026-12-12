@@ -189,6 +189,26 @@ Kết quả trong `evaluations/svm_probability_evaluation.json` gồm Brier scor
 
 Phương pháp xác suất và khác biệt giữa `predict`/`predict_proba` được mô tả trong [tài liệu scikit-learn](https://scikit-learn.org/1.6/modules/svm.html#scores-and-probabilities). Các file xuất có thêm cột `score_method` để phân biệt `libsvm_platt_cv5`, sigmoid/softmax neural và bản SVM không xác suất.
 
+## Đánh giá pretrained model trên máy local, không fine-tune
+
+Lệnh zero-shot dùng nguyên encoder PhoBERT/BamiBERT, không cập nhật trọng số và không train classifier. Nó so embedding của đánh giá với các mô tả nhãn cố định để dự đoán ABSA; F1 thuộc phương pháp cosine này, không phải một bộ phân loại ABSA có sẵn trong base model. Xem metadata và mô tả nhãn trong `protocol.json` của mỗi kết quả.
+
+Chạy từ thư mục gốc dự án bằng Terminal, không cần Colab hay Google Drive:
+
+```bash
+.venv/bin/python -m absa.cli.evaluate_zero_shot \
+  --model-name bamibert --device cpu \
+  --output evaluations/zero_shot_bamibert_local_01
+
+.venv/bin/python -m absa.cli.evaluate_zero_shot \
+  --model-name phobert --device cpu \
+  --output evaluations/zero_shot_phobert_local_01
+```
+
+Mặc định đo đủ 2.217 mẫu trong `experiments/exp01_main/clean_test.csv` và in ACD Macro F1, SC đầu cuối Macro F1, SC Gold Macro F1, Pair Micro F1. Chọn thư mục output mới mỗi lần chạy. `metrics.json`, `predictions.npz`, `per_aspect.csv` và `protocol.json` được lưu trên máy.
+
+Lần đầu cần tải checkpoint pretrained vào `experiments/exp01b_sota/cache/huggingface/`; các lần sau dùng lại cache. PhoBERT cần quyền truy cập model trên Hugging Face, Java và bộ tách từ VnCoreNLP. Chuẩn bị assets bằng `.venv/bin/python -m absa.cli.setup_transformers --segmenter` nếu chưa có. Nếu đường tải Xet bị treo, thêm `HF_HUB_DISABLE_XET=1` trước lệnh Python để dùng HTTP. Có thể dùng `--device mps` khi PyTorch trên Mac báo MPS khả dụng; CPU luôn là lựa chọn hợp lệ.
+
 ## Cấu hình
 
 | Biến | Mặc định | Ý nghĩa |

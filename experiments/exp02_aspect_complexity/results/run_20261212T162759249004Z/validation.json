@@ -1,0 +1,87 @@
+{
+  "status": "complete",
+  "frozen_files_verified_before_and_after": 50,
+  "source_manifest_sha256": "6e70f1d643bbcd86ca3edb730447f771873ad02a193e1e38e6ee2e8b4809ade3",
+  "experiment1_inputs_unchanged": true,
+  "retrained": false,
+  "test_threshold_tuning": false,
+  "models": [
+    {
+      "model": "SVM",
+      "overall_matches_exp1": true,
+      "gold_alignment": true,
+      "saved_decisions_verified": true,
+      "overall": {
+        "acd_micro_f1": 0.953442820551454,
+        "sc_gold_macro_f1": 0.9259639550242375,
+        "pair_micro_f1": 0.9065843001356034
+      }
+    },
+    {
+      "model": "LSTM Raw",
+      "overall_matches_exp1": true,
+      "gold_alignment": true,
+      "saved_decisions_verified": true,
+      "overall": {
+        "acd_micro_f1": 0.8353915662650603,
+        "sc_gold_macro_f1": 0.7184704120756448,
+        "pair_micro_f1": 0.6903614457831325
+      }
+    },
+    {
+      "model": "LSTM + Attention",
+      "overall_matches_exp1": true,
+      "gold_alignment": true,
+      "saved_decisions_verified": true,
+      "overall": {
+        "acd_micro_f1": 0.8386492908056735,
+        "sc_gold_macro_f1": 0.7483592260885358,
+        "pair_micro_f1": 0.7100583195334438
+      }
+    },
+    {
+      "model": "Joint Model Share",
+      "overall_matches_exp1": true,
+      "gold_alignment": true,
+      "saved_decisions_verified": true,
+      "overall": {
+        "acd_micro_f1": 0.8525387655822438,
+        "sc_gold_macro_f1": 0.7418128041088812,
+        "pair_micro_f1": 0.7268166615992703
+      }
+    },
+    {
+      "model": "Joint Model w/o Share",
+      "overall_matches_exp1": true,
+      "gold_alignment": true,
+      "saved_decisions_verified": true,
+      "overall": {
+        "acd_micro_f1": 0.869644999647117,
+        "sc_gold_macro_f1": 0.761194421726446,
+        "pair_micro_f1": 0.7352671324722987
+      }
+    },
+    {
+      "model": "PhoBERT",
+      "overall_matches_exp1": true,
+      "gold_alignment": true,
+      "saved_decisions_verified": true,
+      "overall": {
+        "acd_micro_f1": 0.8241596947013063,
+        "sc_gold_macro_f1": 0.7911807893786752,
+        "pair_micro_f1": 0.7362395420519595
+      }
+    },
+    {
+      "model": "BAmBERT",
+      "overall_matches_exp1": true,
+      "gold_alignment": true,
+      "saved_decisions_verified": true,
+      "overall": {
+        "acd_micro_f1": 0.8431462741490341,
+        "sc_gold_macro_f1": 0.8076571113927186,
+        "pair_micro_f1": 0.7583563324133701
+      }
+    }
+  ]
+}
