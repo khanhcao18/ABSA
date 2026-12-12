@@ -1,0 +1,9 @@
+{
+  "source_run": "experiments/exp02_aspect_complexity/results/svm_train_only_01",
+  "display_name": "SVM",
+  "model_identity": "Existing artifacts/svm-probability; see source run for training provenance",
+  "scores_unchanged": true,
+  "original_results_unchanged": true,
+  "source_metrics_sha256": "5f26c81bbe2398718b6cdcdf54ebda3217d774a331e879597e00b00065de5246",
+  "changes": "Presentation labels only; no training or inference"
+}

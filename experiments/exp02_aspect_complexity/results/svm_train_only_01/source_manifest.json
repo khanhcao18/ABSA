@@ -1,0 +1,283 @@
+{
+  "baseline": "experiments/exp02_aspect_complexity/results/run_01",
+  "dataset": {
+    "csv": "experiments/exp01_main/clean_test.csv",
+    "sha256": "df3b95628404ebdbb620cc99eeaaed2aaf242f23a1b37f23575c7ee781c3dc1f",
+    "raw_csv": "datasets/UIT-ViSFD/Test.csv",
+    "sample_ids": "experiments/exp01_main/sample_ids.json"
+  },
+  "frozen_files": {
+    "absa/cli/evaluate_old_models.py": "8d29459f67953876794e1774ad927bc94bdfea32436a225f076bb83be280e310",
+    "absa/core/evaluation.py": "a1bb6a9aeefea9f584124131da3743d60c52c6bb09f4db5b81c1737a9800ad3c",
+    "absa/core/inference.py": "309bee6612e3f41619e7647b6bf3937ff34094af6c2234776fed61d309626075",
+    "absa/core/preprocessing.py": "b26930b170b8a66bd0842a85ee2855e4fd7656ec0e703ffd5456471be56ee7ff",
+    "artifacts/neural/ATAE_checkpoint20.pth": "175ccc5b5f8a6e627f79e519d973e3f90e3f915f7e7bcb6aaec073de27470709",
+    "artifacts/neural/CAE_checkpoint41.pth": "445e7557d9e2ae70363f2aa4f886c9fafae3f949d64c83355383def7b82b799e",
+    "artifacts/neural/CAE_checkpoint50.pth": "54600dbbc49da088b0abdcaf7070acad175b833e083221fd3bf0aa8188fbd695",
+    "artifacts/neural/CAE_woshare_checkpoint20.pth": "65c3cbc87e339beab966e0dd864fc6d846e593eb119771244cc6a8f6e7e44363",
+    "artifacts/svm/ML_Model": "b40987e0043c5e9a11d344d98e6ff31daae3baba5c9d822676a7282ef164ede3",
+    "artifacts/svm/metadata.json": "082ed0aea0fa103e7b6faf20d89555853d6b7a1399c128c87bef509d04b32dfb",
+    "artifacts/svm/vectorizer_for_ML": "061bc4a079baf9375aee51748739602bc69091497bc5f1246eb5313cd021f395",
+    "datasets/UIT-ViSFD/Test.csv": "e16a465f411997c6299106b990eceb800eda64d9bebfd1ffceef811c5efda950",
+    "evaluations/comparison_phobert_local_lr2e5_v1_test/metrics.json": "fb553e4e01123e417a006d63809f1135b5e0bdb1028613ed866c95d2a7f03a74",
+    "evaluations/comparison_phobert_local_lr2e5_v1_test/predictions.npz": "8708d544d3d9f463ba1f94ff502cca2b6a0a44cd1191418b3b4183de91c6a85f",
+    "evaluations/legacy_check_01/joint_model_share_predictions.npz": "4978f97cc8ef3d1628f75a5faf45c0a139462a3dbd40ca1a27904c5be6f1487a",
+    "evaluations/legacy_check_01/joint_model_w_o_share_predictions.npz": "f6c57552c7bfa1fb57784f42d7e5dd1d90d9f05440bc0b76c1cc6a7e93252ee4",
+    "evaluations/legacy_check_01/lstm_attention_predictions.npz": "0a7b87bc9bc3de4057340f625cc1384fbf01b474ff6aa37123e18b815428cc13",
+    "evaluations/legacy_check_01/lstm_raw_predictions.npz": "c8aaecc51a82e667f6c7c09858bbadbeebdce096df38bdb663a85260aea54e52",
+    "evaluations/legacy_check_01/results.json": "70f0e9e179167ac86d1b9f11dc73c0c64961e2cc164ef882c77a49b1aa7849db",
+    "evaluations/legacy_check_01/svm_predictions.npz": "7bd8e155273c12c3b2453c6e807dd8051e0e49d91f3f8760526e65a6c4ef04e3",
+    "experiment01/data.py": "752ef458942fe56a4c7ecaf1c6e474f6a551666b524befe17993c8a7c4c52095",
+    "experiment01/metrics.py": "42012322e04efd7280477d946bf021e0387c98bbed7929028b6b5cf002fb328f",
+    "experiment01/predictors.py": "3541da5c1044c9b8f86f5fc4f7f56411ffd0e0dbeaaeb8cb6bd65875972101ac",
+    "experiments/exp01_main/clean_test.csv": "df3b95628404ebdbb620cc99eeaaed2aaf242f23a1b37f23575c7ee781c3dc1f",
+    "experiments/exp01_main/sample_ids.json": "27033ef0be4180b387819e538d9ab456c14152225eaacf47cf47afd1447e6d84",
+    "experiments/exp01b_sota/metrics/bamibert_local_lr2e5_v1_test/metrics.json": "58d5b9e6eca11f7cb80daffc1dc30d421f8f045f2b6a755fe83deab076e8a33e",
+    "experiments/exp01b_sota/metrics/bamibert_local_lr2e5_v1_test/predictions.npz": "8b465f40118a1c479a49fd3d58a347ec3970ddd20f4d421f07a7ba08f92ed561",
+    "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1/best.json": "8ecf05dec005f7080c28a0befa016bb1e1b636deba41994a77e3432d93030bb6",
+    "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1/best.pt": "78c157c01cceb821a8209781043769527c87f7abd8e917f838544aae176ad4ac",
+    "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1/config.json": "9b9c5ef2fa82ad719a7037bd3440b357b5b5e5a73651bf23f9d02ca200c2c599",
+    "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1/encoder/config.json": "d99a1d2d5d47f56fa0ad530d2fd67499c2f279122cf0676cccd48160f5753e58",
+    "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1/status.json": "09593db42873fd70115a5a225595164d3fa87044ac9698c765b6acafb94fa0e6",
+    "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1/tokenizer/special_tokens_map.json": "38d989b0fdad0fec0c67c14b1f3c8b68184022cf6d4adc5444526ced8653f738",
+    "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1/tokenizer/tokenizer.json": "cff5aef34962f3d3e5625765bc040c09949412264d984425f6d020bc122cb303",
+    "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1/tokenizer/tokenizer_config.json": "fda1e41e04b873e5d44fbfa0e6feea5716dae2da59d8161b58cdd8efa5e91f74",
+    "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/best.json": "535fbf937787f12ce4537bc916b33111940e0732c8036f256e1345c59ff9f0bc",
+    "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/best.pt": "c05114834dff80003cec99cded0f272ecb1ffa9a25db2cc56cb69627f8b6309c",
+    "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/config.json": "bd621fb7efadecc03cb8817e7f928e067647c6fe7496912b35b47a5a3c694b52",
+    "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/encoder/config.json": "9dc73f3a457990dedd8ea4e98af76494feef6f7ecf821d7283873057238ef7cf",
+    "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/status.json": "2c477d9d89f9bf05fc7b344e0b8d4b4cd560088344df81632722fa0e879886c0",
+    "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/tokenizer/added_tokens.json": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+    "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/tokenizer/bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+    "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/tokenizer/special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+    "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/tokenizer/tokenizer_config.json": "1ab8f3d8190e83c58f68a33888cb62e8e535e99c33383f4c4e0e8531abb08051",
+    "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/tokenizer/vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777",
+    "training/data.py": "4a2e1bc60c349a069e4bd0c597612f119608343fefa8999c46e11bf13cd07668",
+    "transformer_absa/data.py": "fd56ff5478a1d8a1092e25c0813955365cf28a84a5549aea003dee10d8183cfd",
+    "transformer_absa/evaluation.py": "bbcd4ac622a18d3caf6532230f41312ee1bd302a3521de0cbb4d175dc23e04a9",
+    "transformer_absa/predictor.py": "875115a9497ef533cb4dede7e85ed148f4e6cd7b8fbd70148eb55ca2ce63641c",
+    "transformer_absa/preprocessing.py": "bc7175a8ca7fd79c75a8cac5960e7f587d84ea4627fc212da7d2c0b608e82aba",
+    "experiments/exp02_aspect_complexity/results/run_01/performance_drop_A_to_C.csv": "f7bb744ea3af5c1bcd6fb72ee2e915b6856d8abe6212d5fe804d9ac3ea10817e",
+    "experiments/exp02_aspect_complexity/results/run_01/previously_excluded_from_exp1.csv": "5b7acf457c38613967fc2a49fb244e6dc727ec2ab73e6ea789e96246442ea533",
+    "experiments/exp02_aspect_complexity/results/run_01/.DS_Store": "709369068e4427c32d006aae82b890b07c94b832faf8754e648c34157320b0fe",
+    "experiments/exp02_aspect_complexity/results/run_01/source_manifest.json": "6e70f1d643bbcd86ca3edb730447f771873ad02a193e1e38e6ee2e8b4809ade3",
+    "experiments/exp02_aspect_complexity/results/run_01/REPORT.md": "d17c409833ddd45ca5cf563c5f739f556ff808f00eaea9cb2304c8f6bdca671f",
+    "experiments/exp02_aspect_complexity/results/run_01/group_counts.csv": "7dc9c111ddbc270a45df0f914a84fa8486350d27b93f204408643640c73f3324",
+    "experiments/exp02_aspect_complexity/results/run_01/overall_metrics.csv": "786f32b9bb8ca55a54c8316966212a9ceac5cf751ab56e98b85d4aa640423a37",
+    "experiments/exp02_aspect_complexity/results/run_01/group_assignments.csv": "ae1f38d9060dc2a005cf554fbfb2e724d59d0a6522d43053455c3d6d956cdbfd",
+    "experiments/exp02_aspect_complexity/results/run_01/group_metrics.csv": "2cfad5ade8a631eea7be8f2b653858cd88a53c2b0acf21245635dd223ed8723f",
+    "experiments/exp02_aspect_complexity/results/run_01/gold_support_by_aspect.csv": "3cc886416c67d849eddb0058dc288045fabdd63e12704abf283f946e357cff36",
+    "experiments/exp02_aspect_complexity/results/run_01/excluded_samples.csv": "5eb5c0c34f1f1d09cf0951d4dad2fc468547812a51273193c8029dbfb5f48841",
+    "experiments/exp02_aspect_complexity/results/run_01/validation.json": "aa9047ef51e490b58e73a087f5eb7168cf464c80f54f29199ca856cf07993b82",
+    "experiments/exp02_aspect_complexity/results/run_01/protocol.json": "460e948813e38f9f121a66546cd622aca7fd628b8e19fa6a1b8e52264b81e1ce",
+    "experiments/exp02_aspect_complexity/results/run_01/models.csv": "3b61ce1613c7e6d1234d37bb56f3c972cc0364c2b1711ce4fa9bc4b8fb321268",
+    "experiments/exp02_aspect_complexity/results/run_01/charts/group_counts.png": "86761b923124e7c5944a1011a11375702e1d1176e7783968a6b4d698a1d17a0d",
+    "experiments/exp02_aspect_complexity/results/run_01/charts/acd_micro_f1_by_group.png": "8f6eb0964286709a5ff0c58bd19396bd328702616f88a7ee9c990668934a3e60",
+    "experiments/exp02_aspect_complexity/results/run_01/charts/pair_micro_f1_by_group.png": "dd6bc09f9646d97c5913e676bbb3265b2a9137233addd01347b726ea1378731a",
+    "experiments/exp02_aspect_complexity/results/run_01/charts/sc_gold_macro_f1_by_group.svg": "f01f7e86ace138ece33b8999f825e91fb37805e17c3d3afad4f93fda39f29457",
+    "experiments/exp02_aspect_complexity/results/run_01/charts/performance_drop_A_to_C.svg": "34d454cddf76bacb44bc5353d39b8c103920d8fe06aa41436e95aa03b213021a",
+    "experiments/exp02_aspect_complexity/results/run_01/charts/sc_gold_macro_f1_by_group.png": "758df8ba1f04b9f06c0082ea627eefeccb06b71fa08ae7135c244da52aadb3a2",
+    "experiments/exp02_aspect_complexity/results/run_01/charts/performance_drop_A_to_C.png": "8838b691bf0bbc8a86d4e6b52c12cc76ba98ed55f8457b6f1c344bfb82d82d32",
+    "experiments/exp02_aspect_complexity/results/run_01/charts/pair_micro_f1_by_group.svg": "2bbdd1677c664f26b8076b446889b670d200a74cad657bb64cd253e5322df6a5",
+    "experiments/exp02_aspect_complexity/results/run_01/charts/acd_micro_f1_by_group.svg": "ab91cf29e7ecf0d1832e6abbb7e57261d0218239aff75a11a9dc6001c8707f55",
+    "experiments/exp02_aspect_complexity/results/run_01/charts/group_counts.svg": "2b2f27a8b3c30599ccaca18cb40ae3c686b5f8211dd54d0a1a13f0cf927a9094",
+    "experiments/exp02_aspect_complexity/results/run_01/.matplotlib/fontlist-v3.11.0.json": "c70adf82389f043409efb84d3714258417e54ebf578990e37cc6729aecacb815",
+    "experiments/exp02_aspect_complexity/results/run_01/groups/group_B.csv": "dbcd8d8b8338f1f9291b41941f0fe5726737aea0f6604b4bd333f3e401bdfca6",
+    "experiments/exp02_aspect_complexity/results/run_01/groups/group_C.csv": "8841c7747391d464c30a4fdd8b2a4bf31e98046ed30d140c1cd6f4cbfdaaf36c",
+    "experiments/exp02_aspect_complexity/results/run_01/groups/group_A.csv": "70b8df15f87a4825d5a226eb48f956d7e08bbb003f01989fe0e93263808cd76e",
+    "artifacts/svm-probability/metadata.json": "4d16b4ace20b691ef7d8fa17b0f4430591d5b834f145f33adf730bb0aa4c804e",
+    "artifacts/svm-probability/ML_Model": "a4c1cdb5fed4ce45cdbb65966fd7e4bf4b1f510b2b182ad6877b96e201763ffb",
+    "artifacts/svm-probability/vectorizer_for_ML": "e6344475105fd69c381dd53523b9f385b69c242fc6ef237223d1a3086f61f7c3",
+    "datasets/UIT-ViSFD/Train.csv": "8f00549d2b2b2a0c94b7e183120d3dff4dc3ab17727a74a06bbdd5fa170b4a4d",
+    "experiments/exp02_aspect_complexity/compare_train_only_svm.py": "07114b7c3791b5425d56c2e346781d7f49fc9f9137eab895f4b04c9a31c34dcb",
+    "experiments/exp02_aspect_complexity/run.py": "ea6be7601d277ae4c0773912295beac41c4499ddb2b1113c1765728027196424",
+    "experiments/exp02_aspect_complexity/train_only_svm_charts.py": "8b42c99181d71187cdef44b026d2c11a9ff448ec0861618f0cbd563d77e8974c",
+    "experiments/exp02_aspect_complexity/evaluation.py": "90a54fd507cbfa9a7e1371f2b2d87ea9f381a24c0f33988d57ff7c1e5bbb4d49",
+    "experiments/exp02_aspect_complexity/__init__.py": "878e11fc36e0596cac193c3d77259200ca334ae5a1a7e73b12d30e2801ece63d",
+    "experiments/exp02_aspect_complexity/plot_lines.py": "97de6d7fcfd37e6c0260e19038380a95c8499db30ab091b0c8e4c2f5f0d82d04",
+    "experiments/exp02_aspect_complexity/reporting.py": "b8df4abdc7245959896ed8093386a5295ab2531b0f9cbfaf54527f4dcfe57e22"
+  },
+  "svm_metadata": {
+    "schema_version": 1,
+    "origin": "reconstructed_train_only",
+    "sklearn_version": "1.6.0",
+    "created_at": "2026-12-10T16:36:44.714490+00:00",
+    "aspects": [
+      "BATTERY",
+      "CAMERA",
+      "DESIGN",
+      "FEATURES",
+      "GENERAL",
+      "PERFORMANCE",
+      "PRICE",
+      "SCREEN",
+      "SER&ACC",
+      "STORAGE"
+    ],
+    "sentiments": {
+      "0": "Neutral",
+      "1": "Negative",
+      "2": "Positive"
+    },
+    "absent_sentiment": -1,
+    "preprocessing": "svm-training-v1",
+    "vectorizer": "CountVectorizer(max_features=10000)",
+    "classifier": "MultiOutputClassifier(SVC(C=10, gamma=0.01, kernel='rbf', probability=True, random_state=42))",
+    "probability": true,
+    "probability_method": "libsvm_platt_cv5",
+    "random_state": 42,
+    "fit_seconds": 487.749,
+    "decisions": [
+      "Preserve source 20 independent SVC outputs including sentiment -1.",
+      "Fit vocabulary and all classifiers on Train only; do not concatenate Test.",
+      "Use provided Dev/Test unchanged. No invented development split or hyperparameter search.",
+      "SVC.predict decisions are retained; scores correspond to the selected class, not necessarily probability argmax.",
+      "Probability sigmoid/coupling is fitted internally by libsvm on Train-only folds; Test is not used for calibration."
+    ],
+    "datasets": {
+      "train": {
+        "path": "datasets/UIT-ViSFD/Train.csv",
+        "rows": 7786,
+        "sha256": "8f00549d2b2b2a0c94b7e183120d3dff4dc3ab17727a74a06bbdd5fa170b4a4d"
+      },
+      "test": {
+        "path": "datasets/UIT-ViSFD/Test.csv",
+        "rows": 2224,
+        "sha256": "e16a465f411997c6299106b990eceb800eda64d9bebfd1ffceef811c5efda950"
+      }
+    },
+    "evaluation": {
+      "test": {
+        "acd_flat_macro_f1": 89.0767,
+        "acd_per_aspect_positive_macro_f1": 79.6367,
+        "sc_flat_macro_with_absence_f1": 70.1016,
+        "sc_gold_aspects_macro_f1": 65.2689,
+        "sc_end_to_end_three_polarities_macro_f1": 62.4213
+      }
+    },
+    "hashes": {
+      "ML_Model": "a4c1cdb5fed4ce45cdbb65966fd7e4bf4b1f510b2b182ad6877b96e201763ffb",
+      "vectorizer_for_ML": "e6344475105fd69c381dd53523b9f385b69c242fc6ef237223d1a3086f61f7c3"
+    }
+  },
+  "models": [
+    {
+      "id": "svm",
+      "name": "SVM (Train only)",
+      "model_key": "SVM",
+      "kind": "train_only_svm",
+      "metrics": "experiments/exp02_aspect_complexity/results/svm_train_only_01/overall_metrics.csv",
+      "predictions": "experiments/exp02_aspect_complexity/results/svm_train_only_01/svm_train_only_predictions.npz",
+      "decision_rule": "Saved SVC.predict; no threshold tuning or probability argmax",
+      "artifacts": [
+        {
+          "path": "artifacts/svm-probability/ML_Model",
+          "sha256": "a4c1cdb5fed4ce45cdbb65966fd7e4bf4b1f510b2b182ad6877b96e201763ffb"
+        },
+        {
+          "path": "artifacts/svm-probability/vectorizer_for_ML",
+          "sha256": "e6344475105fd69c381dd53523b9f385b69c242fc6ef237223d1a3086f61f7c3"
+        }
+      ],
+      "caveat": "Existing Train-only reconstruction; no fitting during this comparison"
+    },
+    {
+      "id": "lstm_raw",
+      "name": "LSTM Raw",
+      "model_key": "LSTM Raw",
+      "kind": "legacy",
+      "metrics": "evaluations/legacy_check_01/results.json",
+      "predictions": "evaluations/legacy_check_01/lstm_raw_predictions.npz",
+      "decision_rule": 0.4,
+      "artifacts": [
+        {
+          "path": "artifacts/neural/CAE_checkpoint50.pth",
+          "sha256": "54600dbbc49da088b0abdcaf7070acad175b833e083221fd3bf0aa8188fbd695"
+        }
+      ],
+      "caveat": "Original neural training membership unverified"
+    },
+    {
+      "id": "lstm_attention",
+      "name": "LSTM + Attention",
+      "model_key": "LSTM + Attention",
+      "kind": "legacy",
+      "metrics": "evaluations/legacy_check_01/results.json",
+      "predictions": "evaluations/legacy_check_01/lstm_attention_predictions.npz",
+      "decision_rule": 0.25,
+      "artifacts": [
+        {
+          "path": "artifacts/neural/ATAE_checkpoint20.pth",
+          "sha256": "175ccc5b5f8a6e627f79e519d973e3f90e3f915f7e7bcb6aaec073de27470709"
+        }
+      ],
+      "caveat": "Original neural training membership unverified"
+    },
+    {
+      "id": "joint_model_share",
+      "name": "Joint Model Share",
+      "model_key": "Joint Model Share",
+      "kind": "legacy",
+      "metrics": "evaluations/legacy_check_01/results.json",
+      "predictions": "evaluations/legacy_check_01/joint_model_share_predictions.npz",
+      "decision_rule": 0.4,
+      "artifacts": [
+        {
+          "path": "artifacts/neural/CAE_checkpoint41.pth",
+          "sha256": "445e7557d9e2ae70363f2aa4f886c9fafae3f949d64c83355383def7b82b799e"
+        }
+      ],
+      "caveat": "Original neural training membership unverified"
+    },
+    {
+      "id": "joint_model_w_o_share",
+      "name": "Joint Model w/o Share",
+      "model_key": "Joint Model w/o Share",
+      "kind": "legacy",
+      "metrics": "evaluations/legacy_check_01/results.json",
+      "predictions": "evaluations/legacy_check_01/joint_model_w_o_share_predictions.npz",
+      "decision_rule": 0.25,
+      "artifacts": [
+        {
+          "path": "artifacts/neural/CAE_woshare_checkpoint20.pth",
+          "sha256": "65c3cbc87e339beab966e0dd864fc6d846e593eb119771244cc6a8f6e7e44363"
+        }
+      ],
+      "caveat": "Original neural training membership unverified"
+    },
+    {
+      "id": "phobert",
+      "name": "PhoBERT",
+      "model_key": "phobert",
+      "kind": "transformer",
+      "metrics": "evaluations/comparison_phobert_local_lr2e5_v1_test/metrics.json",
+      "predictions": "evaluations/comparison_phobert_local_lr2e5_v1_test/predictions.npz",
+      "decision_rule": 0.4258776867389679,
+      "training_run": "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1",
+      "artifacts": [
+        {
+          "path": "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/best.pt",
+          "sha256": "c05114834dff80003cec99cded0f272ecb1ffa9a25db2cc56cb69627f8b6309c"
+        }
+      ],
+      "caveat": "Full fine-tuning; checkpoint and global threshold selected on Dev; common Test evaluated once"
+    },
+    {
+      "id": "bamibert",
+      "name": "BAmBERT",
+      "model_key": "bamibert",
+      "kind": "transformer",
+      "metrics": "experiments/exp01b_sota/metrics/bamibert_local_lr2e5_v1_test/metrics.json",
+      "predictions": "experiments/exp01b_sota/metrics/bamibert_local_lr2e5_v1_test/predictions.npz",
+      "decision_rule": 0.5,
+      "training_run": "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1",
+      "artifacts": [
+        {
+          "path": "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1/best.pt",
+          "sha256": "78c157c01cceb821a8209781043769527c87f7abd8e917f838544aae176ad4ac"
+        }
+      ],
+      "caveat": "Full fine-tuning; checkpoint and global threshold selected on Dev; common Test evaluated once"
+    }
+  ]
+}

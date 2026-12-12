@@ -1,0 +1,9 @@
+model_id,model,group,samples,acd_micro_f1_pct,sc_gold_macro_f1_pct,pair_micro_f1_pct,gold_pairs,predicted_pairs,true_positive_pairs,unresolved_predicted_pairs,decision_rule
+svm,SVM original (contaminated diagnostic),overall,2217,95.3442820551454,92.59639550242375,90.65843001356035,6695,6579,6017,211,"Original SVC.predict, no tuning"
+svm,SVM original (contaminated diagnostic),A,290,87.62214983713355,93.53570635350296,85.34201954397395,290,324,262,23,"Original SVC.predict, no tuning"
+svm,SVM original (contaminated diagnostic),B,907,95.09610202981858,84.47977926810879,92.40165259565295,2824,2743,2572,72,"Original SVC.predict, no tuning"
+svm,SVM original (contaminated diagnostic),C,983,96.4659315804354,91.81029314796938,89.99151823579304,3581,3493,3183,112,"Original SVC.predict, no tuning"
+svm,SVM (Train only),overall,2217,84.48289178960377,66.33878836898099,65.66772225225921,6695,6252,4251,660,Saved SVC.predict; no threshold tuning or probability argmax
+svm,SVM (Train only),A,290,70.91988130563797,60.90761090761091,60.534124629080125,290,384,204,58,Saved SVC.predict; no threshold tuning or probability argmax
+svm,SVM (Train only),B,907,84.72118959107807,58.601162980867315,74.08921933085502,2824,2556,1993,232,Saved SVC.predict; no threshold tuning or probability argmax
+svm,SVM (Train only),C,983,86.24872132105801,62.23337894822851,60.0321496419699,3581,3262,2054,357,Saved SVC.predict; no threshold tuning or probability argmax
