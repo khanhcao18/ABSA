@@ -39,7 +39,7 @@ def test_probabilities_match_the_actual_fitted_class_order_and_svc_decisions():
 
 
 def test_original_svm_can_still_be_selected_without_inventing_probabilities(monkeypatch):
-    monkeypatch.setenv("ABSA_SVM_DIR", str(ROOT / "artifacts/svm"))
+    monkeypatch.setenv("ABSA_SVM_DIR", str(ROOT / "data/artifacts/svm"))
     model, _, metadata = load_svm(str(artifact_dir()))
     assert metadata["origin"] == "original_project_artifacts"
     assert not any(estimator.probability for estimator in model.estimators_)
@@ -67,7 +67,7 @@ def test_incorrect_probability_normalization_is_rejected():
 
 
 def test_probability_training_rejects_inadequate_class_counts(tmp_path):
-    frame = pd.read_csv(ROOT / "datasets/UIT-ViSFD/Train.csv").head(400)
+    frame = pd.read_csv(ROOT / "data/datasets/UIT-ViSFD/Train.csv").head(400)
     path = tmp_path / "small-train.csv"
     frame.to_csv(path, index=False)
     with pytest.raises(ValueError, match="5 mẫu"):

@@ -16,7 +16,7 @@ from absa.core.evaluation import SENTIMENT_INDEX, scores, targets
 from absa.core.inference import MAX_TOKENS, MODELS, _load_model, get_tokenizer
 from absa.core.preprocessing import preprocess_attention, preprocess_neural_original
 from absa.models.svm import ASPECTS, SENTIMENTS, artifact_dir, load_svm, predict_svm
-from absa.paths import CHECKPOINT_DIR
+from absa.paths import CHECKPOINT_DIR, resolve_path
 
 
 def evaluate_model(frame, key, batch_size=32):
@@ -84,16 +84,17 @@ def evaluate_model(frame, key, batch_size=32):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--test", type=Path, default=Path("datasets/UIT-ViSFD/Test.csv"))
+    parser.add_argument("--test", type=Path, default=Path("data/datasets/UIT-ViSFD/Test.csv"))
     parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument(
         "--limit", type=int, help="Explicit diagnostic subset, never labelled a full test score"
     )
     parser.add_argument(
-        "--output", type=Path, default=Path("evaluations/checkpoint_evaluation.json")
+        "--output", type=Path, default=Path("experiments/evaluations/checkpoint_evaluation.json")
     )
     args = parser.parse_args()
+    args.test = resolve_path(args.test)
     if args.batch_size < 1 or (args.limit is not None and args.limit < 1):
         parser.error("batch-size and limit must be positive")
     torch.set_num_threads(int(os.environ.get("ABSA_TORCH_THREADS", "1")))

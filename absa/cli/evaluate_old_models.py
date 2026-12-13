@@ -12,7 +12,7 @@ from threadpoolctl import threadpool_limits
 
 from absa.core.evaluation import scores, targets
 from absa.core.inference import MAX_TOKENS, MODELS, ROOT, _load_model, get_tokenizer
-from absa.paths import CHECKPOINT_DIR
+from absa.paths import CHECKPOINT_DIR, resolve_path
 from experiment01.metrics import measure
 from experiment01.predictors import NeuralPredictor, SVMPredictor
 from training.data import read_split, sha256, transform_for
@@ -58,7 +58,8 @@ def evaluate(args):
             import os
 
             checkpoint = (
-                Path(os.environ.get("ABSA_MODEL_DIR", CHECKPOINT_DIR)) / MODELS[name].checkpoint
+                resolve_path(os.environ.get("ABSA_MODEL_DIR", CHECKPOINT_DIR))
+                / MODELS[name].checkpoint
             )
             inputs = [checkpoint]
             identity = dict(
@@ -140,7 +141,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--svm-dir", type=Path, default=ROOT / "artifacts/svm-probability")
+    parser.add_argument("--svm-dir", type=Path, default=ROOT / "data/artifacts/svm-probability")
     parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
     parser.add_argument("--limit", type=int)
     parser.add_argument("--batch-size", type=int, default=32)

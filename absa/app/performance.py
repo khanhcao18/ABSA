@@ -45,7 +45,7 @@ def performance_plot():
 
 
 def measured_results():
-    path = ROOT / "evaluations" / "checkpoint_evaluation.json"
+    path = ROOT / "experiments/evaluations" / "checkpoint_evaluation.json"
     if not path.is_file():
         return [], "Chưa có kết quả đánh giá checkpoint được lưu. Xem docs/MODEL_AUDIT.md."
     try:

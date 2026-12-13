@@ -12,7 +12,7 @@ The original raw Train/Test files also contain overlapping texts (5 normalized s
 
 ## Current update: SVM with estimated probabilities
 
-At the user's request, the default SVM has been changed to a **new Train-only, probability-enabled variant** in `artifacts/svm-probability/`. The original fitted model and vectorizer under `artifacts/svm/` remain unchanged and can still be selected through `ABSA_SVM_DIR=./artifacts/svm`.
+At the user's request, the default SVM has been changed to a **new Train-only, probability-enabled variant** in `data/artifacts/svm-probability/`. The original fitted model and vectorizer under `data/artifacts/svm/` remain unchanged and can still be selected through `ABSA_SVM_DIR=./artifacts/svm`.
 
 - Same source methodology: CountVectorizer (maximum 10,000 features), 20 independent RBF SVC outputs, **C=10, gamma=0.01**. The requested change is **probability=True**, with **random_state=42** recorded for reproducibility.
 - Fit the vocabulary and all 20 classifiers on the **7,786 Train reviews only**. Test has **2,224 reviews** and is only transformed/evaluated after fitting; it is not concatenated into training or used for calibration/tuning. The original missing Dev split is not invented.
@@ -21,9 +21,9 @@ At the user's request, the default SVM has been changed to a **new Train-only, p
 - Do not renormalize away the original sentiment absence class (-1). Absent aspects retain null sentiment/SC score. If a detected aspect receives SC=-1, retain “Chưa gán nhãn” and no SC confidence. The original independent-output limitation remains explicit.
 - `load_svm` validates probability metadata against fitted estimator flags/calibration parameters. Score decoding verifies class order, distribution shape, finiteness, bounds and normalization. Invalid probability outputs produce errors, not invented percentages.
 - Single-review results, comparison, batches and CSV/JSON exports use the same fitted probabilities. Exported `score_method=libsvm_platt_cv5` distinguishes these values from neural sigmoid/softmax and from the original SVM's null scores.
-- Reproduction command: `.venv/bin/python -m absa.cli.train_svm --probability --seed 42 --output artifacts/svm-probability-new`. Never overwrite the original bundle; the trainer refuses nonempty output directories.
-- Training parameters, split hashes, artifact hashes and newly measured Test F1 are saved in the new bundle's `metadata.json`. Current all-model metrics are in `evaluations/checkpoint_evaluation.json`; probability quality (Brier/log loss with explicit definitions) is in `evaluations/svm_probability_evaluation.json`. These are separate from the **reported experimental results**, which remain unchanged.
-- The previous original-SVM diagnostics are preserved in `evaluations/checkpoint_evaluation_original_svm.json`. The leakage warning below refers to that original model; it is not a claim that the newly trained variant uses Test for fitting.
+- Reproduction command: `.venv/bin/python -m absa.cli.train_svm --probability --seed 42 --output data/artifacts/svm-probability-new`. Never overwrite the original bundle; the trainer refuses nonempty output directories.
+- Training parameters, split hashes, artifact hashes and newly measured Test F1 are saved in the new bundle's `metadata.json`. Current all-model metrics are in `experiments/evaluations/checkpoint_evaluation.json`; probability quality (Brier/log loss with explicit definitions) is in `experiments/evaluations/svm_probability_evaluation.json`. These are separate from the **reported experimental results**, which remain unchanged.
+- The previous original-SVM diagnostics are preserved in `experiments/evaluations/checkpoint_evaluation_original_svm.json`. The leakage warning below refers to that original model; it is not a claim that the newly trained variant uses Test for fitting.
 
 ### Measured outcome of the probability update
 
@@ -53,8 +53,8 @@ All five named configurations now perform real inference independently: **SVM, L
 
 **This is an operational integration of the available original implementations, not a verified reproduction of every architecture drawing or reported experiment.** In particular:
 
-1. Slide 24 shows Conv1D, SpatialDropout1D, global average and max pooling after BiLSTM. The original LSTM training/inference code and checkpoint have **no Conv1D**, use post-LSTM dropout and **temporal mean pooling only**. The app explicitly describes the original-source baseline under the report's `LSTM Raw` name. A model matching the entire drawing needs an agreed specification and new trained weights; renaming or inserting untrained layers cannot resolve this.
-2. The report's §3.3 discusses aspect embeddings concatenated to token inputs (ATAE). The supplied Attention training/inference code instead uses one learned bilinear query shared over the sequence, with no concatenated aspect embedding. The supplied checkpoint supports that implementation. The app exposes the discrepancy rather than calling it a verified implementation of theoretical ATAE.
+1. Slide 24 shows Conv1D, SpatialDropout1D, global average and max pooling after BiLSTM. The original LSTM absa/training/inference code and checkpoint have **no Conv1D**, use post-LSTM dropout and **temporal mean pooling only**. The app explicitly describes the original-source baseline under the report's `LSTM Raw` name. A model matching the entire drawing needs an agreed specification and new trained weights; renaming or inserting untrained layers cannot resolve this.
+2. The report's §3.3 discusses aspect embeddings concatenated to token inputs (ATAE). The supplied Attention absa/training/inference code instead uses one learned bilinear query shared over the sequence, with no concatenated aspect embedding. The supplied checkpoint supports that implementation. The app exposes the discrepancy rather than calling it a verified implementation of theoretical ATAE.
 3. The original SVM preprocessing fits BoW after concatenating Train and Test; its training script then splits the combined matrix randomly without a saved seed or row IDs. The original SVM's Test results cannot be advertised as independent holdout performance.
 4. The original Dev split (1,112 reviews) and complete neural training provenance are missing. Current checkpoint scores differ from the report and are displayed separately.
 
@@ -65,10 +65,10 @@ These are source-material/provenance limitations. They remain visible in the app
 - **AIIII.pptx**: methods list on slide 15, LSTM architecture image on slide 24 (image inspected directly), Attention on slides 25–28, Joint architecture images and attention descriptions on slides 29–36, metric description on slide 38, five-model result table on slide 39.
 - **Group26_Report (1).pdf**: §3 methodology, §4.1 dataset/preprocessing (pp. 11–12), §4.2 evaluation (pp. 12–13), §4.3 implementation parameters and §4.4 Table 3 (p. 13). Page 13 was rendered and visually checked, including the table and SVM parameters. The editable report under `ABSA/report/` was cross-checked against the supplied PDF; the PDF is authoritative.
 - Original code: `ABSA/Model/ML.py`, `Model/LSTM.py`, `Model/LSTM_attention.py`, `Model/JointModel.py`, `Data/preprocess_for_ML.py`, `Data/preprocess_for_LSTM.py`, `Data/preprocess_for_CAE.py`, `Data/preprocess_for_input_infer.py`, and `UI/infer_*.py`.
-- Current project: every Python source module, README, requirements/configuration, CSS, tests, all four `.pth` files, tokenizer cache, tracked-file inventory and hidden runtime directories. `.venv` contains installed libraries, `.git` history; they are not additional datasets or trained model configurations.
+- Current project: every Python source module, README, tools/requirements/configuration, CSS, tests, all four `.pth` files, tokenizer cache, tracked-file inventory and hidden runtime directories. `.venv` contains installed libraries, `.git` history; they are not additional datasets or trained model configurations.
 - Original model files and raw Train/Test were found locally; no external replacement dataset or model was downloaded. Runtime installation added Plotly and pinned sklearn to the original artifact version.
 
-`evaluations/source_manifest.json` records the exact academic-source and neural-checkpoint SHA-256 identities. `artifacts/svm/metadata.json` records recovered SVM/vectorizer hashes and source-script identities. `datasets/UIT-ViSFD/provenance.json` records raw split identities. Local source paths in these manifests are audit evidence, not runtime dependencies.
+`experiments/evaluations/source_manifest.json` records the exact academic-source and neural-checkpoint SHA-256 identities. `data/artifacts/svm/metadata.json` records recovered SVM/vectorizer hashes and source-script identities. `data/datasets/UIT-ViSFD/provenance.json` records raw split identities. Local source paths in these manifests are audit evidence, not runtime dependencies.
 
 ## Before / after discrepancies
 
@@ -89,7 +89,7 @@ These are source-material/provenance limitations. They remain visible in the app
 
 ### SVM
 
-Artifacts: `artifacts/svm/ML_Model`, `vectorizer_for_ML`, `metadata.json`.
+Artifacts: `data/artifacts/svm/ML_Model`, `vectorizer_for_ML`, `metadata.json`.
 
 - Actual estimator: sklearn `MultiOutputClassifier`, **20 fitted SVC estimators**. Each has `C=10`, `gamma=0.01`, `kernel='rbf'`, `probability=False`.
 - Fitted transform: `CountVectorizer(max_features=10000)`, with exactly **10,000 vocabulary entries**; classifier `n_features_in_=10000`.
@@ -162,7 +162,7 @@ All four neural hashes match the pre-edit audit:
 | SVM ML_Model | `b40987e0043c5e9a11d344d98e6ff31daae3baba5c9d822676a7282ef164ede3` |
 | SVM vectorizer_for_ML | `061bc4a079baf9375aee51748739602bc69091497bc5f1246eb5313cd021f395` |
 
-Three recovered neural checkpoints (Raw, Attention, Share) also match their sibling-repository copies byte-for-byte. Original architecture checks are recorded in `evaluations/original_architecture_parity.json`. Synthetic token checks establish compatibility only; they do not evaluate semantic accuracy.
+Three recovered neural checkpoints (Raw, Attention, Share) also match their sibling-repository copies byte-for-byte. Original architecture checks are recorded in `experiments/evaluations/original_architecture_parity.json`. Synthetic token checks establish compatibility only; they do not evaluate semantic accuracy.
 
 ## Dataset and training decisions
 
@@ -198,7 +198,7 @@ Best **according to the report**: Joint Model w/o Share for both metrics. Differ
 
 ### Independently measured artifact diagnostics
 
-Run: `python -m absa.cli.evaluate`, all **2,224 Test.csv rows**, default serving thresholds, current source-based preprocessing, CPU, fixed tokenizer revision. Full figures and identities are in `evaluations/checkpoint_evaluation.json`. These values are **not interchangeable with the report's table**.
+Run: `python -m absa.cli.evaluate`, all **2,224 Test.csv rows**, default serving thresholds, current source-based preprocessing, CPU, fixed tokenizer revision. Full figures and identities are in `experiments/evaluations/checkpoint_evaluation.json`. These values are **not interchangeable with the report's table**.
 
 | Model | ACD flat macro F1 (%) | SC flat macro incl. absence (%) | SC macro on gold-present aspects (%) |
 | --- | ---: | ---: | ---: |
@@ -223,7 +223,7 @@ Interpretation:
 - All five models load and perform real Vietnamese inference independently. SVM artifacts have correct dimensions/parameters and verified integrity. Neural checkpoints use strict state loading and retain their original pooling/masking behavior.
 - Real mixed-sentiment, multi-aspect and negation reviews are tested for schema, numerical validity, mappings and absence handling. The tests do **not** hardcode ideal semantic outputs or claim every prediction is correct.
 - Regression coverage includes Unicode NFC/NFD, empty/non-text/oversized input, threshold behavior, missing/tampered artifacts, partial model failure, blank/bad CSV input, all-five-model CSV comparison, score availability, distributions, JSON/CSV export and train-only vocabulary fitting.
-- **81 automated tests passed**; Ruff lint/format and `pip check` passed. Coverage also includes actual 128-token truncation for all four neural models and rejection of nonfinite model outputs. `evaluations/smoke_test.json` records actual Gradio API checks against the running app: 15 nonempty single-review predictions (3×5), five empty-input cases, availability, five-model comparison, upload of three CSV rows (including one empty review) and successful single/comparison/batch exports. Browser verification additionally confirmed the updated five-model selector/state, actual single-review results, the reported-score table and its grouped chart.
+- **81 automated tests passed**; Ruff lint/format and `pip check` passed. Coverage also includes actual 128-token truncation for all four neural models and rejection of nonfinite model outputs. `experiments/evaluations/smoke_test.json` records actual Gradio API checks against the running app: 15 nonempty single-review predictions (3×5), five empty-input cases, availability, five-model comparison, upload of three CSV rows (including one empty review) and successful single/comparison/batch exports. Browser verification additionally confirmed the updated five-model selector/state, actual single-review results, the reported-score table and its grouped chart.
 - Startup does not require eager tokenizer/model loading. The page load verifies models by actual inference and removes unavailable models from selectors with explanations. Queue/concurrency limits are shared across individual inference, comparison, model verification and CSV processing.
 - CSV/JSON exports retain input row/model identity and all ten aspect decisions; errors remain errors. Results are kept in session state. Output files are only created on explicit export and removed when the process ends (Gradio cached copies have an hourly cleanup).
 - The app is operational, but **the original Dev split, exact reported experiment provenance, slide-24 architecture weights and theoretical ATAE weights remain unresolved**. These cannot be recovered simply by renaming the current models. The application states these limits instead of manufacturing academic consistency.

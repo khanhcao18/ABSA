@@ -12,7 +12,7 @@ Implemented and tested on 2026-12-11. These commands train models independently 
 | Joint Model Share | Two-level aspect/sentiment attention, shared SC MLP; loss discarded | Same model is trainable with shared sentiment parameters |
 | Joint Model w/o Share | Same joint attention, ten separate SC MLPs; loss discarded | Same model is trainable with independent sentiment parameters |
 
-No complete neural training runner or epoch-history/curve pipeline existed in this repository. The old external `ABSA` checkout is no longer present. Historical strict-load/parity evidence is retained under `evaluations/`; the report-linked public source could not be retrieved during this audit. A machine-readable audit is saved in `experiments/training_audit.json`.
+No complete neural training runner or epoch-history/curve pipeline existed in this repository. The old external `ABSA` checkout is no longer present. Historical strict-load/parity evidence is retained under `experiments/evaluations/`; the report-linked public source could not be retrieved during this audit. A machine-readable audit is saved in `experiments/training_audit.json`.
 
 ## Existing checkpoints and provenance
 
@@ -33,8 +33,8 @@ LSTM Raw retains the original source's BiLSTM + mean pooling, which differs from
 
 Available original raw copies:
 
-- `datasets/UIT-ViSFD/Train.csv`: **7,786** reviews.
-- `datasets/UIT-ViSFD/Test.csv`: **2,224** reviews.
+- `data/datasets/UIT-ViSFD/Train.csv`: **7,786** reviews.
+- `data/datasets/UIT-ViSFD/Test.csv`: **2,224** reviews.
 - **Original Dev.csv is missing** (report describes 1,112 Dev reviews).
 
 The Train/Test audit found **5 shared normalized texts**, and **7 shared texts under Attention preprocessing**. A final evaluation must address those overlaps; blindly reporting all 2,224 rows as unseen data would be misleading.
@@ -45,7 +45,7 @@ If Dev cannot be recovered, explicitly create a **new, derived holdout from Trai
 
 ```bash
 .venv/bin/python -m absa.cli.prepare_experiment_data \
-  --train datasets/UIT-ViSFD/Train.csv \
+  --train data/datasets/UIT-ViSFD/Train.csv \
   --output experiments/splits/derived_seed42 \
   --dev-fraction 0.125 --seed 42
 ```
@@ -59,7 +59,7 @@ For the commands below, prepare this directory once. To use a recovered original
 From the project root, Python 3.11+:
 
 ```bash
-.venv/bin/python -m pip install -r requirements/training.txt
+.venv/bin/python -m pip install -r tools/requirements/training.txt
 ```
 
 Training dependencies add Matplotlib and tqdm. Existing app installation and serving commands remain valid.
@@ -163,13 +163,13 @@ Development evaluation can be rerun independently:
   --output experiments/runs/lstm_raw_seed42/dev_evaluation.json --device cpu
 ```
 
-After freezing all training/Dev choices, evaluate each selected neural checkpoint:
+After freezing all absa/training/Dev choices, evaluate each selected neural checkpoint:
 
 ```bash
 for run in lstm_raw_seed42 lstm_attention_seed42 joint_share_seed42 joint_without_share_seed42; do
   .venv/bin/python -m absa.cli.evaluate_trained \
     --run "experiments/runs/$run" --checkpoint best.pt \
-    --data datasets/UIT-ViSFD/Test.csv --split test --final-test \
+    --data data/datasets/UIT-ViSFD/Test.csv --split test --final-test \
     --exclude-overlap --output "experiments/runs/$run/final_test.json" --device cpu
 done
 ```
@@ -179,7 +179,7 @@ SVM final evaluation:
 ```bash
 .venv/bin/python -m absa.cli.evaluate_trained \
   --svm-dir experiments/runs/svm_seed42 \
-  --data datasets/UIT-ViSFD/Test.csv --split test --final-test \
+  --data data/datasets/UIT-ViSFD/Test.csv --split test --final-test \
   --exclude-overlap --output experiments/runs/svm_seed42/final_test.json
 ```
 

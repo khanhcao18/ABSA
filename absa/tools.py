@@ -5,9 +5,9 @@ import json
 import zipfile
 from pathlib import Path, PurePosixPath
 
-from absa.paths import ROOT
+from absa.paths import ROOT, resolve_path
 
-ARCHIVE = ROOT / "archive/optional_tools.zip"
+ARCHIVE = ROOT / "tools/archive/optional_tools.zip"
 
 
 def source_bytes(relative):
@@ -15,7 +15,7 @@ def source_bytes(relative):
     name = PurePosixPath(relative)
     if name.is_absolute() or ".." in name.parts:
         raise ValueError("Expected a repository-relative source path")
-    loose = ROOT / str(name)
+    loose = resolve_path(str(name), ROOT)
     if loose.is_file():
         return loose.read_bytes()
     with zipfile.ZipFile(ARCHIVE) as archive:

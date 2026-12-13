@@ -17,6 +17,7 @@ from transformers import AutoTokenizer, get_linear_schedule_with_warmup
 
 from absa.core.evaluation import SENTIMENT_INDEX
 from absa.models.svm import ASPECTS
+from absa.paths import resolve_path
 from experiment01.metrics import measure, select_threshold
 from training.data import read_split, sha256
 from training.models import choose_device, seed_everything
@@ -304,7 +305,7 @@ def _train(config, output, history, started):
         preprocessing=processor.spec,
         preprocessing_signature=processor.signature,
         datasets={
-            s: dict(path=str(Path(config[s]).resolve()), sha256=sha256(config[s]))
+            s: dict(path=str(resolve_path(config[s])), sha256=sha256(config[s]))
             for s in ("train", "dev")
         },
         actual_train_samples=len(train_data),
@@ -336,9 +337,9 @@ def _train(config, output, history, started):
         source_hashes={
             str(p): sha256(p)
             for p in [
-                *Path("transformer_absa").glob("*.py"),
+                *Path("absa/transformer_absa").glob("*.py"),
                 Path("absa/cli/train_transformer.py"),
-                Path("experiment01/metrics.py"),
+                Path("absa/experiment01/metrics.py"),
             ]
         },
     )

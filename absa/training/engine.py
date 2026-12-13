@@ -15,6 +15,7 @@ from tqdm.auto import tqdm
 
 from absa.core.evaluation import SENTIMENT_INDEX, scores
 from absa.models.svm import ASPECTS
+from absa.paths import resolve_path
 from training.data import encode_frame, ensure_disjoint, read_split, sha256, transform_for
 from training.models import (
     choose_device,
@@ -176,7 +177,7 @@ def train_neural(config, tokenizer):
         train_samples=len(train_data),
         dev_samples=len(dev_data),
         datasets={
-            name: {"path": str(Path(config[name]).resolve()), "sha256": sha256(config[name])}
+            name: {"path": str(resolve_path(config[name])), "sha256": sha256(config[name])}
             for name in ("train", "dev")
         },
         python=platform.python_version(),
@@ -197,8 +198,8 @@ def train_neural(config, tokenizer):
                 Path("absa/models/utils.py"),
                 Path("absa/core/preprocessing.py"),
                 Path(__file__),
-                Path("training/models.py"),
-                Path("training/data.py"),
+                Path(__file__).with_name("models.py"),
+                Path(__file__).with_name("data.py"),
             ]
         },
         label_mapping={"aspects": module.aspect2idx, "sentiments": module.sentiment2idx},

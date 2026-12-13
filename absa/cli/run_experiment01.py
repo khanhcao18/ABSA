@@ -56,7 +56,7 @@ def run(args):
         (output / sub).mkdir(exist_ok=True)
     protected = {
         str(p): sha256(p)
-        for directory in ("experiments/runs", "artifacts")
+        for directory in ("experiments/runs", "data/artifacts")
         for p in Path(directory).rglob("*")
         if p.is_file()
     }
@@ -148,7 +148,7 @@ def run(args):
     )
     threshold_digest = sha256(output / "thresholds.json")
     print("All thresholds frozen. Constructing common Test population.", flush=True)
-    test_path = Path("datasets/UIT-ViSFD/Test.csv")
+    test_path = Path("data/datasets/UIT-ViSFD/Test.csv")
     test = read_split(test_path)
     reasons, text_audit = text_overlap(train, dev, test)
     token_audit = {}
@@ -341,7 +341,7 @@ def run(args):
                 str(p): sha256(p)
                 for p in [
                     Path(__file__),
-                    *Path("experiment01").glob("*.py"),
+                    *Path("absa/experiment01").glob("*.py"),
                     Path("absa/core/evaluation.py"),
                     Path("absa/core/preprocessing.py"),
                 ]

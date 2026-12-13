@@ -140,7 +140,7 @@ def test_svm_missing_artifacts_are_unavailable(monkeypatch, tmp_path):
 
 def test_svm_hash_rejected_before_unpickling(tmp_path):
 
-    source = ROOT / "artifacts/svm"
+    source = ROOT / "data/artifacts/svm"
     (tmp_path / "metadata.json").write_text((source / "metadata.json").read_text())
     (tmp_path / "ML_Model").write_bytes(b"invalid artifact")
     with patch(
@@ -242,8 +242,8 @@ def test_reported_scores_and_availability_are_not_claimed_as_checkpoint_accuracy
 
 def test_reconstructed_svm_fits_training_vocabulary_only_and_saves_reloadable_bundle(tmp_path):
     # Real labelled reviews; a held-out token verifies that no test text is fitted.
-    root = Path(__file__).resolve().parents[1]
-    frame = pd.read_csv(root / "datasets/UIT-ViSFD/Train.csv").head(400)
+    root = Path(__file__).resolve().parents[2]
+    frame = pd.read_csv(root / "data/datasets/UIT-ViSFD/Train.csv").head(400)
     train_csv = tmp_path / "train.csv"
     frame.to_csv(train_csv, index=False)
     test_csv = tmp_path / "test.csv"

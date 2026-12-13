@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Full experiments, launched manually by the user after reviewing smoke evidence.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 if [[ "$(uname -s)" == "Darwin" && "${ABSA_CAFFEINATED:-0}" != "1" ]] && command -v caffeinate >/dev/null 2>&1; then
   exec caffeinate -dimsu env ABSA_CAFFEINATED=1 bash "$0" "$@"
 fi
@@ -12,7 +12,7 @@ for model in "${models[@]}"; do
 done
 root=experiments/exp01b_sota
 mkdir -p "$root/logs" "$root/runs"
-.venv/bin/python -m transformer_absa.audit > "$root/logs/preflight_experiment1a.log" 2>&1
+.venv/bin/python -m absa audit-transformers > "$root/logs/preflight_experiment1a.log" 2>&1
 if [[ " ${models[*]} " == *" phobert "* ]]; then .venv/bin/python -m absa.cli.setup_transformers --segmenter; fi
 .venv/bin/python -m absa.cli.audit_transformer_data --models "${models[@]}" cafebert | tee "$root/logs/preflight_data_$(date +%Y%m%d_%H%M%S).log"
 .venv/bin/python - "${models[@]}" <<'PY'

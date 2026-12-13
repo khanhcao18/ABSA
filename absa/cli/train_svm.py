@@ -150,13 +150,13 @@ def train(
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--train", type=Path, default=Path("datasets/UIT-ViSFD/Train.csv"))
+    parser.add_argument("--train", type=Path, default=Path("data/datasets/UIT-ViSFD/Train.csv"))
     parser.add_argument(
         "--test", type=Path, help="Optional final evaluation only; requires --final-test"
     )
     parser.add_argument("--final-test", action="store_true")
     parser.add_argument("--dev", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("artifacts/svm-retrained"))
+    parser.add_argument("--output", type=Path, default=Path("data/artifacts/svm-retrained"))
     parser.add_argument(
         "--probability", action="store_true", help="Enable Train-only libsvm probability estimation"
     )

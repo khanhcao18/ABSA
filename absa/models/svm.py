@@ -5,10 +5,9 @@ import json
 import os
 import pickle
 from functools import lru_cache
-from pathlib import Path
 
 from absa.core.preprocessing import preprocess_svm
-from absa.paths import ROOT
+from absa.paths import ROOT, resolve_path
 
 ASPECTS = (
     "BATTERY",
@@ -26,7 +25,7 @@ SENTIMENTS = {0: "Neutral", 1: "Negative", 2: "Positive"}
 
 
 def artifact_dir():
-    return Path(os.environ.get("ABSA_SVM_DIR", ROOT / "artifacts" / "svm-probability"))
+    return resolve_path(os.environ.get("ABSA_SVM_DIR", ROOT / "data/artifacts" / "svm-probability"))
 
 
 @lru_cache(maxsize=2)
@@ -36,7 +35,7 @@ def load_svm(directory=None):
     from sklearn.multioutput import MultiOutputClassifier
     from sklearn.svm import SVC
 
-    directory = Path(directory) if directory else artifact_dir()
+    directory = resolve_path(directory) if directory else artifact_dir()
     metadata = json.loads((directory / "metadata.json").read_text())
     if metadata["sklearn_version"] != sklearn.__version__:
         raise ValueError("SVM cần đúng phiên bản scikit-learn trong requirements.txt.")

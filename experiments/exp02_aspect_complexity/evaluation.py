@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from absa.core.evaluation import targets
+from absa.paths import historical_source_matches, resolve_path
 from experiment01.metrics import measure, validate
 
 METRICS = ("acd_micro_f1", "sc_gold_macro_f1", "pair_micro_f1")
@@ -19,18 +20,20 @@ GROUPS = {
 
 
 def sha256(path):
-    with Path(path).open("rb") as stream:
+    with resolve_path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def read_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return json.loads(resolve_path(path).read_text(encoding="utf-8"))
 
 
 def verify_files(root, frozen):
     for relative, expected in frozen.items():
-        path = root / relative
+        path = resolve_path(relative, root)
         if not path.is_file() or sha256(path) != expected:
+            if historical_source_matches(relative, expected, root):
+                continue
             raise ValueError(f"Frozen Experiment 1 input missing or changed: {relative}")
     return len(frozen)
 
@@ -49,9 +52,9 @@ def classify(gc, gs):
 
 def load_population(root, manifest):
     data = manifest["dataset"]
-    frame = pd.read_csv(root / data["csv"], keep_default_na=False)
-    raw = pd.read_csv(root / data["raw_csv"], keep_default_na=False)
-    records = read_json(root / data["sample_ids"])
+    frame = pd.read_csv(resolve_path(data["csv"], root), keep_default_na=False)
+    raw = pd.read_csv(resolve_path(data["raw_csv"], root), keep_default_na=False)
+    records = read_json(resolve_path(data["sample_ids"], root))
     retained = [r for r in records if r["retained"]]
     if len(records) != len(raw) or len(retained) != len(frame):
         raise ValueError("Frozen Test and retained sample IDs have different populations")
@@ -88,7 +91,7 @@ def load_population(root, manifest):
 
 def load_predictions(root, model, dataset, assignments, gc, gs):
     """Validate identity, stored decisions and overall Exp1 metrics before stratifying."""
-    metadata = read_json(root / model["metrics"])
+    metadata = read_json(resolve_path(model["metrics"], root))
     if metadata["data_sha256"] != dataset["sha256"]:
         raise ValueError(f"Test data hash differs for {model['name']}")
     if model["kind"] == "legacy":
@@ -127,7 +130,7 @@ def load_predictions(root, model, dataset, assignments, gc, gs):
                 raise ValueError("Saved Transformer tokenizer changed")
     else:
         raise ValueError(f"Unsupported prediction kind: {model['kind']}")
-    with np.load(root / model["predictions"], allow_pickle=False) as archive:
+    with np.load(resolve_path(model["predictions"], root), allow_pickle=False) as archive:
         arrays = {k: archive[k] for k in archive.files}
     if not np.array_equal(arrays["gold_aspects"], gc) or not np.array_equal(
         arrays["gold_sentiments"], gs

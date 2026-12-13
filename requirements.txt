@@ -1,2 +1,2 @@
-# Default install; dependency groups live in requirements/.
--r requirements/base.txt
+# Default app dependencies; optional groups are under tools/requirements/.
+-r tools/requirements/base.txt

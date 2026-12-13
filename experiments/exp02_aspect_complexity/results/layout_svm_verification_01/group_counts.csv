@@ -1,0 +1,5 @@
+group,description,samples,pct_common_test,pct_eligible,gold_pairs,positive_pairs,negative_pairs,neutral_pairs
+A,Single aspect,290,13.080739738385205,13.302752293577981,290,64,209,17
+B,"Multiple aspects, same sentiment",907,40.911141181777175,41.60550458715596,2824,1730,1080,14
+C,"Multiple aspects, different sentiments",983,44.33919711321606,45.091743119266056,3581,1883,914,784
+excluded,No supported gold aspect,37,1.6689219666215607,,0,0,0,0

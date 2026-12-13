@@ -5,6 +5,7 @@ import runpy
 import sys
 
 COMMANDS = {
+    "audit-transformers": ("transformer_absa.audit", "Kiểm tra dữ liệu và checkpoint Transformer"),
     "train-svm": ("absa.cli.train_svm", "Huấn luyện SVM"),
     "train-neural": ("absa.cli.train_neural", "Huấn luyện LSTM, Attention hoặc Joint Model"),
     "train-transformer": ("absa.cli.train_transformer", "Fine-tune PhoBERT/BAmBERT"),

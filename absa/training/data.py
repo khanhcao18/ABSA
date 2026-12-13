@@ -14,10 +14,11 @@ from torch.utils.data import TensorDataset
 from absa.core.evaluation import SENTIMENT_INDEX, targets
 from absa.core.preprocessing import preprocess_attention, preprocess_neural_original, preprocess_svm
 from absa.models.svm import ASPECTS
+from absa.paths import resolve_path
 
 
 def sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return hashlib.sha256(resolve_path(path).read_bytes()).hexdigest()
 
 
 def review_key(text):
@@ -25,7 +26,7 @@ def review_key(text):
 
 
 def read_split(path):
-    path = Path(path)
+    path = resolve_path(path)
     frame = pd.read_csv(path, dtype=str, keep_default_na=False)
     if frame.empty or not {"comment", "label"}.issubset(frame.columns):
         raise ValueError(f"{path}: expected a nonempty CSV with comment and label columns.")
@@ -104,7 +105,7 @@ def derive_splits(source, output, fraction=0.125, seed=42, smoke=False):
         frame.iloc[indices].to_csv(output / f"{name}.csv", index=False)
     manifest = dict(
         kind="derived_train_only_smoke" if smoke else "derived_train_only_holdout",
-        source=str(Path(source).resolve()),
+        source=str(resolve_path(source)),
         source_sha256=sha256(source),
         seed=seed,
         original_dev_available=False,

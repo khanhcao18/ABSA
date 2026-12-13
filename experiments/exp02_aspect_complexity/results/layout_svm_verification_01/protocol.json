@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-12-13T02:53:21.557508+00:00",
+  "common_test_samples": 2217,
+  "group_counts": {
+    "A": 290,
+    "B": 907,
+    "C": 983
+  },
+  "excluded_no_aspect": 37,
+  "trained": false,
+  "thresholds_tuned": false,
+  "probability_argmax_used": false,
+  "svm_bundle": "data/artifacts/svm-probability",
+  "svm_train_rows": 7786,
+  "normalized_and_svm_preprocessed_train_test_overlaps": 0,
+  "decision_rule": "Saved SVC.predict; no threshold tuning or probability argmax",
+  "metrics": "experiment01.metrics.measure; SC Gold fixed macro labels [0,1,2] before ACD masking",
+  "other_six_models": "Exact archived Experiment 1 predictions, thresholds and checkpoints unchanged",
+  "comparison": "Separate replacement comparison; original SVM scores remain in original results",
+  "limitations": [
+    "The new SVM was fitted on all 7,786 official Train reviews; PhoBERT/BAmBERT use a derived Train/Dev split. The training allocations are different, so this is not a fully controlled retraining benchmark.",
+    "Training membership of preserved original neural checkpoints remains unverified. Replacing SVM does not establish independent holdout provenance for those models.",
+    "The original/new SVM variants also differ in probability calibration configuration. Their score difference cannot isolate the causal effect of Train/Test leakage alone.",
+    "Aspect-complexity groups differ in sentiment and aspect support; signed changes are descriptive, without a causal or statistical significance claim. The common Test has been reused for evaluation; no tuning was performed here."
+  ]
+}

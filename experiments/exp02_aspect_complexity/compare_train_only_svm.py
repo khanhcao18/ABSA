@@ -11,6 +11,7 @@ from threadpoolctl import threadpool_limits
 
 from absa.core.evaluation import SENTIMENT_INDEX
 from absa.models.svm import SENTIMENTS, load_svm
+from absa.paths import resolve_path
 from experiments.exp02_aspect_complexity.evaluation import (
     GROUPS,
     METRICS,
@@ -42,7 +43,7 @@ def validate_bundle(root, directory):
     for filename, expected in metadata["hashes"].items():
         frozen[str((directory / filename).relative_to(root))] = expected
     for split, spec in metadata["datasets"].items():
-        path = root / spec["path"]
+        path = resolve_path(spec["path"], root)
         if not path.is_file() or sha256(path) != spec["sha256"]:
             raise ValueError(f"Train-only SVM recorded {split} data changed")
         if len(read_split(path)) != spec["rows"]:
@@ -195,7 +196,7 @@ def run_comparison(baseline, directory, requested, batch_size=32):
     if not assignments.equals(old_assignments):
         raise ValueError("Group assignment or row identities differ from original Experiment 2")
     masks = {g: assignments.group.to_numpy() == g for g in GROUPS}
-    train = read_split(ROOT / metadata["datasets"]["train"]["path"])
+    train = read_split(resolve_path(metadata["datasets"]["train"]["path"]))
     ensure_disjoint(train, frame, transform_for("SVM"))
     print(
         "Verified the same Test/groups and zero normalized/SVM-preprocessed Train overlaps.",
@@ -219,7 +220,9 @@ def run_comparison(baseline, directory, requested, batch_size=32):
             for m in METRICS
         ):
             raise ValueError("Original Experiment 2 group metrics were not reproduced")
-    if metadata["datasets"]["test"]["sha256"] != sha256(ROOT / manifest["dataset"]["raw_csv"]):
+    if metadata["datasets"]["test"]["sha256"] != sha256(
+        resolve_path(manifest["dataset"]["raw_csv"])
+    ):
         raise ValueError("The SVM and Experiment 2 refer to different raw Test sets")
     model, vectorizer, loaded_metadata = load_svm(str(directory))
     if loaded_metadata != metadata:
@@ -352,7 +355,7 @@ def run_comparison(baseline, directory, requested, batch_size=32):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, default=BASE / "results/run_01")
-    parser.add_argument("--svm-dir", type=Path, default=Path("artifacts/svm-probability"))
+    parser.add_argument("--svm-dir", type=Path, default=Path("data/artifacts/svm-probability"))
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument(
         "--output",
@@ -364,7 +367,7 @@ def main():
     args = parser.parse_args()
     run_comparison(
         (ROOT / args.baseline).resolve(),
-        (ROOT / args.svm_dir).resolve(),
+        resolve_path(args.svm_dir),
         args.output,
         args.batch_size,
     )
