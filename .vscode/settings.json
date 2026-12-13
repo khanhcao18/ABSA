@@ -1,0 +1,11 @@
+{
+  "files.exclude": {
+    "**/__pycache__": true,
+    ".venv": true,
+    ".cache": true,
+    ".pytest_cache": true,
+    ".ruff_cache": true,
+    ".gradio": true,
+    "experiments/exp01b_sota/cache": true
+  }
+}

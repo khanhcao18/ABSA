@@ -1,5 +1,11 @@
 # Bản đồ mã nguồn
 
+Lối vào chung hiện tại: `python -m absa --help`. Các lệnh train/evaluate chính vẫn
+ở `absa/cli/`; benchmark, smoke test và tiện ích local được giữ trong
+`archive/optional_tools.zip`. Các lệnh CLI cũ vẫn import/chạy được trực tiếp từ ZIP.
+Dùng `python -m absa restore-tools` để xem/sửa mã phụ chạy local. Lệnh này không khôi phục Colab.
+
+
 Chạy các lệnh bên dưới từ thư mục gốc dự án. `main.py` chỉ khởi động ứng dụng; các phần triển khai nằm trong package `absa` và các pipeline nghiên cứu.
 
 ```text
@@ -11,6 +17,7 @@ absa/
     analysis_tools.py      So sánh, xử lý CSV và xuất kết quả
     performance.py         Bảng và biểu đồ hiệu năng
     styles.css             Kiểu hiển thị
+    examples/reviews.csv   CSV mẫu cho giao diện
   core/
     inference.py           Registry, nạp mô hình và schema dự đoán chung
     preprocessing.py       Ba pipeline tiền xử lý tương thích mô hình
@@ -28,11 +35,10 @@ absa/
 training/                  Dữ liệu, vòng lặp huấn luyện neural và model factory
 transformer_absa/          Pipeline Transformer: train, resume, evaluate, audit
 experiment01/              Giao thức và metric dùng cho Experiment 1A
-colab/                     Notebook, tiện ích GPU, exporter và công cụ nhận kết quả
 artifacts/neural/          Bốn checkpoint neural dùng khi suy luận
 artifacts/svm*/            Bundle SVM và vectorizer
 requirements/             Các nhóm thư viện base, dev, training, transformers
-exports/                  Gói ZIP Colab được sinh
+archive/                  Công cụ local và bản sao Colab cũ được tách riêng
 docs/                     Hướng dẫn, bản đồ mã nguồn và MODEL_AUDIT.md
 tests/                     Kiểm tra hồi quy
 ```
@@ -49,9 +55,11 @@ tests/                     Kiểm tra hồi quy
 | Sửa tham số dòng lệnh | Tệp tương ứng trong `absa/cli/` |
 | Sửa vòng lặp huấn luyện neural | `training/engine.py` |
 | Sửa huấn luyện hoặc resume Transformer | `transformer_absa/engine.py` |
-| Sửa nội dung gói cloud | `colab/build_export.py` |
 
 ## Các lệnh thường dùng
+
+Có thể dùng lệnh ngắn như `python -m absa train-transformer --help`. Các lệnh dài dưới đây vẫn tương thích.
+
 
 ```bash
 .venv/bin/python main.py
@@ -73,7 +81,9 @@ Các lệnh Python trước đây ở thư mục gốc được chuyển vào `a
 
 Dữ liệu gốc ở `datasets/`, bundle SVM ở `artifacts/svm*/`, bốn checkpoint neural ở `artifacts/neural/`. Kết quả nghiên cứu ở `experiments/` và `evaluations/`.
 
-`exports/absa_colab.zip` được tạo từ mã nguồn bằng `colab/build_export.py`. Sửa mã nguồn rồi tạo lại gói; các tệp chạy ở gốc của gói cloud chỉ chuyển tiếp vào `absa/cli/` để notebook hiện tại tiếp tục hoạt động.
+CSV mẫu hiện nằm ở `absa/app/examples/reviews.csv`; thư mục `examples/` ở gốc đã được chuyển vào giao diện.
+
+`archive/optional_tools.zip` chỉ chứa các lệnh local. `archive/colab_legacy.zip` là bản sao độc lập của mã/notebook, kiểm thử Colab và gói cloud cũ; không được import hoặc khôi phục bởi luồng local. Kiểm thử khôi phục checkpoint Transformer được giữ trong `tests/test_transformer_absa.py`.
 
 Các nhóm thư viện ở `requirements/base.txt`, `requirements/dev.txt`, `requirements/training.txt` và `requirements/transformers.txt`. Tệp `requirements.txt` ở gốc chuyển tiếp đến nhóm base để lệnh cài đặt quen thuộc vẫn hoạt động.
 

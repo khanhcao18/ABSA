@@ -408,3 +408,16 @@ def test_drive_checkpoint_pair_interruption_resumes_exact_weights(
         for name, value in expected["model_state_dict"].items()
     )
     assert not (resumed / "previous_best.pt").exists()
+
+
+@pytest.mark.parametrize("best_metadata_new", [True, False])
+def test_resume_best_recovers_after_interrupted_checkpoint_publication(tmp_path, best_metadata_new):
+    import torch
+
+    torch.save(dict(epoch=2), tmp_path / "best.pt")
+    (tmp_path / "best.json").write_text(json.dumps(dict(epoch=2 if best_metadata_new else 1)))
+    torch.save(dict(epoch=1), tmp_path / "previous_best.pt")
+    (tmp_path / "previous_best.json").write_text(json.dumps(dict(epoch=1)))
+    checkpoint, metadata, saved = engine.resume_best_files(tmp_path, 1)
+    assert checkpoint == tmp_path / "previous_best.pt" and saved["epoch"] == 1
+    assert json.loads(metadata.read_text())["epoch"] == 1

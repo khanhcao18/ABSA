@@ -1,0 +1,25 @@
+{
+  "local_cli_members": {
+    "absa/cli/audit_transformer_data.py": "b6d35a21296a94e9cedf76c475905951562f7413e0c01269292050e68d1e0a20",
+    "absa/cli/benchmark_absa_efficiency.py": "ae2c72535f8f4837cf10e807d471457d9b6be85f5c5caf357a09756b33dbd361",
+    "absa/cli/benchmark_training.py": "84dec005d1522d3cf1ef548bed39e469dd8b87ed126ee9fbc0dcb75f7d0868a3",
+    "absa/cli/evaluate_svm_probability.py": "47a938ce59a3137c6619be5767e5a24cff6a968a7408fb497cd4fc7271caa291",
+    "absa/cli/evaluate_zero_shot.py": "f0debe0499143b5225dedb5827ce49434628dcbf0af1697a62157fef42eaec09",
+    "absa/cli/generate_exp01b_report.py": "b79297695570a0f26873b75606c518086d57f9917803a829c1481155a98930f2",
+    "absa/cli/plot_training.py": "efeac682e2dabb6ef83f925bd7e9dccc767baedef9c04b5b464ef3bd261a4c67",
+    "absa/cli/prepare_experiment_data.py": "aeab03fe81c8209d6ed6ef093459fe856232a00d5ab586b93f6e8f8935d45913",
+    "absa/cli/setup_transformers.py": "cd9bbed171328f1631d74a6b19bcf74cc3fb964cc486c9555631df5f174ea4b6",
+    "absa/cli/smoke_test.py": "31e4ef4259a5c1bd32a4f4eab119c6d7f79fdcc5fef9c177f4567d904edb4ec3",
+    "absa/cli/smoke_train.py": "653f3f78469ea58df1786def39713dc2573972f9105bda57b76a65de617226e7",
+    "absa/cli/verify_transformer_smoke.py": "730ce03bdd84bb4f06b26675421d30d8aa2ed91ab104a1d1cf083e98e5d7e9e8"
+  },
+  "colab_legacy_sha256": "cea337fcebfe0f12aaba020bcb1d17a127de71af98220eaa5ba1ce5e70871bd4",
+  "example_csv_sha256": "60bc4b52f3822ab69673bbd68b54f65c779a2265483c26118fd3eb955708660d",
+  "example_old_path": "examples/reviews.csv",
+  "example_new_path": "absa/app/examples/reviews.csv",
+  "local_resume_test_preserved": true,
+  "local_tests_passed": 163,
+  "protected_model_data_experiment_files_unchanged": 816,
+  "app_reads_moved_sample_csv": true,
+  "restore_tools_does_not_restore_colab": true
+}
