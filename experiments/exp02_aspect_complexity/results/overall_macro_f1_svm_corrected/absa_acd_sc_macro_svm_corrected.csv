@@ -1,0 +1,8 @@
+﻿model_id,model,samples,acd_per_aspect_macro_f1_pct,sc_end_to_end_macro_f1_pct
+svm,SVM,2217,79.586,62.3313
+lstm_raw,LSTM Raw,2217,73.4308,60.9553
+lstm_attention,LSTM + Attention,2217,74.5815,63.7532
+joint_model_share,Joint Share,2217,81.9518,64.3331
+joint_model_w_o_share,Joint w/o Share,2217,84.1513,66.7994
+phobert,PhoBERT,2217,67.7849,66.499
+bamibert,BamiBERT,2217,71.052,68.5073

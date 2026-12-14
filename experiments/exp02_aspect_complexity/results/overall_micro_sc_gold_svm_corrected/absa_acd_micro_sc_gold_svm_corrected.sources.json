@@ -1,0 +1,116 @@
+{
+  "source_run": "experiments/exp02_aspect_complexity/results/svm_train_only_01",
+  "samples": 2217,
+  "display_name_svm": "SVM",
+  "source_file_hashes": {
+    "source_manifest.json": "76e283fa9c13b1ef3f213fe4f3fffa618192594b4924161cfd12ab7e46c552e2",
+    "validation.json": "d801fcf86e628efbdc3598356cd61056d7fc5fec5fd2d05c46ff04bb23cc1d63",
+    "overall_metrics.csv": "309af5937df21dd7a8667617fce728d417fe31a9b31f25bf3ea15a5ccb0406a1"
+  },
+  "metrics": {
+    "acd": "Pooled micro F1 over all review/aspect presence decisions",
+    "sc": "Macro F1 on GOLD-present aspects using raw unmasked sentiment decisions; fixed labels Positive=0, Negative=1, Neutral=2; zero_division=0",
+    "scale": "Percent 0..100; two decimal places with a decimal comma on the figure",
+    "implementation": "absa.experiment01.metrics.measure"
+  },
+  "changed_model": "Only SVM uses the corrected existing Train-only bundle; six other predictions/checkpoints unchanged",
+  "retrained": false,
+  "thresholds_tuned": false,
+  "models": [
+    {
+      "model_id": "svm",
+      "predictions": "experiments/exp02_aspect_complexity/results/svm_train_only_01/svm_train_only_predictions.npz",
+      "predictions_sha256": "f9d872d61426624d49354d3da8576ce0097adffbea61e5470c015cf1b3e49d4c",
+      "checkpoint_artifacts": [
+        {
+          "path": "artifacts/svm-probability/ML_Model",
+          "sha256": "a4c1cdb5fed4ce45cdbb65966fd7e4bf4b1f510b2b182ad6877b96e201763ffb"
+        },
+        {
+          "path": "artifacts/svm-probability/vectorizer_for_ML",
+          "sha256": "e6344475105fd69c381dd53523b9f385b69c242fc6ef237223d1a3086f61f7c3"
+        }
+      ],
+      "decision_rule": "Saved SVC.predict; no threshold tuning or probability argmax"
+    },
+    {
+      "model_id": "lstm_raw",
+      "predictions": "experiments/evaluations/legacy_check_01/lstm_raw_predictions.npz",
+      "predictions_sha256": "c8aaecc51a82e667f6c7c09858bbadbeebdce096df38bdb663a85260aea54e52",
+      "checkpoint_artifacts": [
+        {
+          "path": "artifacts/neural/CAE_checkpoint50.pth",
+          "sha256": "54600dbbc49da088b0abdcaf7070acad175b833e083221fd3bf0aa8188fbd695"
+        }
+      ],
+      "decision_rule": 0.4
+    },
+    {
+      "model_id": "lstm_attention",
+      "predictions": "experiments/evaluations/legacy_check_01/lstm_attention_predictions.npz",
+      "predictions_sha256": "0a7b87bc9bc3de4057340f625cc1384fbf01b474ff6aa37123e18b815428cc13",
+      "checkpoint_artifacts": [
+        {
+          "path": "artifacts/neural/ATAE_checkpoint20.pth",
+          "sha256": "175ccc5b5f8a6e627f79e519d973e3f90e3f915f7e7bcb6aaec073de27470709"
+        }
+      ],
+      "decision_rule": 0.25
+    },
+    {
+      "model_id": "joint_model_share",
+      "predictions": "experiments/evaluations/legacy_check_01/joint_model_share_predictions.npz",
+      "predictions_sha256": "4978f97cc8ef3d1628f75a5faf45c0a139462a3dbd40ca1a27904c5be6f1487a",
+      "checkpoint_artifacts": [
+        {
+          "path": "artifacts/neural/CAE_checkpoint41.pth",
+          "sha256": "445e7557d9e2ae70363f2aa4f886c9fafae3f949d64c83355383def7b82b799e"
+        }
+      ],
+      "decision_rule": 0.4
+    },
+    {
+      "model_id": "joint_model_w_o_share",
+      "predictions": "experiments/evaluations/legacy_check_01/joint_model_w_o_share_predictions.npz",
+      "predictions_sha256": "f6c57552c7bfa1fb57784f42d7e5dd1d90d9f05440bc0b76c1cc6a7e93252ee4",
+      "checkpoint_artifacts": [
+        {
+          "path": "artifacts/neural/CAE_woshare_checkpoint20.pth",
+          "sha256": "65c3cbc87e339beab966e0dd864fc6d846e593eb119771244cc6a8f6e7e44363"
+        }
+      ],
+      "decision_rule": 0.25
+    },
+    {
+      "model_id": "phobert",
+      "predictions": "experiments/evaluations/comparison_phobert_local_lr2e5_v1_test/predictions.npz",
+      "predictions_sha256": "8708d544d3d9f463ba1f94ff502cca2b6a0a44cd1191418b3b4183de91c6a85f",
+      "checkpoint_artifacts": [
+        {
+          "path": "experiments/exp01b_sota/runs/phobert_local_lr2e5_v1/best.pt",
+          "sha256": "c05114834dff80003cec99cded0f272ecb1ffa9a25db2cc56cb69627f8b6309c"
+        }
+      ],
+      "decision_rule": 0.4258776867389679
+    },
+    {
+      "model_id": "bamibert",
+      "predictions": "experiments/exp01b_sota/metrics/bamibert_local_lr2e5_v1_test/predictions.npz",
+      "predictions_sha256": "8b465f40118a1c479a49fd3d58a347ec3970ddd20f4d421f07a7ba08f92ed561",
+      "checkpoint_artifacts": [
+        {
+          "path": "experiments/exp01b_sota/runs/bamibert_local_lr2e5_v1/best.pt",
+          "sha256": "78c157c01cceb821a8209781043769527c87f7abd8e917f838544aae176ad4ac"
+        }
+      ],
+      "decision_rule": 0.5
+    }
+  ],
+  "caveats": [
+    "The new SVM was fitted on all 7,786 official Train reviews; PhoBERT/BAmBERT use a derived Train/Dev split. The training allocations are different, so this is not a fully controlled retraining benchmark.",
+    "Training membership of preserved original neural checkpoints remains unverified. Replacing SVM does not establish independent holdout provenance for those models.",
+    "The original/new SVM variants also differ in probability calibration configuration. Their score difference cannot isolate the causal effect of Train/Test leakage alone.",
+    "Aspect-complexity groups differ in sentiment and aspect support; signed changes are descriptive, without a causal or statistical significance claim. The common Test has been reused for evaluation; no tuning was performed here."
+  ],
+  "inputs_verified_before_and_after": 89
+}
