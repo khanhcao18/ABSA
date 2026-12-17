@@ -1,0 +1,455 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,tabularx,graphicx,enumitem,caption,float}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{pdftitle={Vietnamese Aspect-Based Sentiment Analysis of Smartphone Reviews},pdfauthor={Cao Van Khanh; Phi Hoang Linh; Nguyen Viet Long; Nguyen Anh Khoa; Nguyen Minh Tuan}}
+\setlist[itemize]{noitemsep,topsep=4pt}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{assets/}}
+\newcounter{diagram}
+\newcommand{\diagcaption}[1]{\refstepcounter{diagram}\par\smallskip{\small\textbf{Diagram \thediagram:} #1\par}}
+\newcommand{\acd}{ACD micro-F1}
+\newcommand{\scf}{SC Gold macro-F1}
+\newcommand{\pairf}{pair micro-F1}
+\newcommand{\negv}[1]{\ensuremath{-#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Vietnamese Aspect-Based Sentiment Analysis of Smartphone Reviews\par}
+\vspace{8pt}
+Introduction to Artificial Intelligence --- Main Project\\
+Hanoi University of Science and Technology\\[12pt]
+December 2026
+\end{center}
+\begin{center}\small
+\begin{tabular}{ll}\toprule Member & Student ID\\\midrule
+Cao Van Khanh & 202516572\\
+Phi Hoang Linh & 202516589\\
+Nguyen Viet Long & 202516590\\
+Nguyen Anh Khoa & 202516579\\
+Nguyen Minh Tuan & 202516631\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{abstract}
+Aspect-based sentiment analysis (ABSA) identifies the product aspects discussed in a review and the sentiment expressed toward each aspect. This project evaluates a support vector machine (SVM), four LSTM-based models and two fine-tuned transformer encoders on UIT-ViSFD \cite{phan2021}. All seven systems are scored on the same 2,217 test reviews using detection, sentiment and aspect--polarity pair metrics. BamiBERT achieves the highest \pairf{} (75.84\%) and \scf{} (80.77\%), while Joint (not shared) leads aspect detection with 86.96\% micro-F1. Every system performs better on multiple aspects with the same polarity than on mixed-polarity reviews. Rare aspects remain difficult for the transformer models. Training records for the four recurrent checkpoints are incomplete, which limits architectural comparisons. All comparisons use saved decisions and the same test samples. The transformer thresholds are selected on development data; the recurrent models retain their saved thresholds, and the SVM uses its saved classification rule.
+\end{abstract}
+\section{Introduction}
+A single product review often praises one thing and criticises another. A sentence meaning ``the battery lasts well but night photos are blurry'' is neither positive nor negative as a whole: it is positive about the battery and negative about the camera. ABSA addresses this by producing a set of (aspect, polarity) pairs for each review \cite{pontiki2014}, here \{(Battery, Positive), (Camera, Negative)\}. The task splits into two parts:
+\begin{itemize}
+\item \textbf{Aspect category detection (ACD):} decide which of a fixed list of aspects the review mentions.
+\item \textbf{Sentiment classification (SC):} for each mentioned aspect, choose Positive, Negative or Neutral.
+\end{itemize}
+This project evaluates five baseline model configurations and two fine-tuned transformer encoders on UIT-ViSFD. The study makes the following contributions.
+\begin{enumerate}[itemsep=3pt]
+\item Two pretrained transformer encoders, PhoBERT \cite{nguyen2020} and BamiBERT \cite{nguyen2026}, are fine-tuned and added to the comparison.
+\item The SVM baseline uses a bag-of-words vocabulary and RBF-kernel SVM classifiers fitted on the official Train split. Its preprocessing, model settings and prediction rule are recorded for reproducibility.
+\item All systems are scored on one de-duplicated test set with explicitly defined metrics, including an end-to-end pair score and bootstrap intervals.
+\item Results are broken down by how complex a review is: one aspect, several aspects with one polarity, or several aspects with mixed polarities.
+\end{enumerate}
+\section{Related Work}
+\paragraph{Dataset.} UIT-ViSFD was introduced by Phan et al.\ \cite{phan2021} with 11,122 annotated smartphone comments, together with a BiLSTM baseline using fastText embeddings. Their scores are computed differently from ours and are therefore not placed in our tables.
+\paragraph{Classical and recurrent models.} SVMs separate classes with a maximum-margin boundary and handle non-linear data through kernels \cite{cortes1995}. LSTMs \cite{hochreiter1997} and their bidirectional form \cite{graves2005} read a sentence as a sequence and keep a gated memory of preceding words.
+\paragraph{Attention for aspects.} Attention lets a model weight words instead of treating them equally \cite{yang2016}. ATAE-LSTM \cite{wang2016} makes both the input and the attention depend on an aspect embedding. Li et al.\ \cite{li2020} detect categories and classify sentiment jointly, with one sentiment layer shared by all categories.
+\paragraph{Pretrained encoders.} The transformer \cite{vaswani2017} and BERT \cite{devlin2019} made it standard to pretrain an encoder on large unlabelled text and fine-tune it on a small labelled set. PhoBERT \cite{nguyen2020} applies the RoBERTa recipe \cite{liu2019} to Vietnamese and expects word-segmented input, typically produced by VnCoreNLP \cite{vu2018}. BamiBERT \cite{nguyen2026} works directly on raw text and supports sequences of up to 2,048 tokens. Our experiments cap both encoders at 128 tokens to use a common input budget and keep local training feasible; they do not evaluate BamiBERT's longer-context capability.
+\section{Task and Dataset}
+\subsection{Formal definition}
+Let $\mathcal A=\{a_1,\ldots,a_{10}\}$ be the aspects Battery, Camera, Design, Features, General, Performance, Price, Screen, Ser\&Acc (service and accessories) and Storage. For a review $x$, a system outputs
+\[
+\widehat Y(x)=\{(a,\widehat s_a):a\text{ is detected in }x\},\qquad \widehat s_a\in\{\text{Positive, Negative, Neutral}\}.
+\]
+An aspect that is not mentioned is \emph{absent}. Absent is different from Neutral: Neutral means the aspect is discussed without a clear positive or negative opinion. The corpus also has an Others tag, which carries no polarity and is ignored here.
+\subsection{Data splits and evaluation subset}
+The corpus is published with 7,786 training, 1,112 development and 2,224 test reviews. The development file was not available to us. For the transformer models we therefore held out a development set from Train (6,813 training and 973 development reviews, seed 42), keeping duplicate texts on the same side.
+
+Some texts appear in both Train and Test once each model's preprocessing is applied. We removed the 7 affected Test reviews, leaving \textbf{2,217 test reviews} with 6,695 gold aspect--polarity pairs. All results in this report use this set.
+\subsection{Label statistics}
+Table~\ref{tab:labels} summarises aspect--polarity counts recounted directly from the raw CSV files, before removing the seven overlapping Test reviews. The distribution matters for learning and evaluation: common aspects supply many more training examples than rare ones, while the balance of sentiment labels also changes by aspect.
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}\toprule
+&\multicolumn{4}{c}{Train (7,786 reviews)}&\multicolumn{4}{c}{Test (2,224 reviews)}\\\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Aspect&Pos&Neu&Neg&All&Pos&Neu&Neg&All\\\midrule
+Battery&2,027&349&1,228&3,604&554&92&368&1,014\\
+Camera&1,231&288&627&2,146&346&71&171&588\\
+Design&999&77&302&1,378&274&28&96&398\\
+Features&785&198&1,659&2,642&200&52&459&711\\
+General&3,627&290&949&4,866&1,004&83&294&1,381\\
+Performance&2,253&391&1,496&4,140&602&116&454&1,172\\
+Price&609&1,136&316&2,061&162&328&79&569\\
+Screen&514&56&379&949&136&17&116&269\\
+Ser\&Acc&1,401&107&487&1,995&399&27&167&593\\
+Storage&59&11&21&91&18&3&6&27\\\midrule
+Total&13,505&2,903&7,464&23,872&3,695&817&2,210&6,722\\\bottomrule
+\end{tabular}
+\caption{Aspect--polarity pairs in the published Train and Test files, before the seven Test exclusions.}\label{tab:labels}
+\end{table}
+Three properties of the data shape the results. First, the labels are imbalanced across aspects: General has 4,866 training pairs while Storage has only 91. Second, polarity depends on the aspect: Price is mostly Neutral, whereas Features is mostly Negative and General mostly Positive. Third, Neutral is the smallest class overall (2,903 of 23,872 training pairs).
+\clearpage
+\section{Theoretical Background and Model Architectures}
+All systems return, for every aspect, a detection decision and a polarity. A polarity is kept in the final output only if the aspect is detected. This section explains the learning principles behind the models and connects them to the implementations evaluated in this project. Diagrams illustrate the theory; the measured results are presented separately in Sections~\ref{sec:results} and~\ref{sec:complexity}.
+\subsection{Support vector machines}
+\subsubsection{Text representation and the maximum-margin principle}
+An SVM operates on numerical feature vectors rather than raw sentences. Our pipeline lower-cases reviews, removes punctuation, digits and emoji, segments Vietnamese text with PyVi, and constructs word counts over a vocabulary of at most 10,000 words. A review becomes a sparse vector $x\in\mathbb R^d$, where $x_j$ counts occurrences of vocabulary item $j$. This representation preserves lexical evidence such as product names and sentiment words, but discards word order. Reviews containing the same words in different orders can therefore have the same vector.
+
+For binary labels $y_i\in\{-1,+1\}$, a linear classifier uses $f(x)=w^\top x+b$ and predicts the sign of this score. Many separating hyperplanes may fit a linearly separable training set. The SVM selects the one with the widest margin, the distance between the two supporting planes $w^\top x+b=+1$ and $w^\top x+b=-1$. Under this normalisation, the margin width is $2/\lVert w\rVert$. Maximising the margin is therefore equivalent to minimising $\lVert w\rVert^2/2$ subject to correct separation \cite{cortes1995}.
+\begin{center}
+\includegraphics[width=.42\textwidth]{svm_margin.png}
+\diagcaption{The separating hyperplane and its two margin boundaries. The nearest training points constrain the maximum-margin solution; they are the support vectors.}
+\end{center}
+\subsubsection{Soft margins and regularisation}
+Text data is rarely perfectly separable. Slack variables $\xi_i$ allow a training point to enter the margin or be misclassified. The soft-margin objective is
+\begin{equation}\label{eq:svm}
+\min_{w,b,\xi}\ \frac12\lVert w\rVert^2+C\sum_i\xi_i
+\quad\text{subject to}\quad y_i\bigl(w^\top\phi(x_i)+b\bigr)\geq1-\xi_i,\quad\xi_i\geq0.
+\end{equation}
+The constant $C$ controls the trade-off between a wider margin and the penalty for violations. A larger $C$ penalises training violations more strongly; it does not guarantee better performance on unseen reviews. Equivalently, the violation term can be written with hinge loss, $\max(0,1-y_if(x_i))$. Support vectors are the training examples with non-zero coefficients in the dual solution and determine the prediction function.
+\newpage
+\subsubsection{The kernel trick}
+A linear boundary may be too restrictive in the original feature space. A kernel replaces dot products with $K(x_i,x_j)=\phi(x_i)^\top\phi(x_j)$, allowing the classifier to work implicitly in a transformed space. The optimisation can be expressed as
+\[
+\max_{\alpha}\ \sum_i\alpha_i-\frac12\sum_{i,j}\alpha_i\alpha_jy_iy_jK(x_i,x_j),
+\qquad 0\leq\alpha_i\leq C,\quad \sum_i\alpha_iy_i=0.
+\]
+Prediction then uses $f(x)=\sum_i\alpha_i y_i K(x_i,x)+b$. The transformation need not be constructed explicitly. A two-dimensional illustration can show the idea, but the feature space used by an RBF kernel is not generally three-dimensional.
+\begin{center}
+\includegraphics[width=.90\textwidth]{svm_kernel.png}
+\diagcaption{A conceptual kernel mapping: two classes that overlap under a linear boundary in two dimensions can become separable after a suitable transformation. This is an illustration, not a projection of UIT-ViSFD reviews.}
+\end{center}
+Our SVM uses the radial basis function
+\[
+K(x,x')=\exp\bigl(-\gamma\lVert x-x'\rVert^2\bigr),\qquad C=10,\quad\gamma=0.01.
+\]
+The parameter $\gamma$ controls how quickly similarity decreases with distance. A large value creates a more local similarity measure; a smaller value allows an example to influence a broader region. Both $C$ and $\gamma$ affect model flexibility, so a score difference cannot be explained by the model family alone.
+\subsubsection{From binary classification to ABSA}
+Aspect detection is a multi-label problem: one review may mention several categories. We therefore use ten independent binary SVM classifiers, one per aspect. Sentiment prediction uses ten additional classifiers, each responsible for the polarity of one aspect. A multi-class SVC can internally combine pairwise binary classifiers; this is different from assigning ten aspect categories to one mutually exclusive class.
+
+The sentiment classifiers include an additional absent class. As a result, the detector can mark an aspect present while its sentiment classifier answers absent. Such an unresolved polarity does not form a correct aspect--sentiment pair and is counted as an error. This distinction helps explain why good detection alone need not produce a good end-to-end result.
+
+Bag-of-words SVMs can be effective when frequent words provide reliable category or sentiment cues. Their main representational limitation is that counts do not directly encode which opinion word modifies which aspect. A sentence praising the battery and criticising the screen requires a more specific assignment than recognising an overall positive or negative vocabulary.
+\newpage
+\subsection{Long short-term memory networks}
+\subsubsection{Sequence modelling and gated memory}
+A recurrent network reads token embeddings $x_1,\ldots,x_T$ in order and updates a hidden state at every position. Its shared transition parameters allow it to process sequences of different lengths. In a basic RNN, gradients pass repeatedly through the same transition, which can make long-range dependencies difficult to learn. LSTM introduces a cell state $c_t$ and gates that regulate how information is retained and updated \cite{hochreiter1997}.
+
+At position $t$, the forget gate $f_t$, input gate $i_t$ and output gate $o_t$ are sigmoid vectors. Their entries lie between zero and one and act as learned multipliers, not discrete decisions. The candidate state $\widetilde c_t$ proposes new content. The standard update is
+\begin{equation}\label{eq:lstm}
+\begin{aligned}
+f_t&=\sigma(W_f[h_{t-1};x_t]+b_f),&
+i_t&=\sigma(W_i[h_{t-1};x_t]+b_i),\\
+o_t&=\sigma(W_o[h_{t-1};x_t]+b_o),&
+\widetilde c_t&=\tanh(W_c[h_{t-1};x_t]+b_c),\\
+c_t&=f_t\odot c_{t-1}+i_t\odot\widetilde c_t,&
+h_t&=o_t\odot\tanh(c_t).
+\end{aligned}
+\end{equation}
+Here $[\,;\,]$ denotes concatenation and $\odot$ elementwise multiplication. The additive cell update provides a path along which information can persist. It helps with long-range learning but does not guarantee that every relevant dependency will be learned.
+\begin{center}
+\includegraphics[width=.83\textwidth]{lstm_forget.png}\par\smallskip
+\includegraphics[width=.83\textwidth]{lstm_update.png}
+\diagcaption{LSTM gating: the forget gate controls retained cell content (top); the state update combines retained information and new content (bottom). Gate illustrations by Christopher Olah, \emph{Understanding LSTM Networks} (2015): \url{https://colah.github.io/posts/2015-08-Understanding-LSTMs/}.}
+\end{center}
+\subsubsection{Bidirectional encoding and the evaluated baseline}
+A bidirectional LSTM processes the sequence in both directions and concatenates the two states, $h_t=[\overrightarrow h_t;\overleftarrow h_t]$ \cite{graves2005}. This gives each token access to preceding and following context. In a product review, the relevant sentiment expression may occur before or after the product aspect.
+
+The evaluated baseline uses 150-dimensional embeddings and one bidirectional layer with 75 units per direction. It averages hidden states over all 128 positions, including padding, and passes the result to ten detection networks and ten polarity networks. Mean pooling produces one review vector, but gives all positions equal weight and may dilute a short aspect mention. Its treatment of padding is retained when evaluating the saved checkpoint.
+\newpage
+\subsection{Attention and LSTM with attention}
+\subsubsection{Weighted aggregation}
+Mean pooling assumes that every position contributes equally to the review representation. Attention instead computes a relevance score $e_t$, normalises the scores, and forms a weighted sum:
+\[
+\alpha_t=\frac{\exp(e_t)}{\sum_j\exp(e_j)},\qquad r=\sum_t\alpha_t h_t.
+\]
+The weights are non-negative and sum to one. They are learned jointly with the prediction objective rather than assigned by a hand-written sentiment dictionary. Additive attention uses a small neural network to score states; dot-product and bilinear attention compare a query with a key. These mechanisms offer different ways to make aggregation depend on a task or an aspect \cite{yang2016,wang2016}.
+
+For the evaluated LSTM with attention, the query $q$ is a single learned parameter shared across reviews and aspects. Its bilinear score can be written as
+\begin{equation}\label{eq:attention}
+ e_t=(W_q q)^\top W(W_kh_t),\qquad
+ \alpha_t=\operatorname{softmax}_t(e_t),\qquad r=\sum_t\alpha_t h_t.
+\end{equation}
+The model has 300-dimensional embeddings and a unidirectional LSTM with 128 hidden units. The same vector $r$ feeds all detection and polarity heads. The class is named \texttt{ATAE\_LSTM} in the code, but no aspect embedding is concatenated to the input and its attention query is not aspect-specific. It should therefore be understood as an attention-pooled LSTM, rather than the ATAE-LSTM architecture of Wang et al.\ \cite{wang2016}.
+\subsubsection{A fixed query versus self-attention}
+A fixed learned query asks which positions are useful for the task in general. An aspect-specific query asks which positions are useful for one category. Self-attention uses a query derived from each input position and relates that token to other tokens in the sequence. These are distinct operations even though each produces normalised weights and a weighted sum.
+\begin{center}
+\includegraphics[width=.54\textwidth]{self_attention.png}
+\diagcaption{Query, key and value roles in self-attention. The query for one token is compared with the keys; the resulting weights combine the values. The evaluated LSTM attention uses one learned query, whereas transformer encoders compute token-dependent queries.}
+\end{center}
+In a review meaning ``the battery lasts long, but the screen is dim'', one shared attention vector must carry evidence for both Battery and Screen. An aspect-conditioned representation can assign different weights to the two clauses. This provides a motivation for the joint attention models; it does not by itself establish their empirical superiority. Attention weights also should not be treated as a complete causal explanation of a prediction.
+\newpage
+\subsection{Joint models with aspect-specific attention}
+\subsubsection{Two tasks and two representation levels}
+A joint ABSA model predicts categories and their polarities from related representations. The architecture considered here follows the idea of Li et al.\ \cite{li2020}: it applies aspect attention and sentiment attention to both the embedding sequence $X$ and the contextual BiLSTM sequence $H$. The embedding level retains direct lexical evidence, while the recurrent level supplies contextual information.
+
+For either sequence, write $z_t$ for the representation at position $t$. Each aspect $a$ has its own attention parameters:
+\begin{equation}\label{eq:aspectattn}
+ e_{a,t}=v_a^\top\tanh(W_az_t+b_a),\qquad
+ \alpha_{a,t}=\operatorname{softmax}_t(e_{a,t}),\qquad
+ c_a=\sum_t\alpha_{a,t}z_t.
+\end{equation}
+Unlike one review-wide attention vector, $c_a$ can differ between Battery and Camera in the same review. The implementation masks padded positions when computing these category-attention weights. The concatenated vectors $[c_a^X;c_a^H]$ feed a small aspect-specific multilayer perceptron. A sigmoid output estimates whether category $a$ is present, and its saved threshold produces the detection decision.
+\subsubsection{Sentiment attention}
+Detecting an aspect and judging its sentiment may require different evidence. A product term may identify the category, while an adjective, negation or comparison supplies its polarity. The aspect representation is therefore used as a query for a second weighted aggregation:
+\begin{equation}\label{eq:sentattn}
+ \beta_{a,t}=\operatorname{softmax}_t(c_a^\top z_t),\qquad
+ u_a=\sum_t\beta_{a,t}z_t.
+\end{equation}
+This produces $u_a^X$ and $u_a^H$. Their concatenation is the input to a three-class sentiment head. The dot-product query introduces no additional aspect-specific scoring matrix at this step. In the evaluated implementation, the second softmax is applied to the full padded sequence; evaluation keeps this saved behaviour rather than changing its masking rule.
+\subsubsection{Shared and separate sentiment heads}
+In Joint (shared), one sentiment MLP serves all ten aspects. In Joint (not shared), each aspect has its own MLP. Sharing can transfer common polarity patterns between categories and reduce the number of independent output parameters. Separate heads can model category-dependent uses of sentiment words, but each head relies on examples for its own category. The choice creates a trade-off between statistical sharing and specialisation.
+
+These models do not force the same polarity for every detected aspect. Even a shared head receives different aspect-conditioned vectors, so it can classify Battery as Positive and Screen as Negative in one review. Sharing the classifier parameters is different from sharing its input representation.
+
+The saved configurations also differ in dropout (0.5 for shared and 0.2 for not shared) and detection threshold (0.40 and 0.25). Their measured difference therefore cannot isolate parameter sharing as its only cause. A controlled sharing ablation would require matching the data, initialisation, dropout, optimisation and decision-selection procedure.
+\newpage
+\subsection{Transformer encoders and transfer learning}
+\subsubsection{Contextual representations through self-attention}
+A transformer encoder replaces sequential recurrent updates with layers that relate all input positions through self-attention \cite{vaswani2017}. Given a representation matrix $H$, each attention head forms $Q=HW_Q$, $K=HW_K$ and $V=HW_V$, then computes
+\[
+\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V.
+\]
+The matrix $M$ masks positions that should not contribute, such as padding, and the scaling factor controls the magnitude of the dot products. Multiple heads use separate projections and their outputs are combined. Each encoder layer also contains a positionwise feed-forward network, residual connections and layer normalisation. Position embeddings retain sequence-order information.
+
+Unlike the single query of the attention-pooled LSTM, each token supplies its own query, key and value. Successive layers can combine local lexical cues and broader context. This allows, for example, an aspect token and a sentiment expression to influence each other's representations even when they are separated in a sentence. It remains the downstream objective's job to turn those contextual features into correct aspect--polarity assignments.
+\subsubsection{Pretraining and fine-tuning}
+BERT learns reusable language representations from unlabelled text before a task-specific supervised stage \cite{devlin2019}. In masked language modelling, selected input tokens are hidden or corrupted and the model predicts their identities using the surrounding context. RoBERTa changes the pretraining recipe, including data and masking choices, while retaining a bidirectional encoder architecture \cite{liu2019}.
+
+Fine-tuning starts from these pretrained weights and updates them for labelled ABSA data. The encoder supplies language knowledge that would be difficult to learn from a few thousand reviews alone. However, pretraining does not already define this project's ten aspect categories or guarantee strong performance on a rare category. Task heads and the encoder must learn the required decision boundaries from the supervised examples.
+
+Fine-tuning is also different from knowledge distillation. Distillation trains a student using a teacher's outputs or internal representations. The PhoBERT-base-v2 and BamiBERT checkpoints used here are pretrained base-sized encoders, not distilled student models. Our experiment performs full fine-tuning: the saved configurations report all model parameters as trainable. It does not freeze the encoder or use a low-rank adapter.
+\subsubsection{Optimisation and generalisation}
+Neural weights are learned by back-propagating the training loss. Adam maintains running estimates of first and second gradient moments to adapt update scales \cite{kingma2015}. AdamW decouples weight decay from the adaptive gradient update \cite{loshchilov2019}; it is the optimiser used for our transformer runs. Dropout, weight decay and development-based model selection can limit overfitting, but none substitutes for an independent Test evaluation.
+\newpage
+\subsubsection{PhoBERT and BamiBERT in this project}
+PhoBERT-base-v2 uses a RoBERTa-style architecture and a vocabulary of 64,001 tokens. Its Vietnamese input is word-segmented with VnCoreNLP \cite{nguyen2020,vu2018}. BamiBERT uses a vocabulary of 20,481 tokens and accepts Unicode-normalised raw Vietnamese text without external word segmentation \cite{nguyen2026}. Both saved encoders have 12 layers, 12 attention heads per layer, a hidden size of 768 and a feed-forward size of 3,072.
+
+The ABSA implementations contain 134,438,440 parameters for PhoBERT and 102,391,336 for BamiBERT, including their task heads. Much of their size difference comes from the token-embedding matrices: their parameter counts scale as vocabulary size times hidden size. A smaller vocabulary does not imply that an encoder was distilled or that it has fewer transformer layers.
+
+BamiBERT supports up to 2,048 input tokens, whereas PhoBERT-base-v2 supports 256. The present runs nevertheless use a common maximum of 128 tokens for local resource constraints and comparable input budgets. Consequently, this report assesses their 128-token configurations rather than testing the benefit of BamiBERT's full context window.
+\subsubsection{Common ABSA prediction heads}
+Both encoders use the same head design. For token states $h_t$ and attention mask $m_t$, the pooled review vector is
+\begin{equation}\label{eq:pool}
+ z=\frac{\sum_t m_t h_t}{\sum_t m_t}.
+\end{equation}
+Only non-padding positions contribute; special tokens remain included. Dropout with rate 0.1 is applied to $z$. One linear layer produces ten aspect logits, and another produces 30 logits reshaped into ten three-class sentiment predictions. Sigmoid probabilities and one global saved threshold determine category presence; a softmax over the three classes selects each aspect's polarity.
+
+For a batch of $B$ reviews and $A=10$ aspects, let $y_{b,a}$ indicate gold category presence and $s_{b,a}$ be the gold polarity where present. The training objective is
+\begin{equation}\label{eq:loss}
+\begin{aligned}
+\mathcal L&=\mathcal L_{\rm ACD}+\mathcal L_{\rm SC},\\
+\mathcal L_{\rm ACD}&=\frac1{BA}\sum_{b,a}\operatorname{BCE}(\widehat y_{b,a},y_{b,a}),\\
+\mathcal L_{\rm SC}&=\frac1{|\mathcal G|}\sum_{(b,a)\in\mathcal G}\operatorname{CE}(\widehat p_{b,a},s_{b,a}),
+\end{aligned}
+\end{equation}
+where $\mathcal G$ contains valid gold aspect positions. Sentiment loss ignores absent aspects; an all-absent batch contributes zero sentiment loss. At inference time gold labels are unavailable, so the model emits only the pairs whose aspects pass the detector. This explains the difference between \scf{}, which evaluates polarity on gold aspects, and \pairf{}, which requires both detection and polarity to be correct.
+
+The shared head design makes the two encoder runs easier to interpret, but a single pooled vector remains a potential bottleneck for reviews with conflicting sentiments. Aspect-conditioned pooling is a possible extension; it is not part of the reported checkpoints.
+\clearpage
+\section{Experimental Setup}
+\subsection{Training and evaluation settings}
+Table~\ref{tab:settings} summarises the training data, checkpoints, decision rules and preprocessing used for each system. These settings are held fixed during Test evaluation. The systems were not all trained under the same conditions, which limits how directly their differences can be attributed to architecture.
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}Yp{3.1cm}p{2.65cm}@{}}\toprule
+System&Training data / checkpoint&Threshold&Preprocessing\\\midrule
+SVM&Official Train: 7,786 reviews&None (SVC decision)&PyVi, no digits\\
+LSTM&Saved checkpoint; records incomplete&0.40&PyVi\\
+LSTM + Attention&Saved checkpoint; records incomplete&0.25&Slang\newline normalisation\\
+Joint (shared)&Saved checkpoint; records incomplete&0.40&PyVi\\
+Joint (not shared)&Saved checkpoint; records incomplete&0.25&PyVi\\
+PhoBERT&6,813 train; 973 dev reviews&0.43 (dev)&VnCoreNLP\\
+BamiBERT&6,813 train; 973 dev reviews&0.50 (dev)&Raw text\\\bottomrule
+\end{tabularx}
+\caption{Checkpoint settings and decision rules. All LSTM-family models use the tokenizer of \texttt{bkai-foundation-models/vietnamese-bi-encoder} with at most 128 tokens. Transformer thresholds are rounded here for display; evaluation reuses the exact saved values.}\label{tab:settings}
+\end{table}
+The transformer models were trained with AdamW \cite{loshchilov2019}: learning rate $2\times10^{-5}$, weight decay 0.01, 10\% warm-up, effective batch size 16 (2 with 8 accumulation steps), at most 128 tokens, gradient clipping at 1, seed 42 and a maximum of 5 epochs, with an early-stopping patience of 2. The epoch and one global detection threshold were chosen to maximise pair F1 on the development set. Both models reached their best development score in the fifth and last epoch, so longer training might still improve them.
+\subsection{Metrics}
+Let $G$ be the set of gold (review, aspect, polarity) triples and $P$ the set of predicted ones.
+\begin{itemize}
+\item \textbf{ACD micro-F1} pools the detection decisions of all reviews and aspects. \textbf{ACD macro-F1} averages the F1 of the ten aspects, so rare aspects weigh as much as frequent ones.
+\item \textbf{SC Gold macro-F1} scores polarity on gold aspects only, averaging over Positive, Negative and Neutral. It does not penalise detection errors.
+\item \textbf{Pair micro-F1}, our primary metric, requires aspect and polarity to be correct together:
+\begin{equation} F_1^{\rm pair}=\frac{2|G\cap P|}{|G|+|P|}.\end{equation}
+\item \textbf{Exact match} is the share of reviews whose whole predicted set equals the gold set.
+\end{itemize}
+For uncertainty we resample the 2,217 test reviews with replacement 10,000 times, using the same resamples for every model, and report percentile intervals \cite{efron1993,koehn2004}. These intervals reflect the choice of test reviews only, not variation between training runs.
+\section{Results}\label{sec:results}
+\subsection{End-to-end performance}
+BamiBERT ranks first with 75.84\%, about 2.2 points above PhoBERT and 2.3 above the best LSTM-based model, and both margins are clear of zero (Table~\ref{tab:bootstrap}). PhoBERT and Joint (not shared) cannot be separated: they differ by 0.10 points. The two joint models are also not separable, though their interval only just includes zero. BamiBERT also has the highest pair precision and exact match, while Joint (not shared) has the highest pair recall (77.80\%). Even the best system reproduces the complete label set of only about one review in three.
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Model&Precision&Recall&Micro-F1&Exact match\\\midrule
+SVM&67.99&63.50&65.67&25.67\\
+LSTM&69.61&68.47&69.04&26.12\\
+LSTM + Attention&68.54&73.65&71.01&26.30\\
+Joint (shared)&74.00&71.41&72.68&29.72\\
+Joint (not shared)&69.69&\textbf{77.80}&73.53&30.40\\
+PhoBERT&72.37&74.92&73.62&28.46\\
+BamiBERT&\textbf{77.90}&73.88&\textbf{75.84}&\textbf{32.48}\\\bottomrule
+\end{tabular}
+\caption{Aspect--polarity pair scores (\%) on 2,217 test reviews. Bold marks the highest value in each column.}\label{tab:pair}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{pair_bootstrap.pdf}
+\caption{Pair micro-F1 with 95\% bootstrap intervals. The horizontal axis does not start at zero.}\label{fig:bootstrap}
+\end{figure}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrcl}\toprule
+Model A&Model B&A $-$ B&95\% interval&Excludes 0?\\\midrule
+LSTM&SVM&+3.37&$[+2.25,+4.48]$&yes\\
+LSTM + Attention&LSTM&+1.97&$[+0.88,+3.03]$&yes\\
+Joint (shared)&LSTM + Attention&+1.68&$[+0.75,+2.61]$&yes\\
+Joint (not shared)&Joint (shared)&+0.85&$[-0.02,+1.70]$&no\\
+PhoBERT&Joint (not shared)&+0.10&$[-0.83,+1.05]$&no\\
+BamiBERT&Joint (not shared)&+2.31&$[+1.33,+3.28]$&yes\\
+BamiBERT&PhoBERT&+2.21&$[+1.53,+2.92]$&yes\\\bottomrule
+\end{tabular}
+\caption{Paired bootstrap differences in pair micro-F1 (percentage points).}\label{tab:bootstrap}
+\end{table}
+\subsection{The two subtasks}
+The two subtasks give different rankings. For detection, the joint models lead: Joint (not shared) reaches 86.96\% micro-F1 and 84.15\% macro-F1, while PhoBERT is last in macro-F1 (Table~\ref{tab:acd}). For polarity, the transformer models lead clearly, with \scf{} of 79.12\% and 80.77\% against at most 76.12\% for the others (Table~\ref{tab:sc}). The pair score of BamiBERT therefore comes mainly from better polarity decisions and precise detection, not from finding more aspects.
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}\toprule Model&Precision&Recall&Micro-F1&Macro-F1\\\midrule
+SVM&\textbf{87.48}&81.69&84.48&79.59\\
+LSTM&84.24&82.85&83.54&73.43\\
+LSTM + Attention&80.96&86.99&83.86&74.58\\
+Joint (shared)&86.80&83.76&85.25&81.95\\
+Joint (not shared)&82.43&\textbf{92.02}&\textbf{86.96}&\textbf{84.15}\\
+PhoBERT&81.01&83.87&82.42&67.78\\
+BamiBERT&86.61&82.14&84.31&71.05\\\bottomrule
+\end{tabular}
+\caption{Aspect category detection (\%).}\label{tab:acd}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrr}\toprule Model&Positive&Negative&Neutral&\shortstack{SC Gold\\macro-F1}&Accuracy\\\midrule
+SVM&80.43&70.22&48.36&66.34&65.27\\
+LSTM&87.29&82.63&45.61&71.85&81.11\\
+LSTM + Attention&88.59&84.41&51.51&74.84&83.30\\
+Joint (shared)&89.81&84.58&48.15&74.18&84.41\\
+Joint (not shared)&89.54&84.29&54.53&76.12&84.05\\
+PhoBERT&92.58&89.93&54.84&79.12&88.22\\
+BamiBERT&\textbf{93.04}&\textbf{90.48}&\textbf{58.78}&\textbf{80.77}&\textbf{88.81}\\\bottomrule
+\end{tabular}
+\caption{Sentiment classification on gold aspects (\%): F1 per polarity, SC Gold macro-F1 and accuracy.}\label{tab:sc}
+\end{table}
+Neutral is by far the hardest polarity for every system, with F1 between 45\% and 59\%, compared with at least 80\% for Positive. The SVM is weak on polarity partly because its separate polarity classifiers can answer absent for an aspect that is present.
+\subsection{Performance by aspect}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{per_aspect_pair.pdf}
+\caption{Pair F1 (\%) for each aspect. The number under each aspect is its count of gold pairs in the test set. All aspect names are written in full.}\label{fig:aspects}
+\end{figure}
+BamiBERT has the highest score on six aspects, PhoBERT on two (Features, Ser\&Acc), and Joint (not shared) on the two where the transformer models are weakest, Screen and Storage (Figure~\ref{fig:aspects}). Table~\ref{tab:rare} shows that the problem lies in detection. Neither transformer ever predicts Storage, and they recover less than a quarter of the Screen mentions.
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{Screen (269)}&\multicolumn{2}{c}{Storage (27)}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model&Precision&Recall&Precision&Recall\\\midrule
+SVM&81.7&64.7&78.6&40.7\\
+Joint (not shared)&74.0&82.5&59.5&81.5\\
+PhoBERT&59.2&16.7&0.0&0.0\\
+BamiBERT&73.9&24.2&0.0&0.0\\\bottomrule
+\end{tabular}
+\caption{Detection precision and recall (\%) on two aspects; gold counts in parentheses.}\label{tab:rare}
+\end{table}
+Changing the threshold would not close this gap. Average precision, which measures how well a model ranks reviews across decision thresholds, is only about 2\% on Storage for both transformer models. On Screen it is 43\% (PhoBERT) and 63\% (BamiBERT), so a lower threshold could recover some mentions. At the saved operating points, their Screen recalls are 16.7\% and 24.2\%, compared with 82.5\% recall for Joint (not shared); these recall values are separate from the average-precision figures. Possible reasons for the weak rare-aspect results are the small number of Storage examples, short training and mean pooling, which may dilute a brief mention inside a long review. We have not tested these explanations.
+\section{Effect of Aspect Complexity}\label{sec:complexity}
+We divide the test reviews by their gold labels:
+\begin{description}[style=nextline,leftmargin=1.4em,noitemsep]
+\item[A] Exactly one aspect (290 reviews).
+\item[B] Two or more aspects, all with the same polarity (907 reviews).
+\item[C] Two or more aspects with at least two different polarities (983 reviews).
+\end{description}
+The remaining 37 reviews have none of the ten aspects; they count in the overall scores but in no group. Group evaluations reuse the saved predictions and decision rules, without retraining or tuning thresholds on Test.
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{complexity_groups.pdf}
+\caption{Pair micro-F1 by review group.}\label{fig:complexity}
+\end{figure}
+\begin{table}[H]\centering\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{lrrrrrrrrr}\toprule
+&\multicolumn{3}{c}{A (290 reviews)}&\multicolumn{3}{c}{B (907 reviews)}&\multicolumn{3}{c}{C (983 reviews)}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Model&ACD&SC Gold&Pair&ACD&SC Gold&Pair&ACD&SC Gold&Pair\\\midrule
+SVM&70.92&60.91&60.53&84.72&58.60&74.09&86.25&62.23&60.03\\
+LSTM&69.21&62.68&59.04&83.29&66.17&77.78&85.73&66.14&63.62\\
+LSTM + Attention&65.62&66.62&59.32&83.55&67.64&79.42&86.71&69.23&66.07\\
+Joint (shared)&69.94&59.24&62.58&84.48&68.40&80.99&87.85&68.47&67.66\\
+Joint (not shared)&68.48&68.39&60.72&87.02&66.57&82.49&89.57&70.48&68.32\\
+PhoBERT&71.30&65.79&66.57&81.99&75.33&80.56&84.26&74.24&69.14\\
+BamiBERT&71.36&67.94&65.54&83.94&75.40&82.02&86.27&76.74&72.20\\\bottomrule
+\end{tabular}
+\caption{ACD micro-F1, SC Gold macro-F1 and pair micro-F1 (\%) by group.}\label{tab:groups}
+\end{table}
+\subsection{Mixed polarity is harder than shared polarity}
+For every system, pair F1 is lower in C than in B, by 9.8 points (BamiBERT) to 14.2 points (Joint, not shared) (Figure~\ref{fig:complexity}). Detection is not the cause: ACD micro-F1 is slightly higher in C than in B for all seven systems (Table~\ref{tab:groups}). The loss comes from polarity. In group B a model can succeed by judging the overall tone of the review and copying it to every aspect; in group C it has to tell the aspects apart.
+
+SC Gold macro-F1 does not show this drop consistently. Group B contains only 14 Neutral pairs (Table~\ref{tab:polarity}), so one third of its macro average depends on a handful of examples. Plain accuracy on gold aspects shows the difference directly (Table~\ref{tab:drop}): it falls by 16 to 22 points from B to C for the neural systems and by about 14 for the SVM.
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}\toprule Group&Gold pairs&Positive (\%)&Negative (\%)&Neutral (\%)\\\midrule
+A: one aspect&290&22.1&72.1&5.9\\
+B: several, same polarity&2824&61.3&38.2&0.5\\
+C: several, mixed&3581&52.6&25.5&21.9\\\bottomrule
+\end{tabular}
+\caption{Polarity distribution of the gold pairs in each group.}\label{tab:polarity}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}\toprule Model&A&B&C&Pair-F1 drop, B to C\\\midrule
+SVM&72.07&72.56&58.98&14.06\\
+LSTM&84.14&92.99&71.49&14.16\\
+LSTM + Attention&89.66&94.33&74.09&13.35\\
+Joint (shared)&88.62&95.82&75.06&13.34\\
+Joint (not shared)&88.97&94.62&75.31&14.17\\
+PhoBERT&91.72&98.30&79.98&11.42\\
+BamiBERT&91.03&97.63&81.68&9.82\\\bottomrule
+\end{tabular}
+\caption{Sentiment accuracy on gold aspects (\%) by group, and the loss in pair F1 from B to C (points).}\label{tab:drop}
+\end{table}
+BamiBERT is the best system in group C (72.20\% pair F1) and loses the least. It is not the best everywhere: Joint (not shared) is slightly ahead in group B and PhoBERT in group A.
+\subsection{Single-aspect reviews are not the easiest}
+Group A has the lowest detection score of the three groups for every system, with precision of only 53--64\%. With a single gold aspect, each extra predicted aspect costs a large share of precision. These reviews also differ from the rest: they are shorter (30 words on average, against 35 in group B and 40 in group C) and mostly negative (72\% of their gold pairs, Table~\ref{tab:polarity}). We have not checked by hand whether this makes them harder.
+\section{Limitations and Reproducibility}
+\subsection{Scope of the comparison}
+These results rank the selected checkpoints under the recorded settings. The joint models lead detection, whereas BamiBERT leads SC Gold macro-F1 and pair micro-F1. This is not a universal ranking of the architectures.
+\subsection{Interpretation and scope}
+The transformer models' weak detection of Screen and Storage reduces the end-to-end benefit of better polarity decisions. Longer training, class weighting and aspect-specific attention are possible follow-up experiments, but their benefits have not been established by the present runs.
+
+Group B has higher pair F1 than group C for every system. BamiBERT has the highest group-C pair F1 (72.20\%). This is not a controlled causal comparison: the groups differ in size, aspect frequencies and polarity balance. Group B contains only 14 Neutral pairs, making its three-class macro-F1 sensitive to a small number of examples.
+\subsection{Remaining limitations}
+\begin{itemize}
+\item Each reported model is represented by one selected run or saved checkpoint; multiple-seed training experiments have not been performed.
+\item Training conditions differ. The SVM uses all 7,786 official Train reviews; the transformer models use 6,813 training and 973 derived development reviews. Preprocessing and decision rules also differ, so score gaps cannot be attributed to architecture alone.
+\item Complete logs and the exact training samples are unavailable for the four recurrent checkpoints; their training procedure cannot be fully reconstructed.
+\item The neural models use at most 128 input tokens. Per-aspect thresholds and broader hyperparameter searches are not part of the reported experiment.
+\item All data comes from Vietnamese smartphone reviews. Performance in other domains or on newly collected reviews has not been measured here.
+\end{itemize}
+\subsection{Code and evaluation artifacts}
+The project repository~\cite{ourrepo} contains the code in \texttt{absa/}, \texttt{data/}, \texttt{experiments/}, \texttt{docs/} and \texttt{tools/}. Saved predictions, gold labels and sample identifiers allow Tables~\ref{tab:pair}--\ref{tab:drop} to be recomputed on the same 2,217 reviews. Checkpoint hashes, preprocessing records and saved decision rules identify the evaluated systems. Alternative diagnostic training runs are kept separate.
+\section{Conclusion}
+On the same 2,217 Vietnamese smartphone reviews, fine-tuned BamiBERT achieves the best end-to-end result at 75.84\% pair micro-F1, supported by its 80.77\% SC Gold macro-F1. PhoBERT also performs strongly on polarity, while Joint (not shared) obtains the best aspect-detection score at 86.96\% ACD micro-F1. The SVM provides a useful lexical baseline. These different rankings show why detection, sentiment on gold aspects and end-to-end pair prediction should be reported separately.
+
+Multiple aspects with mixed polarities remain difficult for every model, and Neutral is the weakest polarity overall. Both transformer models also need better coverage of rare aspects. Future work should evaluate several training seeds under a shared Train/Dev allocation, explore aspect-specific attention and class weighting, and select any training or threshold changes on development data. Manual analysis of group-C errors would help distinguish detection failures from incorrect aspect--polarity assignments.
+\begin{thebibliography}{99}
+\small
+\bibitem{phan2021} L. L. Phan, P. H. Pham, K. T.-T. Nguyen, T. T. Nguyen, S. K. Huynh, L. T. Nguyen, T. V. Huynh and K. V. Nguyen. SA2SL: From aspect-based sentiment analysis to social listening system for business intelligence. In \emph{KSEM}, pp. 647--658, 2021. \url{https://arxiv.org/abs/2105.15079}
+\bibitem{pontiki2014} M. Pontiki, D. Galanis, J. Pavlopoulos, H. Papageorgiou, I. Androutsopoulos and S. Manandhar. SemEval-2014 Task 4: Aspect based sentiment analysis. In \emph{SemEval}, pp. 27--35, 2014.
+\bibitem{cortes1995} C. Cortes and V. Vapnik. Support-vector networks. \emph{Machine Learning}, 20:273--297, 1995.
+\bibitem{hochreiter1997} S. Hochreiter and J. Schmidhuber. Long short-term memory. \emph{Neural Computation}, 9(8):1735--1780, 1997.
+\bibitem{graves2005} A. Graves and J. Schmidhuber. Framewise phoneme classification with bidirectional LSTM and other neural network architectures. \emph{Neural Networks}, 18(5--6):602--610, 2005.
+\bibitem{yang2016} Z. Yang, D. Yang, C. Dyer, X. He, A. Smola and E. Hovy. Hierarchical attention networks for document classification. In \emph{NAACL-HLT}, pp. 1480--1489, 2016.
+\bibitem{wang2016} Y. Wang, M. Huang, X. Zhu and L. Zhao. Attention-based LSTM for aspect-level sentiment classification. In \emph{EMNLP}, pp. 606--615, 2016.
+\bibitem{li2020} Y. Li, Z. Yang, C. Yin, X. Pan, L. Cui, Q. Huang and T. Wei. A joint model for aspect-category sentiment analysis with shared sentiment prediction layer. In \emph{CCL}, pp. 1112--1121, 2020. \url{https://aclanthology.org/2020.ccl-1.103/}
+\bibitem{vaswani2017} A. Vaswani et al. Attention is all you need. In \emph{NeurIPS}, 2017.
+\bibitem{devlin2019} J. Devlin, M.-W. Chang, K. Lee and K. Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In \emph{NAACL-HLT}, pp. 4171--4186, 2019.
+\bibitem{liu2019} Y. Liu et al. RoBERTa: A robustly optimized BERT pretraining approach. arXiv:1907.11692, 2019.
+\bibitem{nguyen2020} D. Q. Nguyen and A. T. Nguyen. PhoBERT: Pre-trained language models for Vietnamese. In \emph{Findings of EMNLP}, pp. 1037--1042, 2020.
+\bibitem{vu2018} T. Vu, D. Q. Nguyen, D. Q. Nguyen, M. Dras and M. Johnson. VnCoreNLP: A Vietnamese natural language processing toolkit. In \emph{NAACL Demonstrations}, pp. 56--60, 2018.
+\bibitem{nguyen2026} D. Q. Nguyen, T. Pham, C. Tran and L. T. Nguyen. BamiBERT: A new BERT-based language model for Vietnamese. arXiv:2607.02259, 2026.
+\bibitem{loshchilov2019} I. Loshchilov and F. Hutter. Decoupled weight decay regularization. In \emph{ICLR}, 2019.
+\bibitem{kingma2015} D. P. Kingma and J. Ba. Adam: A method for stochastic optimization. In \emph{ICLR}, 2015.
+\bibitem{efron1993} B. Efron and R. J. Tibshirani. \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993.
+\bibitem{koehn2004} P. Koehn. Statistical significance tests for machine translation evaluation. In \emph{EMNLP}, pp. 388--395, 2004.
+\bibitem{ourrepo} Code of this project. \url{https://github.com/khanhcao18/ABSA}
+\end{thebibliography}
+\end{document}

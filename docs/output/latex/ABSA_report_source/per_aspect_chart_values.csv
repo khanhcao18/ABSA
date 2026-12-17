@@ -1,0 +1,8 @@
+model,Battery,Camera,Design,Features,General,Performance,Price,Screen,Ser&Acc,Storage
+SVM,71,65,52,66,68,69,60,51,66,24
+LSTM,74,73,61,64,75,69,63,57,68,0
+LSTM + Attention,77,76,63,64,76,73,67,58,66,0
+Joint (shared),80,77,65,69,75,70,72,63,70,46
+Joint (not shared),79,76,66,68,76,74,71,67,73,47
+PhoBERT,83,71,52,72,80,75,74,20,74,0
+BamiBERT,84,79,70,67,82,76,76,29,71,0

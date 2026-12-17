@@ -1,0 +1,56 @@
+{
+  "pages": 17,
+  "tables": {
+    "1": {
+      "rows": 11,
+      "numeric_cells": 88,
+      "matches_previous_report": true
+    },
+    "3": {
+      "rows": 7,
+      "numeric_cells": 28,
+      "matches_previous_report": true
+    },
+    "4": {
+      "rows": 7,
+      "numeric_cells": 21,
+      "matches_previous_report": true
+    },
+    "5": {
+      "rows": 7,
+      "numeric_cells": 28,
+      "matches_previous_report": true
+    },
+    "6": {
+      "rows": 7,
+      "numeric_cells": 35,
+      "matches_previous_report": true
+    },
+    "7": {
+      "rows": 4,
+      "numeric_cells": 16,
+      "matches_previous_report": true
+    },
+    "8": {
+      "rows": 7,
+      "numeric_cells": 63,
+      "matches_previous_report": true
+    },
+    "9": {
+      "rows": 3,
+      "numeric_cells": 12,
+      "matches_previous_report": true
+    },
+    "10": {
+      "rows": 7,
+      "numeric_cells": 28,
+      "matches_previous_report": true
+    }
+  },
+  "all_19_references_cited": true,
+  "citation_destinations_valid": true,
+  "student_ids_verified": true,
+  "contributions_section_omitted_as_requested": true,
+  "forbidden_wording_absent": true,
+  "sha256": "351b371a21814285086418be7f693f5cfd25a745efe72d3c6c6d46c09022b379"
+}
