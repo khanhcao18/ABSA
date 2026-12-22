@@ -63,6 +63,17 @@ Các lần train neural mới dùng xử lý padding **masked-v2**, giữ nguyê
 baseline. Xem [bộ code dùng chung và phân công train](docs/BASELINE_PADDING_V2.md)
 để kiểm tra snapshot và chạy ba baseline / hai Joint trên hai máy.
 
+Train ghép 16.813 dòng, Dev 973 dòng và tokenizer chung đã nằm trong repo. Sau
+khi pull và cài `tools/requirements/training.txt`, mỗi người chạy nhóm của mình:
+
+```bash
+.venv/bin/python tools/scripts/train_baseline_group.py --group mine --device cpu
+.venv/bin/python tools/scripts/train_baseline_group.py --group joint --device cpu
+```
+
+`mine` gồm SVM và hai LSTM; `joint` gồm hai Joint model. Các lệnh kiểm tra hash
+code/dữ liệu/tokenizer trước khi train và giữ kết quả của từng model riêng.
+
 ## Dữ liệu, trọng số và kết quả
 
 | Đường dẫn | Nội dung |

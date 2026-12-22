@@ -1,0 +1,105 @@
+"""Maintainer tool: freeze the shared baseline code, tokenizer and prepared data."""
+
+import argparse
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def freeze(output, make_zip=True):
+    output = Path(output)
+    files = set()
+    for pattern in [
+        "absa/**/*.py",
+        "absa/**/*.css",
+        "absa/app/examples/*.csv",
+        "tools/requirements/*.txt",
+        "data/tokenizers/bkai-vietnamese-bi-encoder/*",
+        "experiments/splits/augmented_v1/*",
+    ]:
+        files.update(p for p in ROOT.glob(pattern) if p.is_file())
+    for relative in [
+        "main.py",
+        "README.md",
+        "pyproject.toml",
+        "requirements.txt",
+        "tools/scripts/verify_baseline_code.py",
+        "tools/scripts/train_baseline_group.py",
+        "tools/scripts/prepare_baseline_data.py",
+        "tools/scripts/freeze_baseline_release.py",
+        "tools/tests/test_neural_padding.py",
+        "tools/tests/test_shared_baseline_training.py",
+        "tools/tests/test_training.py",
+        "tools/tests/test_inference.py",
+        "tools/archive/optional_tools.zip",
+        "tools/archive/source_snapshots.zip",
+        "docs/TRAINING.md",
+        "docs/BASELINE_PADDING_V2.md",
+        "docs/BASELINE_ARCHITECTURE_REVIEW.md",
+        "experiments/splits/derived_seed42/train.csv",
+        "experiments/splits/derived_seed42/dev.csv",
+        "data/datasets/supplemental/Synthetic_10k.csv",
+        "experiments/exp01_main/clean_test.csv",
+        "experiments/data_audits/synthetic_10k/manual_flags.csv",
+    ]:
+        path = ROOT / relative
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        files.add(path)
+    dataset = json.loads((ROOT / "experiments/splits/augmented_v1/manifest.json").read_text())
+    tokenizer = json.loads(
+        (ROOT / "data/tokenizers/bkai-vietnamese-bi-encoder/manifest.json").read_text()
+    )
+    manifest = {
+        "release_id": "baseline-padding-v2-ready-v1",
+        "padding_semantics": "masked-v2",
+        "legacy_checkpoint_semantics": "legacy-v1",
+        "dataset_id": dataset["dataset_id"],
+        "rows": dataset["rows"],
+        "roles": {
+            "mine": ["SVM", "LSTM Raw", "LSTM + Attention"],
+            "joint": ["Joint Model Share", "Joint Model w/o Share"],
+        },
+        "shared_inputs": {
+            "train": "experiments/splits/augmented_v1/train.csv",
+            "dev": "experiments/splits/augmented_v1/dev.csv",
+            "tokenizer": "data/tokenizers/bkai-vietnamese-bi-encoder",
+        },
+        "tokenizer": tokenizer,
+        "annotation_policy": dataset["annotation_policy"],
+        "files": {
+            p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(files)
+        },
+    }
+    output.mkdir(parents=True, exist_ok=True)
+    manifest_path = output / "code_manifest.json"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    if make_zip:
+        archive = output / "baseline-padding-v2-ready.zip"
+        with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as z:
+            for path in sorted(files):
+                z.write(path, "ABSA/" + path.relative_to(ROOT).as_posix())
+            z.write(manifest_path, "ABSA/experiments/baseline_padding_v2/code_manifest.json")
+        with zipfile.ZipFile(archive) as z:
+            if z.testzip() is not None:
+                raise ValueError("Generated training snapshot ZIP failed its integrity check.")
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "experiments/baseline_padding_v2")
+    parser.add_argument("--no-zip", action="store_true")
+    args = parser.parse_args()
+    manifest = freeze(args.output, make_zip=not args.no_zip)
+    print(
+        f"Frozen {manifest['release_id']}: {len(manifest['files'])} files; Train={manifest['rows']['train']}, Dev={manifest['rows']['dev']}."
+    )
+
+
+if __name__ == "__main__":
+    main()

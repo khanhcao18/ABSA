@@ -1,0 +1,13 @@
+{
+  "identifier": "bkai-foundation-models/vietnamese-bi-encoder",
+  "revision": "84f9d9ada0d1a3c37557398b9ae9fcedcdf40be0",
+  "vocab_size": 64000,
+  "length": 64001,
+  "pad_token_id": 1,
+  "files": {
+    "added_tokens.json": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+    "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+    "tokenizer_config.json": "e17ddc0fb2f6563c6d8986006aa971912c079e5b343a1998d9e469a8b5ff8de3",
+    "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+  }
+}

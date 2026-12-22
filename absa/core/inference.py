@@ -134,9 +134,12 @@ def get_tokenizer():
     from transformers import AutoTokenizer
 
     local = os.environ.get("ABSA_TOKENIZER_PATH")
-    bundled = ROOT / ".cache" / "tokenizer"
-    if not local and (bundled / "tokenizer_config.json").is_file():
-        local = str(bundled)
+    for bundled in (
+        ROOT / "data/tokenizers/bkai-vietnamese-bi-encoder",
+        ROOT / ".cache/tokenizer",
+    ):
+        if not local and (bundled / "tokenizer_config.json").is_file():
+            local = str(bundled)
     return AutoTokenizer.from_pretrained(
         local or TOKENIZER_ID,
         use_fast=False,

@@ -1,26 +1,46 @@
 {
-  "release_id": "baseline-padding-v2",
+  "release_id": "baseline-padding-v2-ready-v1",
   "padding_semantics": "masked-v2",
   "legacy_checkpoint_semantics": "legacy-v1",
-  "train_neural_default": "masked-v2; tokenizer pad_token_id recorded in each config",
-  "baseline_layers_and_state_dict_shapes_unchanged": true,
+  "dataset_id": "augmented-v1",
+  "rows": {
+    "old_train": 6813,
+    "synthetic": 10000,
+    "train": 16813,
+    "dev": 973
+  },
   "roles": {
-    "user": [
+    "mine": [
       "SVM",
       "LSTM Raw",
       "LSTM + Attention"
     ],
-    "friend": [
+    "joint": [
       "Joint Model Share",
       "Joint Model w/o Share"
     ]
   },
+  "shared_inputs": {
+    "train": "experiments/splits/augmented_v1/train.csv",
+    "dev": "experiments/splits/augmented_v1/dev.csv",
+    "tokenizer": "data/tokenizers/bkai-vietnamese-bi-encoder"
+  },
+  "tokenizer": {
+    "identifier": "bkai-foundation-models/vietnamese-bi-encoder",
+    "revision": "84f9d9ada0d1a3c37557398b9ae9fcedcdf40be0",
+    "vocab_size": 64000,
+    "length": 64001,
+    "pad_token_id": 1,
+    "files": {
+      "added_tokens.json": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+      "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+      "tokenizer_config.json": "e17ddc0fb2f6563c6d8986006aa971912c079e5b343a1998d9e469a8b5ff8de3",
+      "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+    }
+  },
+  "annotation_policy": "Labels/comments preserved as supplied; no automatic semantic relabeling or row deletion.",
   "files": {
-    ".cache/tokenizer/added_tokens.json": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
-    ".cache/tokenizer/bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
-    ".cache/tokenizer/tokenizer_config.json": "e17ddc0fb2f6563c6d8986006aa971912c079e5b343a1998d9e469a8b5ff8de3",
-    ".cache/tokenizer/vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777",
-    "README.md": "1565c495d112aea8894ec79f8c004fa0ca4a02f3cef4459b650079a429fea086",
+    "README.md": "84fa5b3da321fd7419455c5020bc6923b83d569a0e230e4c0b28b6552d09c7e1",
     "absa/__init__.py": "a780d4b15513e9ecb28b77b91fd4c163e39d8bf05ab6355f3300828ff3fac930",
     "absa/__main__.py": "0fa9ccdd9379c1a6fea2686571182ccd85620fc2c52e06df1b2de5524e63602d",
     "absa/app/__init__.py": "e90a1543d1d6f43ba127276b33153833d7f1a7cb8f769d1d39079dd1d1a0bde7",
@@ -43,7 +63,7 @@
     "absa/cli/train_transformer.py": "61f55b38ec44a9715a00f7936de96b9f9f3d9faff2cb87b15e5e67290ccf444e",
     "absa/core/__init__.py": "e789a8c9d44cbc3489d37331c802262baf6c19296f705d41ebbd18d87198c6e0",
     "absa/core/evaluation.py": "a1bb6a9aeefea9f584124131da3743d60c52c6bb09f4db5b81c1737a9800ad3c",
-    "absa/core/inference.py": "1da084692f725df1886b0970ccd28ab1a78342f4347074c2e9dea833e13e0fa1",
+    "absa/core/inference.py": "3ac3d803bb721742e657b2e7be388b2862a3740116c791ab724876e2ce954a50",
     "absa/core/legacy_data.py": "70b0cb5ed03f7a464a64a035b02958532b08968f6cee665e3e1bc440ad280076",
     "absa/core/preprocessing.py": "b26930b170b8a66bd0842a85ee2855e4fd7656ec0e703ffd5456471be56ee7ff",
     "absa/experiment01/__init__.py": "571adc1eb6cb2733b0a29a75a4790399969e8ab6286176ab7bfae3d42a02fb1a",
@@ -76,9 +96,22 @@
     "absa/transformer_absa/preprocessing.py": "bc7175a8ca7fd79c75a8cac5960e7f587d84ea4627fc212da7d2c0b608e82aba",
     "absa/transformer_absa/runtime.py": "b90d352b1bbb500888fb29fc4406bfeb0e219b92de8fbc73dac9bf751b68994a",
     "absa/transformer_absa/zero_shot.py": "b30e8576b3da39bc4c3e31339ecb2ab731ab0bf9e0655acff632fb8e45bf64c6",
+    "data/datasets/supplemental/Synthetic_10k.csv": "f50a0f98f7511243ceda44ad7466a0c1a88a9c1f5ff435352b9876214b891779",
+    "data/tokenizers/bkai-vietnamese-bi-encoder/added_tokens.json": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+    "data/tokenizers/bkai-vietnamese-bi-encoder/bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+    "data/tokenizers/bkai-vietnamese-bi-encoder/manifest.json": "d1147bebf8c54f939b02eee9207989683349846330103099363367be7efc3437",
+    "data/tokenizers/bkai-vietnamese-bi-encoder/tokenizer_config.json": "e17ddc0fb2f6563c6d8986006aa971912c079e5b343a1998d9e469a8b5ff8de3",
+    "data/tokenizers/bkai-vietnamese-bi-encoder/vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777",
     "docs/BASELINE_ARCHITECTURE_REVIEW.md": "6d348d82c7fe9f89db6966ee809fbf4545424202ac90c82662e37d663c7ec013",
-    "docs/BASELINE_PADDING_V2.md": "9df138cc8eccc03c35270a3ddd116455a080e90e1112c40159844f36ab191491",
+    "docs/BASELINE_PADDING_V2.md": "076b01e8e19886a4d58c1e89179b2c4784a87ab37071764af53e5d9f1d26f452",
     "docs/TRAINING.md": "4052c72293617b8790da3aac7ed804db79a8be01cc57cb3f960773be3852f507",
+    "experiments/data_audits/synthetic_10k/manual_flags.csv": "a472f4c1f46e5b3b90294a637ef7cbf074fe331d8d1ce9228d8b9f1a9c5be4fd",
+    "experiments/exp01_main/clean_test.csv": "df3b95628404ebdbb620cc99eeaaed2aaf242f23a1b37f23575c7ee781c3dc1f",
+    "experiments/splits/augmented_v1/dev.csv": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d",
+    "experiments/splits/augmented_v1/manifest.json": "7c2a257a574987f5696104fdf1bb3ccb17cf85acbfe3652ddb96c826a13fd809",
+    "experiments/splits/augmented_v1/train.csv": "32a2d725a4f89f5acf41a9ee0c31bc1ed75c86fd9cd4b42e8c7fad37ef2f81dd",
+    "experiments/splits/derived_seed42/dev.csv": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d",
+    "experiments/splits/derived_seed42/train.csv": "aa08a56b8b721d01f216902d97d8208a4a4970bc25fc4f2150b585721ce3671c",
     "main.py": "b0fbaf1b8b2a08db8119a35fa9df26066f15aa9a839aa131159c15706ee1863a",
     "pyproject.toml": "a8d21000b6582267bac46cad2c1faa756a23fdc96cbc498dc19bcb8c5d590578",
     "requirements.txt": "fd0257d70062481da973e82e17ab204bbb3a2ab3091f5dcf036c0dd583bcef26",
@@ -88,27 +121,13 @@
     "tools/requirements/dev.txt": "b4c067261df6a4b5722fb65cbd69170358098ab47551113b481d16edfd22d385",
     "tools/requirements/training.txt": "a1f2dd0805a474ddacf476a5300dab5b51278fdeeeb062beed17c9efb2ea985a",
     "tools/requirements/transformers.txt": "e04f35708629be09167eb6b6dd096e285f6d6d267df962e3c00345c37cb6d550",
+    "tools/scripts/freeze_baseline_release.py": "563d63e0d3fd4602830f4b8deaba8b0b25e3b0c620c7f0fbb2c7b2e7e3f475d5",
+    "tools/scripts/prepare_baseline_data.py": "e0a9538f817a04d0a78938367d99a4f045cd6ebe36d3683d1ff513240c8b3f4f",
+    "tools/scripts/train_baseline_group.py": "3f02e8e9b806f72a8d8021fbb1ab78b67dad620f1836a4c6c7aeb7525c9d502b",
     "tools/scripts/verify_baseline_code.py": "6cc26e274e426ba442e6acd47ff82670ab997964ebaed36270e99fd441b2e620",
     "tools/tests/test_inference.py": "0c23bdb917c41afd438d6ebd5bfb4365efc5984a85ce61edd432f7f25559be88",
     "tools/tests/test_neural_padding.py": "135635163dd1272cb7a85ed2ac1ce95875f089410fe67344c7beacfa03586c23",
+    "tools/tests/test_shared_baseline_training.py": "0599601b459531e8078e05dc0cf03980371c67fe0cdcc55d9de2c513f95e18d2",
     "tools/tests/test_training.py": "c6dff623c72996e51e378c245071c3c4b44bbd127be59b30bea327431ccf7705"
-  },
-  "environment_reference": {
-    "python": "3.11.18",
-    "platform": "macOS-26.5.1-arm64-arm-64bit",
-    "packages": {
-      "torch": "2.15.0",
-      "numpy": "2.4.6",
-      "transformers": "4.57.6",
-      "scikit-learn": "1.6.0",
-      "pyvi": "0.1.1",
-      "pandas": "2.3.3",
-      "pytest": "9.2.0"
-    }
-  },
-  "notes": [
-    "This snapshot contains code and the pinned tokenizer; share the same finalized Train/Dev CSVs separately.",
-    "Historical app weights and training checkpoints are not required for new training and are not included.",
-    "Source data and labels were not modified by the padding fix."
-  ]
+  }
 }

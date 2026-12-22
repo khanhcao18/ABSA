@@ -1,0 +1,53 @@
+{
+  "release_id": "baseline-padding-v2-ready-v1",
+  "shared_train_rows": 16813,
+  "shared_dev_rows": 973,
+  "targeted_tests_passed": 91,
+  "source_comments_and_labels_preserved": true,
+  "dev_byte_identical": true,
+  "offline_clean_snapshot": {
+    "hash_verification": "passed",
+    "bundled_tokenizer": "passed",
+    "mine_dry_run": "passed",
+    "joint_dry_run": "passed",
+    "padding_and_shared_tests": "passed"
+  },
+  "smoke_models": [
+    {
+      "model": "SVM",
+      "offline_clean_snapshot_train_and_evaluate": "passed",
+      "smoke_train_rows": 17,
+      "smoke_dev_rows": 8
+    },
+    {
+      "model": "LSTM Raw",
+      "offline_clean_snapshot_train_and_evaluate": "passed",
+      "smoke_train_rows": 17,
+      "smoke_dev_rows": 8
+    },
+    {
+      "model": "LSTM + Attention",
+      "offline_clean_snapshot_train_and_evaluate": "passed",
+      "smoke_train_rows": 17,
+      "smoke_dev_rows": 8
+    },
+    {
+      "model": "Joint Model Share",
+      "offline_clean_snapshot_train_and_evaluate": "passed",
+      "smoke_train_rows": 17,
+      "smoke_dev_rows": 8
+    },
+    {
+      "model": "Joint Model w/o Share",
+      "offline_clean_snapshot_train_and_evaluate": "passed",
+      "smoke_train_rows": 17,
+      "smoke_dev_rows": 8
+    }
+  ],
+  "full_training_started": false,
+  "notes": [
+    "CPU-only smoke checks with reduced neural widths (embedding 8, attention hidden 4), one epoch; no model-quality benchmark claim.",
+    "The clean snapshot contained no .cache directory; HF offline flags and an empty HF_HOME were used.",
+    "Synthetic comments/labels retained as supplied; previously flagged annotations were not automatically changed."
+  ]
+}

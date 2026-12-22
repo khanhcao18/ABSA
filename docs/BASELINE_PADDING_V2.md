@@ -1,96 +1,82 @@
-# Code dùng chung để train lại baseline — padding v2
+# Train lại baseline từ repo dùng chung
 
-Phiên bản: **baseline-padding-v2**, checkpoint mới ghi `padding_semantics=masked-v2` và `pad_token_id` lấy từ tokenizer. Các kiến trúc, kích thước embedding/hidden mặc định, số head, cách chia sẻ SC head, dropout, nhãn, loss và ngưỡng mặc định vẫn giữ nguyên.
+Pull phiên bản mới, cài thư viện và chạy đúng nhóm mô hình. Tokenizer và bộ Train/Dev ghép đều nằm trong các thư mục được Git theo dõi; không cần tải tokenizer từ Hugging Face, giải nén ZIP hoặc tự ghép/chia dữ liệu.
 
-## Phần đã sửa
+## Cài đặt và kiểm tra
 
-- Bốn neural model dùng packed sequences để LSTM/BiLSTM chỉ chạy trên token thật.
-- LSTM Raw lấy mean trên token thật.
-- LSTM + Attention loại padding khỏi attention chung; vẫn giữ kiến trúc attention hiện tại.
-- Hai Joint loại padding khỏi sentiment attention ở cả embedding và BiLSTM.
-- Embedding của padding được giữ bằng 0, không nhận gradient từ token đệm; padding ID được ghi vào cấu hình, không suy đoán lại khi nạp checkpoint.
-- Trainer truyền attention mask cho cả bốn model, ghi hash helper padding cùng các mã nguồn liên quan.
-- `evaluate_trained` và `NeuralPredictor` dựng lại đúng phiên bản từ config. Các checkpoint cũ thiếu trường phiên bản và checkpoint weights-only của app dùng `legacy-v1` để giữ hành vi lịch sử. Muốn dùng bản sửa, train một run mới; không đổi tên trọng số cũ thành phiên bản mới.
-
-Đầu vào cần có ít nhất một token thật, padding bên phải liên tục; mask không hợp lệ được báo lỗi. Các lớp và shape trong state dict được giữ nguyên.
-
-## Hai người dùng cùng snapshot
-
-Gửi cho nhau file `experiments/baseline_padding_v2/baseline-padding-v2-code.zip` cùng bộ Train/Dev đã chốt. Gói code có tokenizer BKAI cố định, requirements, trainer/evaluator, test padding và tài liệu; không cần chuyển checkpoint cũ để train từ đầu. Giải nén rồi chạy lệnh tại thư mục `ABSA/` trong gói.
-
-Nếu dùng checkout hiện tại thay cho ZIP, cả hai phải đồng bộ mọi file liệt kê trong manifest, kể cả `absa/models/padding.py`. Bản tokenizer trong ZIP nằm ở `.cache/tokenizer/`, được loader hiện tại nhận tự động. Khi chia sẻ qua Git, thư mục cache thường bị ignore, nên cần gửi tokenizer hoặc để loader tải đúng revision đã pin.
+Ví dụ trên macOS/Linux, chạy tại thư mục gốc repo:
 
 ```bash
+git pull --ff-only
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -r tools/requirements/dev.txt
+.venv/bin/python -m pip install -r tools/requirements/training.txt
 .venv/bin/python tools/scripts/verify_baseline_code.py
-.venv/bin/python -m pytest tools/tests/test_neural_padding.py -q \
-  -k 'not missing_checkpoint_version_and_original_serving_weights'
 ```
 
-Lệnh test trên chạy các kiểm tra padding có thể thực hiện trong gói code không kèm trọng số cũ. Tại repo đầy đủ, chạy toàn bộ `tools/tests/test_neural_padding.py`, `test_training.py`, `test_inference.py` để kiểm tra thêm tương thích checkpoint cũ và train/evaluate end-to-end.
-
-`verify_baseline_code.py` đối chiếu hash file với `experiments/baseline_padding_v2/code_manifest.json`. Nếu khác, đồng bộ lại snapshot trước khi train. Hash Train/Dev thực tế được lưu riêng trong `config.json` của từng run; hai người phải dùng cùng các file dữ liệu, không tự chia lại tập ở mỗi máy.
-
-## Dữ liệu trước khi train đầy đủ
-
-Các lệnh bên dưới nhận đường dẫn qua biến `ABSA_TRAIN_CSV` và `ABSA_DEV_CSV`; thay bằng các file có thật đã chốt chung. Việc sửa padding không sửa nhãn, không ghép Synthetic_10k và không thay đổi split hiện có.
-
-Giữ Dev 973 dòng độc lập. Nếu ghép toàn bộ synthetic sau khi rà nhãn, Train ứng viên là 6.813 dòng Train đang dùng + 10.000 dòng mới, trước khi loại trùng/chỉnh nhãn. Không lấy toàn bộ Train gốc 7.786 dòng để ghép vì sẽ đưa cả Dev đang giữ lại vào Train. Thống nhất các trường hợp trong `experiments/data_audits/synthetic_10k/manual_flags.csv` trước khi đóng băng bộ nhãn.
-
-Các ví dụ dùng khởi tạo embedding ngẫu nhiên như các run baseline mới trước đây; không phải tái lập FastText gốc. SVM giữ BoW + RBF SVC. Nếu cần xác suất trong app, thêm `--probability` khi train SVM.
+Nếu đã có `.venv`, dùng lại môi trường đó và cập nhật requirements. Trên Windows dùng `py -3.11 -m venv .venv` và `.venv\Scripts\python.exe` thay cho `.venv/bin/python`. Phụ thuộc có thể cần Internet khi cài; bước nạp tokenizer và train baseline dùng tài nguyên local.
 
 ## Bạn: SVM, LSTM Raw, LSTM + Attention
 
-Các biến dưới đây chỉ là đường dẫn ví dụ; trỏ chúng đến bộ dữ liệu chung đã chuẩn bị:
-
 ```bash
-export ABSA_TRAIN_CSV=experiments/splits/augmented_v1/train.csv
-export ABSA_DEV_CSV=experiments/splits/derived_seed42/dev.csv
-
-.venv/bin/python -m absa train-svm \
-  --train "$ABSA_TRAIN_CSV" --dev "$ABSA_DEV_CSV" \
-  --output experiments/runs/svm_augmented_padding_v2_seed42 \
-  --seed 42 --jobs 4
-
-.venv/bin/python -m absa train-neural --model 'LSTM Raw' \
-  --train "$ABSA_TRAIN_CSV" --dev "$ABSA_DEV_CSV" \
-  --output experiments/runs/lstm_raw_augmented_padding_v2_seed42 \
-  --random-embeddings --epochs 20 --batch-size 8 \
-  --learning-rate 0.001 --seed 42 --device cpu
-
-.venv/bin/python -m absa train-neural --model 'LSTM + Attention' \
-  --train "$ABSA_TRAIN_CSV" --dev "$ABSA_DEV_CSV" \
-  --output experiments/runs/lstm_attention_augmented_padding_v2_seed42 \
-  --random-embeddings --epochs 20 --batch-size 8 \
-  --learning-rate 0.001 --seed 42 --device cpu
+.venv/bin/python tools/scripts/train_baseline_group.py --group mine --device cpu
 ```
 
 ## Bạn của bạn: hai Joint model
 
 ```bash
-export ABSA_TRAIN_CSV=experiments/splits/augmented_v1/train.csv
-export ABSA_DEV_CSV=experiments/splits/derived_seed42/dev.csv
-
-.venv/bin/python -m absa train-neural --model 'Joint Model Share' \
-  --train "$ABSA_TRAIN_CSV" --dev "$ABSA_DEV_CSV" \
-  --output experiments/runs/joint_share_augmented_padding_v2_seed42 \
-  --random-embeddings --epochs 20 --batch-size 8 \
-  --learning-rate 0.001 --seed 42 --device cpu
-
-.venv/bin/python -m absa train-neural --model 'Joint Model w/o Share' \
-  --train "$ABSA_TRAIN_CSV" --dev "$ABSA_DEV_CSV" \
-  --output experiments/runs/joint_without_share_augmented_padding_v2_seed42 \
-  --random-embeddings --epochs 20 --batch-size 8 \
-  --learning-rate 0.001 --seed 42 --device cpu
+.venv/bin/python tools/scripts/train_baseline_group.py --group joint --device cpu
 ```
 
-Lệnh ví dụ giữ cấu hình mặc định của từng baseline để so sánh với run cũ của chính nó. Nếu muốn ablation chỉ xét chia sẻ tham số, cần lập run riêng với cùng dropout và cùng quy trình chọn ngưỡng trên Dev.
+Mỗi lệnh kiểm tra snapshot code + dữ liệu + tokenizer, rồi lần lượt train các model của người đó. Hai người có thể chạy đồng thời trên hai máy. Mỗi model được học toàn bộ cùng một Train, dùng chung Dev; không chia đôi dữ liệu theo người.
 
-CPU là đường chạy đã kiểm tra. Có thể thay bằng `--device cuda` nếu có GPU NVIDIA. Với Mac MPS, dùng `--device mps --allow-nondeterministic` khi backend hỗ trợ packed LSTM; máy thực thi lần sửa này không cung cấp MPS/CUDA để kiểm tra phần cứng thật. `--device auto` có probe backward và ghi lại việc fallback sang CPU nếu MPS không hỗ trợ; không hứa tốc độ hoặc kết quả bitwise giống giữa các backend.
+Chỉ kiểm tra và xem lệnh, chưa train:
 
-## Kết quả cần bàn giao
+```bash
+.venv/bin/python tools/scripts/train_baseline_group.py --group mine --dry-run
+.venv/bin/python tools/scripts/train_baseline_group.py --group joint --dry-run
+```
 
-Gửi nguyên thư mục run neural, gồm `best.pt`, `last.pt`, `config.json`, `history.csv/json`, `best.json`, `status.json`, `batches.csv` và `tokenizer/`. Với SVM, gửi `ML_Model`, `vectorizer_for_ML`, `metadata.json`, `fit_log.csv/json`. Không chỉ gửi riêng file trọng số.
+GPU NVIDIA: thay `--device cpu` bằng `--device cuda`. Mac MPS: dùng `--device mps --allow-nondeterministic` khi backend hỗ trợ packed LSTM. `--device auto` có backward probe và ghi lại fallback sang CPU nếu cần. CPU đã được kiểm tra; chưa có xác nhận chạy thực tế trên MPS/CUDA trong môi trường chuẩn bị này.
 
-Sau khi nhận run từ máy khác, dùng `evaluate_trained --train-reference ... --dev-reference ...` trỏ đến các CSV giống nguyên byte nếu đường dẫn máy thay đổi. Tất cả lựa chọn checkpoint/ngưỡng dùng Dev; đánh giá Test tập trung sau khi chốt. Sửa padding thay đổi hành vi của model mới, nên kết quả mới cần được gắn phiên bản và không ghi đè bảng kết quả cũ.
+Mặc định neural: 20 epoch, batch 8, learning rate 0,001, seed 42, embedding ngẫu nhiên có thể học; giữ loss, dropout, ngưỡng và tiêu chí chọn checkpoint mặc định của từng baseline. SVM: BoW 10.000 đặc trưng + 20 RBF SVC, C=10, gamma=0,01, bốn job. Nếu cần xác suất cho SVM, thêm `--probability` vào lệnh nhóm `mine`; bước ước lượng xác suất làm tăng thời gian fit.
+
+Có thể đổi `--epochs`, `--batch-size`, `--learning-rate`, `--seed`, `--jobs`, `--output-root`. Dùng `--run-tag` riêng khi thay cấu hình hoặc chạy lại, ví dụ `--run-tag augmented_v1_padding_v2_trial2`. Launcher kiểm tra toàn bộ thư mục đầu ra trước khi bắt đầu và từ chối ghi đè run đã tồn tại.
+
+## Dữ liệu đã chuẩn bị
+
+| Tập | Đường dẫn | Số dòng |
+| --- | --- | ---: |
+| Train chung | `experiments/splits/augmented_v1/train.csv` | 16.813 |
+| Dev chung | `experiments/splits/augmented_v1/dev.csv` | 973 |
+| Hồ sơ nguồn/kiểm tra | `experiments/splits/augmented_v1/manifest.json` | — |
+
+Train gồm **6.813** review từ Train đang dùng và **10.000** review từ `Synthetic_10k.csv`. Không dùng toàn bộ Train gốc 7.786 dòng vì sẽ đưa cả Dev đang giữ lại vào Train. Dev là bản sao nguyên byte của holdout 973 dòng trước đây.
+
+Giữ nguyên comment và nhãn do nguồn cung cấp, không tự sửa cảm xúc hoặc loại review. `index` mới duy nhất và liên tục; cột `source`/`source_index` cho biết nguồn và ID ban đầu. Các trường hợp synthetic từng được đánh dấu cần rà nhãn vẫn được giữ và ghi rõ trong manifest; việc ghép dữ liệu không khẳng định toàn bộ nhãn đã được người kiểm chứng.
+
+Đã kiểm tra Train độc lập với Dev và tập Test sạch 2.217 dòng dưới chuẩn hóa văn bản và các pipeline neural, Attention, SVM. Test không được đưa vào lệnh train. Giữ cùng tập Test sạch để đánh giá tập trung sau khi chọn model/ngưỡng bằng Dev.
+
+## Tokenizer và phiên bản code
+
+Tokenizer được theo dõi tại `data/tokenizers/bkai-vietnamese-bi-encoder/`, kèm manifest identifier, revision và hash. Loader ưu tiên bản này trước cache cũ. Launcher đặt đường dẫn tokenizer chung rõ ràng để biến môi trường riêng trên từng máy không vô tình chọn một bộ khác.
+
+`experiments/baseline_padding_v2/code_manifest.json` kiểm tra hash code, tokenizer và Train/Dev chung. `verify_baseline_code.py` báo lỗi nếu thiếu hoặc có thay đổi. Hai người dùng các file từ cùng lần push; không tự tạo lại Train/Dev hoặc cập nhật snapshot manifest trên từng máy.
+
+Bốn neural baseline dùng `padding_semantics=masked-v2`: packed LSTM/BiLSTM, masked pooling/attention, padding ID ghi theo tokenizer, embedding padding bằng 0 và không nhận gradient. Các tầng, kích thước mặc định, số head, cách chia sẻ SC head, dropout, nhãn và loss giữ nguyên. Checkpoint lịch sử thiếu trường phiên bản và checkpoint weights-only của app dùng `legacy-v1` để tái lập hành vi cũ. Muốn dùng bản sửa cần train một run mới.
+
+Các script `prepare_baseline_data.py` và `freeze_baseline_release.py` dành cho người chuẩn bị phiên bản dữ liệu/code tiếp theo. Người nhận repo chỉ chạy verify và train; không cần chạy lại hai script chuẩn bị.
+
+## Kết quả cần gửi lại
+
+Run nằm trong `experiments/runs/`, tên gồm model, `run-tag` và seed. Neural gửi nguyên thư mục run với `best.pt`, `last.pt`, `config.json`, `history.csv/json`, `best.json`, `status.json`, `batches.csv`, `tokenizer/`. SVM gửi `ML_Model`, `vectorizer_for_ML`, `metadata.json`, `fit_log.csv/json`.
+
+Trọng số/run được `.gitignore` bỏ qua, nên gửi chúng bằng gói riêng hoặc dịch vụ lưu trữ sau khi train. Nếu nạp run từ máy khác để đánh giá, dùng `evaluate_trained --train-reference ... --dev-reference ...` để chỉ đến các CSV giống nguyên byte trên máy nhận.
+
+## Kiểm thử tùy chọn
+
+```bash
+.venv/bin/python -m pip install -r tools/requirements/dev.txt
+.venv/bin/python -m pytest tools/tests/test_shared_baseline_training.py tools/tests/test_neural_padding.py -q
+```
+
+Đánh giá ảnh hưởng của dữ liệu mới và sửa padding bằng các run có ghi phiên bản riêng; không ghi đè kết quả cũ. Khi ablation chỉ xét chia sẻ SC head, cần cùng dropout và cùng quy trình chọn ngưỡng trên Dev cho hai Joint.
