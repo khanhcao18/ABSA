@@ -6,6 +6,13 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
+from absa.models.padding import (
+    MASKED_PADDING,
+    configure_padding,
+    masked_softmax,
+    packed_lstm,
+    sequence_mask,
+)
 from absa.models.utils import format_predictions
 
 EMBEDDING_DIM = 300
@@ -66,7 +73,7 @@ class Attention(nn.Module):
         if self.weight is not None:
             self.weight.data.uniform_(-stdv, stdv)
 
-    def forward(self, k, q):
+    def forward(self, k, q, mask=None):
         if len(q.shape) == 2:
             q = torch.unsqueeze(q, dim=1)
         if len(k.shape) == 2:
@@ -91,7 +98,11 @@ class Attention(nn.Module):
             score = torch.bmm(qw, kt)
         else:
             raise RuntimeError("invalid score_function")
-        score = F.softmax(score, dim=-1)
+        if mask is None:
+            score = F.softmax(score, dim=-1)
+        else:
+            key_mask = mask.repeat(self.n_head, 1).unsqueeze(1)
+            score = masked_softmax(score, key_mask)
         # in sentiment analysis, they focus to the importance of k, so maybe we dont have V  value (intuitively, V is k...)
         output = torch.bmm(score, kx)
         output = torch.cat(torch.split(output, mb_size, dim=0), dim=-1)
@@ -124,10 +135,10 @@ class NoQueryAttention(Attention):
         stdv = 1.0 / math.sqrt(self.embed_dim)
         self.q.data.uniform_(-stdv, stdv)
 
-    def forward(self, k, **kwargs):
+    def forward(self, k, mask=None, **kwargs):
         mb_size = k.shape[0]
         q = self.q.expand(mb_size, -1, -1)
-        return super(NoQueryAttention, self).forward(k, q)
+        return super(NoQueryAttention, self).forward(k, q, mask=mask)
 
 
 class ATAE_LSTM(nn.Module):
@@ -138,12 +149,18 @@ class ATAE_LSTM(nn.Module):
         embedding_dim=EMBEDDING_DIM,
         polarities_dim=3,
         num_aspects=10,
+        *,
+        padding_semantics=MASKED_PADDING,
+        pad_token_id=1,
     ):
         super(ATAE_LSTM, self).__init__()
 
         self.embed = nn.Embedding.from_pretrained(
             torch.as_tensor(embed_matrix, dtype=torch.float).detach().clone()
         )
+        self.padding_semantics = padding_semantics
+        self.pad_token_id = pad_token_id
+        configure_padding(self.embed, padding_semantics, pad_token_id)
         self.hidden_dim = hidden_dim
         self.embedding_dim = embedding_dim
         self.num_aspects = num_aspects
@@ -168,17 +185,22 @@ class ATAE_LSTM(nn.Module):
         self.category_loss = nn.BCEWithLogitsLoss()
         self.sentiment_loss = nn.CrossEntropyLoss(ignore_index=-1)
 
-    def forward(self, text_indices, labels=None, threshold=0.25):
+    def forward(self, text_indices, labels=None, threshold=0.25, mask=None):
+        if self.padding_semantics == MASKED_PADDING:
+            mask = sequence_mask(text_indices, mask, self.pad_token_id)
         x = self.embed(text_indices)
-        h, _ = self.lstm(x)
-        _, score = self.attention(h)
-        pooled_output = torch.bmm(score, h).squeeze(dim=1)  # Shape: (batch_size, hidden_dim)
+        if self.padding_semantics == MASKED_PADDING:
+            h = packed_lstm(self.lstm, x, mask)
+            _, score = self.attention(h, mask=mask)
+        else:
+            h, _ = self.lstm(x)
+            _, score = self.attention(h)
+        pooled_output = torch.bmm(score, h).squeeze(dim=1)
 
         final_category_outputs = []
         final_sentiment_outputs = []
 
         for i in range(self.num_aspects):
-            # Category and sentiment predictions
             category_output = self.category_fcs[i](pooled_output)
             sentiment_output = self.sentiment_fc[i](pooled_output)
             final_category_outputs.append(category_output)

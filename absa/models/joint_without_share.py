@@ -4,6 +4,13 @@ import torch
 from torch import nn
 from torch.nn.functional import softmax
 
+from absa.models.padding import (
+    MASKED_PADDING,
+    configure_padding,
+    masked_softmax,
+    packed_lstm,
+    sequence_mask,
+)
 from absa.models.utils import format_predictions
 
 EMBEDDING_DIM = 300
@@ -58,9 +65,20 @@ def element_wise_mul(input1, input2, return_not_sum_result=False):
 
 
 class Cae(nn.Module):
-    def __init__(self, word_embedder, categories, polarities):
+    def __init__(
+        self,
+        word_embedder,
+        categories,
+        polarities,
+        *,
+        padding_semantics=MASKED_PADDING,
+        pad_token_id=1,
+    ):
         super().__init__()
         self.word_embedder = word_embedder
+        self.padding_semantics = padding_semantics
+        self.pad_token_id = pad_token_id
+        configure_padding(self.word_embedder, padding_semantics, pad_token_id)
         self.category_num = len(categories)
         self.polarity_num = len(polarities)
         self.category_loss = nn.BCEWithLogitsLoss()
@@ -95,6 +113,8 @@ class Cae(nn.Module):
         )
 
     def forward(self, tokens, labels, mask, threshold=0.25):
+        if self.padding_semantics == MASKED_PADDING:
+            mask = sequence_mask(tokens, mask, self.pad_token_id)
         word_embeddings = self.word_embedder(tokens)
         word_embeddings = self.dropout_after_embedding(word_embeddings)
 
@@ -111,13 +131,20 @@ class Cae(nn.Module):
 
             category_output = category_output.unsqueeze(1)
             sentiment_alpha = torch.matmul(category_output, embeddings.transpose(1, 2)).squeeze(1)
-            sentiment_alpha = softmax(sentiment_alpha, dim=-1)
+            sentiment_alpha = (
+                masked_softmax(sentiment_alpha, mask)
+                if self.padding_semantics == MASKED_PADDING
+                else softmax(sentiment_alpha, dim=-1)
+            )
             sentiment_output = torch.matmul(sentiment_alpha.unsqueeze(1), word_embeddings).squeeze(
                 1
             )
             embedding_layer_sentiment_outputs.append(sentiment_output)
 
-        lstm_result, _ = self.lstm(word_embeddings)
+        if self.padding_semantics == MASKED_PADDING:
+            lstm_result = packed_lstm(self.lstm, word_embeddings, mask)
+        else:
+            lstm_result, _ = self.lstm(word_embeddings)
         lstm_result = self.dropout_after_lstm(lstm_result)
 
         lstm_layer_category_outputs = []
@@ -130,7 +157,11 @@ class Cae(nn.Module):
 
             category_output = category_output.unsqueeze(1)
             sentiment_alpha = torch.matmul(category_output, lstm_result.transpose(1, 2)).squeeze(1)
-            sentiment_alpha = softmax(sentiment_alpha, dim=-1)
+            sentiment_alpha = (
+                masked_softmax(sentiment_alpha, mask)
+                if self.padding_semantics == MASKED_PADDING
+                else softmax(sentiment_alpha, dim=-1)
+            )
             sentiment_output = torch.matmul(sentiment_alpha.unsqueeze(1), lstm_result).squeeze(1)
             lstm_layer_sentiment_outputs.append(sentiment_output)
 

@@ -59,6 +59,10 @@ Các lệnh `python -m absa.cli.<tên_lệnh>` cũ vẫn hoạt động. Script 
 `tools/scripts/train_transformers_local.sh`; thư viện bổ sung nằm trong
 `tools/requirements/`. Xem [hướng dẫn huấn luyện](docs/TRAINING.md).
 
+Các lần train neural mới dùng xử lý padding **masked-v2**, giữ nguyên kiến trúc
+baseline. Xem [bộ code dùng chung và phân công train](docs/BASELINE_PADDING_V2.md)
+để kiểm tra snapshot và chạy ba baseline / hai Joint trên hai máy.
+
 ## Dữ liệu, trọng số và kết quả
 
 | Đường dẫn | Nội dung |

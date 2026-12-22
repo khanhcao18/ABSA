@@ -1,5 +1,14 @@
 # Reproducible Vietnamese ABSA training
 
+## Current padding update
+
+New neural runs use **masked-v2**: packed LSTM/BiLSTM sequences, masked pooling
+and attention, and the tokenizer's recorded padding ID. Layers, dimensions,
+heads, losses and default hyperparameters are unchanged. Historical checkpoints
+without this metadata retain **legacy-v1** behavior when loaded. See
+[the shared baseline training guide](BASELINE_PADDING_V2.md) for the verified
+code snapshot and the split of work between the two training machines.
+
 Implemented and tested on 2026-12-11. These commands train models independently from fresh weights. They do not replace the application's model artifacts.
 
 ## What existed and what was missing

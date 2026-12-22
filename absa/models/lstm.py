@@ -2,6 +2,12 @@
 
 from torch import nn
 
+from absa.models.padding import (
+    MASKED_PADDING,
+    configure_padding,
+    packed_lstm,
+    sequence_mask,
+)
 from absa.models.utils import format_predictions
 
 aspect2idx = {
@@ -23,9 +29,20 @@ idx2sentiment = {v: k for k, v in sentiment2idx.items()}
 
 
 class Cae(nn.Module):
-    def __init__(self, word_embedder, categories, polarities):
+    def __init__(
+        self,
+        word_embedder,
+        categories,
+        polarities,
+        *,
+        padding_semantics=MASKED_PADDING,
+        pad_token_id=1,
+    ):
         super().__init__()
         self.word_embedder = word_embedder
+        self.padding_semantics = padding_semantics
+        self.pad_token_id = pad_token_id
+        configure_padding(self.word_embedder, padding_semantics, pad_token_id)
         self.category_num = len(categories)
         self.polarity_num = len(polarities)
         self.category_loss = nn.BCEWithLogitsLoss()
@@ -50,15 +67,21 @@ class Cae(nn.Module):
         )
 
     def forward(self, tokens, labels, mask, threshold=0.4):
+        if self.padding_semantics == MASKED_PADDING:
+            mask = sequence_mask(tokens, mask, self.pad_token_id)
         word_embeddings = self.word_embedder(tokens)
 
-        lstm_result, _ = self.lstm(word_embeddings)
+        if self.padding_semantics == MASKED_PADDING:
+            lstm_result = packed_lstm(self.lstm, word_embeddings, mask)
+        else:
+            lstm_result, _ = self.lstm(word_embeddings)
         lstm_result = self.dropout_after_lstm(lstm_result)
 
-        # Pool the LSTM output (mean pooling) for each token's hidden states
-        pooled_output = lstm_result.mean(dim=1)  # batch_size * embed_size
-        # print(pooled_output)
-        # print(pooled_output.shape)
+        if self.padding_semantics == MASKED_PADDING:
+            pooled_output = (lstm_result * mask.unsqueeze(-1)).sum(dim=1)
+            pooled_output = pooled_output / mask.sum(dim=1, keepdim=True)
+        else:
+            pooled_output = lstm_result.mean(dim=1)
         final_category_outputs = []
         final_sentiment_outputs = []
         for i in range(self.category_num):

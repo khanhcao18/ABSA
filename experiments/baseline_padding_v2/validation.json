@@ -1,0 +1,57 @@
+{
+  "release_id": "baseline-padding-v2",
+  "targeted_tests": {
+    "command": ".venv/bin/python -m pytest tools/tests/test_neural_padding.py tools/tests/test_training.py tools/tests/test_inference.py -q",
+    "passed": 82,
+    "failed": 0,
+    "includes": "Padding amount/content and batch-composition invariance; zero padded attention and gradients; optimizer steps; parameter shape parity; checkpoint roundtrip; actual two-epoch train and evaluator roundtrip for each of four models."
+  },
+  "full_suite": {
+    "command": ".venv/bin/python -m pytest tools/tests experiments/exp02_aspect_complexity/tests -q",
+    "passed": 213,
+    "failed": 2,
+    "unrelated_failures": [
+      {
+        "test": "test_exactly_five_visible_top_level_directories",
+        "reason": "Existing submission directory is additional to the five source directories; directory left untouched."
+      },
+      {
+        "test": "test_interrupted_epoch_resume_matches_uninterrupted_weights[True-2]",
+        "reason": "Transformer multi-worker test blocked by environment: torch_shm_manager Operation not permitted."
+      }
+    ]
+  },
+  "legacy_checkpoint_comparison": {
+    "models": [
+      "LSTM Raw",
+      "LSTM + Attention",
+      "Joint Model Share",
+      "Joint Model w/o Share"
+    ],
+    "result": "Exact equality of aspect/sentiment logits and decisions against HEAD definitions using identical original serving weights on a fixed padded input."
+  },
+  "code_quality": {
+    "ruff_check": "passed for changed Python scope",
+    "ruff_format_check": "passed",
+    "git_diff_check": "passed"
+  },
+  "exported_zip": {
+    "path": "experiments/baseline_padding_v2/baseline-padding-v2-code.zip",
+    "bytes": 1225427,
+    "sha256": "c3ddfa81bd666ff566268fb66d4ba477473388a9cafdf00eeef1acf3c2becb23",
+    "clean_extract_code_verifier": "passed",
+    "clean_extract_cli_help": "passed",
+    "clean_extract_padding_tests": {
+      "passed": 37,
+      "deselected_legacy_weight_tests": 4
+    },
+    "altered_hash_manifest_rejected": true
+  },
+  "hardware": {
+    "cpu": "tested",
+    "mps": "unavailable in execution environment; not tested",
+    "cuda": "unavailable in execution environment; not tested"
+  },
+  "full_training_started": false,
+  "dataset_labels_modified": false
+}

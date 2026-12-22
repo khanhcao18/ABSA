@@ -149,6 +149,8 @@ def get_tokenizer():
 def _load_model(key):
     import torch
 
+    from absa.models.padding import LEGACY_PADDING
+
     key = canonical_model(key)
     if key not in NEURAL_MODELS:
         raise InferenceError("SVM dùng loader và vectorizer riêng.")
@@ -164,10 +166,15 @@ def _load_model(key):
     embedding_key = "embed.weight" if key == "LSTM + Attention" else "word_embedder.weight"
     weights = state[embedding_key]
     if key == "LSTM + Attention":
-        model = module.ATAE_LSTM(torch.empty_like(weights))
+        model = module.ATAE_LSTM(torch.empty_like(weights), padding_semantics=LEGACY_PADDING)
     else:
         embedding = torch.nn.Embedding(*weights.shape)
-        model = getattr(module, spec.network)(embedding, module.aspect2idx, module.sentiment2idx)
+        model = getattr(module, spec.network)(
+            embedding,
+            module.aspect2idx,
+            module.sentiment2idx,
+            padding_semantics=LEGACY_PADDING,
+        )
     model.load_state_dict(state, strict=True)
     if set(module.aspect2idx) != set(ASPECT_LABELS) or set(module.sentiment2idx) != set(
         SENTIMENT_LABELS
@@ -270,17 +277,15 @@ def predict(comment, model_choice="Joint Model Share", threshold=None):
             raise InferenceError(
                 "Văn bản chứa token không được checkpoint hỗ trợ. Kiểm tra đúng tokenizer."
             )
-        # Keep trained padding/pooling semantics; do not silently change masking.
+        # This loader serves preserved weights-only checkpoints in legacy-v1.
+        # New run loaders reconstruct masked-v2 from the saved training config.
         with torch.inference_mode():
-            if key == "LSTM + Attention":
-                output = model(tokens, threshold=threshold)
-            else:
-                output = model(
-                    tokens,
-                    labels=None,
-                    mask=encoding["attention_mask"].to(device),
-                    threshold=threshold,
-                )
+            output = model(
+                tokens,
+                labels=None,
+                mask=encoding["attention_mask"].to(device),
+                threshold=threshold,
+            )
         if (
             output["aspect_scores"].shape != (1, 10)
             or output["sentiment_scores"].shape != (1, 10, 3)

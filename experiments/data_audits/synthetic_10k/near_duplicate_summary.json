@@ -1,0 +1,24 @@
+{
+  "method": "TF-IDF character-within-word ngrams 3..5, lowercased, accent/punctuation insensitive; top-1 candidate per synthetic row within synthetic and across references; similarity is a screening signal, not proof of duplication or leakage",
+  "feature_count": 12713,
+  "threshold_counts": {
+    "0.85": {
+      "synthetic_rows_with_internal_neighbor": 35,
+      "synthetic_rows_with_reference_neighbor": 0
+    },
+    "0.9": {
+      "synthetic_rows_with_internal_neighbor": 10,
+      "synthetic_rows_with_reference_neighbor": 0
+    },
+    "0.95": {
+      "synthetic_rows_with_internal_neighbor": 6,
+      "synthetic_rows_with_reference_neighbor": 0
+    },
+    "0.98": {
+      "synthetic_rows_with_internal_neighbor": 2,
+      "synthetic_rows_with_reference_neighbor": 0
+    }
+  },
+  "reference_max_similarity": 0.8120230436325073,
+  "exported_candidate_pairs": 17
+}

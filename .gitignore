@@ -7,6 +7,7 @@ __pycache__/
 .gradio/
 .env
 .DS_Store
+submission/
 experiments/**/best.pt
 experiments/**/last.pt
 experiments/**/epoch_*.pt

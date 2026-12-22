@@ -14,6 +14,7 @@ from torch.utils.data import DataLoader
 from tqdm.auto import tqdm
 
 from absa.core.evaluation import SENTIMENT_INDEX, scores
+from absa.models.padding import MASKED_PADDING
 from absa.models.svm import ASPECTS
 from absa.paths import resolve_path
 from training.data import encode_frame, ensure_disjoint, read_split, sha256, transform_for
@@ -131,6 +132,10 @@ def run_pass(
 
 
 def train_neural(config, tokenizer):
+    config.setdefault("padding_semantics", MASKED_PADDING)
+    config.setdefault("pad_token_id", tokenizer.pad_token_id)
+    if config["pad_token_id"] != tokenizer.pad_token_id:
+        raise ValueError("Configured padding ID differs from the training tokenizer.")
     output = Path(config["output"])
     if output.exists() and any(output.iterdir()):
         raise ValueError(
@@ -196,6 +201,7 @@ def train_neural(config, tokenizer):
             for p in [
                 Path(module.__file__),
                 Path("absa/models/utils.py"),
+                Path("absa/models/padding.py"),
                 Path("absa/core/preprocessing.py"),
                 Path(__file__),
                 Path(__file__).with_name("models.py"),

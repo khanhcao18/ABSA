@@ -9,6 +9,7 @@ import numpy as np
 import torch
 
 from absa.core.inference import NEURAL_MODELS
+from absa.models.padding import LEGACY_PADDING, configure_padding
 from training.data import sha256
 
 
@@ -40,6 +41,12 @@ def choose_device(request):
 
 
 def make_model(config):
+    # Old saved runs have no version field. The training runner stamps new runs
+    # before reaching here; missing metadata must retain historical behavior.
+    padding_options = dict(
+        padding_semantics=config.get("padding_semantics", LEGACY_PADDING),
+        pad_token_id=config.get("pad_token_id", 1),
+    )
     key = config["model"]
     spec = NEURAL_MODELS[key]
     module = import_module(spec.module)
@@ -49,13 +56,17 @@ def make_model(config):
     weights = torch.empty(config["vocab_size"], dim)
     torch.nn.init.normal_(weights, mean=0, std=0.1)
     if key == "LSTM + Attention":
-        model = module.ATAE_LSTM(weights, hidden_dim=config["hidden_dim"], embedding_dim=dim)
+        model = module.ATAE_LSTM(
+            weights, hidden_dim=config["hidden_dim"], embedding_dim=dim, **padding_options
+        )
         embedding = model.embed
     else:
         embedding = torch.nn.Embedding(config["vocab_size"], dim)
         with torch.no_grad():
             embedding.weight.copy_(weights)
-        model = getattr(module, spec.network)(embedding, module.aspect2idx, module.sentiment2idx)
+        model = getattr(module, spec.network)(
+            embedding, module.aspect2idx, module.sentiment2idx, **padding_options
+        )
     embedding.weight.requires_grad_(not config.get("freeze_embeddings", False))
     if config.get("dropout") is not None:
         for layer in model.modules():
@@ -74,6 +85,11 @@ def initialize_embeddings(model, config, matrix_path=None):
             )
         with torch.no_grad():
             embedding.weight.copy_(torch.as_tensor(matrix, dtype=torch.float32))
+        configure_padding(
+            embedding,
+            config.get("padding_semantics", LEGACY_PADDING),
+            config.get("pad_token_id", 1),
+        )
         return dict(
             kind="external_matrix",
             path=str(Path(matrix_path).resolve()),
@@ -87,6 +103,4 @@ def initialize_embeddings(model, config, matrix_path=None):
 
 
 def forward(model, key, ids, mask, labels, threshold):
-    if key == "LSTM + Attention":
-        return model(ids, labels=labels, threshold=threshold)
     return model(ids, labels=labels, mask=mask, threshold=threshold)

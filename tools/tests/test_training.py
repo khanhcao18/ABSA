@@ -58,8 +58,8 @@ def test_absent_sentiments_are_ignored_without_nan_loss(key):
     assert torch.isfinite(output["loss"])
 
 
-@pytest.fixture(scope="module")
-def trained_run(tmp_path_factory):
+@pytest.fixture(scope="module", params=list(NEURAL_MODELS))
+def trained_run(tmp_path_factory, request):
     root = tmp_path_factory.mktemp("actual-training")
     pd.DataFrame(
         {
@@ -85,13 +85,13 @@ def trained_run(tmp_path_factory):
     ).to_csv(root / "dev.csv", index=False)
     tokenizer = get_tokenizer()
     config = dict(
-        model="LSTM Raw",
+        model=request.param,
         train=str(root / "train.csv"),
         dev=str(root / "dev.csv"),
         output=str(root / "first"),
         embedding_dim=8,
         hidden_dim=4,
-        vocab_size=len(tokenizer),
+        vocab_size=tokenizer.vocab_size if request.param == "LSTM + Attention" else len(tokenizer),
         freeze_embeddings=False,
         epochs=2,
         batch_size=2,
@@ -134,6 +134,9 @@ def test_actual_logs_best_epoch_and_reproducible_weights(trained_run):
     assert [r["train_loss"] for r in first] == [r["train_loss"] for r in second]
     saved = torch.load(root / "first/best.pt", weights_only=True, map_location="cpu")
     repeated = torch.load(root / "second/best.pt", weights_only=True, map_location="cpu")
+    assert saved["config"]["padding_semantics"] == "masked-v2"
+    assert saved["config"]["pad_token_id"] == 1
+    assert "absa/models/padding.py" in saved["config"]["source_hashes"]
     best = max(first, key=lambda r: r["selection_value"])
     assert saved["epoch"] == best["epoch"]
     assert saved["selection_value"] == best["selection_value"]

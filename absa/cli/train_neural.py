@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 
 from absa.core.inference import NEURAL_MODELS, get_tokenizer
+from absa.models.padding import MASKED_PADDING
 from training.engine import METRICS, train_neural
 
 
@@ -84,6 +85,8 @@ def main():
         else (300 if args.model == "LSTM + Attention" else 150),
         vocab_size=tokenizer.vocab_size if args.model == "LSTM + Attention" else len(tokenizer),
         max_tokens=128,
+        padding_semantics=MASKED_PADDING,
+        pad_token_id=tokenizer.pad_token_id,
         preprocessing=NEURAL_MODELS[args.model].preprocessing,
     )
     train_neural(config, tokenizer)

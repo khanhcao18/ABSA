@@ -1,0 +1,18 @@
+﻿kind,cosine_similarity,synthetic_index,synthetic_comment,synthetic_label,other_split,other_index,other_comment,other_label
+internal,1.0,566,Bộ nhớ rộng thênh thang 👍,{STORAGE#Positive};,synthetic,8556,Bộ nhớ rọng thênh thang,{STORAGE#Positive};
+internal,0.952131,1394,Màn đẹp xuất sắc luôn,{SCREEN#Positive};,synthetic,5364,May dep xuat sac luon,{DESIGN#Positive};
+internal,0.951424,1705,Chạy không nhanh không chậm hà,{PERFORMANCE#Neutral};,synthetic,5773,Chạy không nhanh không chậm :)),{PERFORMANCE#Neutral};
+internal,0.944412,1262,Rẻ quá trời luôn =)),{PRICE#Positive};,synthetic,2995,Gia re qua troi luon,{PRICE#Positive};
+internal,0.937466,2636,Đắt cắt cổ luôn trời ạ!,{PRICE#Negative};,synthetic,6454,"Trời đất, đắt cắt cổ luôn!",{PRICE#Negative};
+internal,0.899222,5205,128GB bộ nhớ nha 📱,{STORAGE#Neutral};,synthetic,6961,Bộ nhớ máy là 128GB.,{STORAGE#Neutral};
+internal,0.890602,70,Loa ngoài rất to và hay.,{FEATURES#Positive};,synthetic,9214,Loa ngoài rất to và rõ.,{FEATURES#Positive};
+internal,0.884842,1689,"Pin chán lắm, tụt vèo vèo.",{BATTERY#Negative};,synthetic,1898,"Chụp mờ tịt, pin thì tụt vèo vèo, chán lắm",{CAMERA#Negative};{BATTERY#Negative};
+internal,0.869337,361,"Mắc quá xá, tiếc hùi hụi luôn á.",{PRICE#Negative};,synthetic,8841,"Giá gì mắc quá trời quá đất, thầy tiếc hùi hụi luôn",{PRICE#Negative};
+internal,0.867434,3512,"Máy chạy lúc nhanh lúc chậm, hổng có gì để nói",{PERFORMANCE#Neutral};,synthetic,5322,máy chạy lúc nhanh lúc chậm,{PERFORMANCE#Neutral};
+internal,0.867361,1195,Đẹp hơn máy cũ hẳn,{DESIGN#Positive};,synthetic,5565,Chụp đẹp hơn hẳn máy cũ,{CAMERA#Positive};
+internal,0.862252,2335,Đẹp hơn máy cũ nhiều,{DESIGN#Positive};,synthetic,6462,Màn đẹp hơn con cũ nhiều,{SCREEN#Positive};
+internal,0.862216,2221,bộ nhớ rộng tha hồ lưu,{STORAGE#Positive};,synthetic,3592,"bộ nhớ rộng, lưu thả ga",{STORAGE#Positive};
+internal,0.861257,9304,Màn hình thì cũng như mọi máy khác thôi.,{SCREEN#Neutral};,synthetic,9470,màn thì cũng như mấy máy khác thôi à,{SCREEN#Neutral};
+internal,0.854855,2348,Bản tôi mua là 128GB.,{STORAGE#Neutral};,synthetic,4310,Máy có bản 128GB.,{STORAGE#Neutral};
+internal,0.853372,6419,Vân tay nhạy hơn hẳn con cũ,{FEATURES#Positive};,synthetic,9975,Vân tay nhạy hơn máy cũ,{FEATURES#Positive};
+internal,0.852243,1501,pin không trâu không yếu,{BATTERY#Neutral};,synthetic,6783,"Pin: một ngày. Không trâu, không yếu gì",{BATTERY#Neutral};

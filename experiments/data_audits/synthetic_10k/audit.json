@@ -1,0 +1,334 @@
+{
+  "source": "data/datasets/supplemental/Synthetic_10k.csv",
+  "sha256": "f50a0f98f7511243ceda44ad7466a0c1a88a9c1f5ff435352b9876214b891779",
+  "rows": 10000,
+  "columns": [
+    "index",
+    "comment",
+    "n_star",
+    "date_time",
+    "label"
+  ],
+  "invalid_labels": [],
+  "repeated_label_entry_rows": [],
+  "empty_comments": 0,
+  "empty_labels": 0,
+  "blank_optional_fields": {
+    "n_star": 10000,
+    "date_time": 10000
+  },
+  "duplicate_ids": 0,
+  "index_sequence_0_to_n_minus_1": true,
+  "sentiment_counts": {
+    "Neutral": 10000,
+    "Positive": 10000,
+    "Negative": 10000
+  },
+  "aspects_per_review": {
+    "1": 1300,
+    "2": 2200,
+    "3": 3000,
+    "4": 2200,
+    "5": 1300
+  },
+  "sentiment_combinations": {
+    "Neutral + Positive": 1689,
+    "Negative + Neutral": 1729,
+    "Neutral": 779,
+    "Positive": 869,
+    "Negative + Positive": 1626,
+    "Negative + Neutral + Positive": 2478,
+    "Negative": 830
+  },
+  "aspect_sentiment_counts": {
+    "BATTERY": {
+      "Positive": 1000,
+      "Neutral": 1000,
+      "Negative": 1000
+    },
+    "CAMERA": {
+      "Positive": 1000,
+      "Neutral": 1000,
+      "Negative": 1000
+    },
+    "DESIGN": {
+      "Positive": 1000,
+      "Neutral": 1000,
+      "Negative": 1000
+    },
+    "FEATURES": {
+      "Positive": 1000,
+      "Neutral": 1000,
+      "Negative": 1000
+    },
+    "GENERAL": {
+      "Positive": 1000,
+      "Neutral": 1000,
+      "Negative": 1000
+    },
+    "PERFORMANCE": {
+      "Positive": 1000,
+      "Neutral": 1000,
+      "Negative": 1000
+    },
+    "PRICE": {
+      "Positive": 1000,
+      "Neutral": 1000,
+      "Negative": 1000
+    },
+    "SCREEN": {
+      "Positive": 1000,
+      "Neutral": 1000,
+      "Negative": 1000
+    },
+    "SER&ACC": {
+      "Positive": 1000,
+      "Neutral": 1000,
+      "Negative": 1000
+    },
+    "STORAGE": {
+      "Positive": 1000,
+      "Neutral": 1000,
+      "Negative": 1000
+    }
+  },
+  "duplicates": {
+    "normalized": {
+      "unique_texts": 10000,
+      "duplicate_groups": 0,
+      "extra_rows": 0,
+      "conflicting_label_groups": 0,
+      "empty_inputs": 0
+    },
+    "punctuation_accent_insensitive": {
+      "unique_texts": 9999,
+      "duplicate_groups": 1,
+      "extra_rows": 1,
+      "conflicting_label_groups": 0,
+      "empty_inputs": 0
+    },
+    "neural_preprocessing": {
+      "unique_texts": 10000,
+      "duplicate_groups": 0,
+      "extra_rows": 0,
+      "conflicting_label_groups": 0,
+      "empty_inputs": 0
+    },
+    "attention_preprocessing": {
+      "unique_texts": 10000,
+      "duplicate_groups": 0,
+      "extra_rows": 0,
+      "conflicting_label_groups": 0,
+      "empty_inputs": 0
+    },
+    "svm_preprocessing": {
+      "unique_texts": 10000,
+      "duplicate_groups": 0,
+      "extra_rows": 0,
+      "conflicting_label_groups": 0,
+      "empty_inputs": 0
+    }
+  },
+  "overlap": {
+    "original_train": {
+      "path": "data/datasets/UIT-ViSFD/Train.csv",
+      "rows": 7786,
+      "methods": {
+        "normalized": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "punctuation_accent_insensitive": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "neural_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "attention_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "svm_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        }
+      }
+    },
+    "active_train": {
+      "path": "experiments/splits/derived_seed42/train.csv",
+      "rows": 6813,
+      "methods": {
+        "normalized": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "punctuation_accent_insensitive": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "neural_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "attention_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "svm_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        }
+      }
+    },
+    "active_dev": {
+      "path": "experiments/splits/derived_seed42/dev.csv",
+      "rows": 973,
+      "methods": {
+        "normalized": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "punctuation_accent_insensitive": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "neural_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "attention_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "svm_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        }
+      }
+    },
+    "original_test": {
+      "path": "data/datasets/UIT-ViSFD/Test.csv",
+      "rows": 2224,
+      "methods": {
+        "normalized": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "punctuation_accent_insensitive": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "neural_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "attention_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "svm_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        }
+      }
+    },
+    "official_dev_reference": {
+      "path": "experiments/exp01b_sota/cache/official_dataset_reference/Dev.csv",
+      "rows": 1112,
+      "methods": {
+        "normalized": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "punctuation_accent_insensitive": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "neural_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "attention_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        },
+        "svm_preprocessing": {
+          "synthetic_rows": 0,
+          "reference_rows": 0
+        }
+      }
+    }
+  },
+  "text_statistics": {
+    "characters": {
+      "0": 14.0,
+      "0.5": 126.0,
+      "0.9": 245.0,
+      "0.95": 283.0,
+      "0.99": 353.0,
+      "1": 466.0
+    },
+    "no_vietnamese_diacritics_rows": 198,
+    "replacement_character_rows": 0,
+    "control_character_rows": 0,
+    "over_5000_characters": 0
+  },
+  "token_lengths": {
+    "neural_preprocessing": {
+      "over_128": 0,
+      "percentiles": {
+        "0": 4.0,
+        "0.5": 30.0,
+        "0.9": 55.0,
+        "0.95": 63.0,
+        "0.99": 78.0,
+        "1": 111.0
+      }
+    },
+    "attention_preprocessing": {
+      "over_128": 0,
+      "percentiles": {
+        "0": 6.0,
+        "0.5": 33.0,
+        "0.9": 60.0,
+        "0.95": 69.0,
+        "0.99": 86.0,
+        "1": 111.0
+      }
+    }
+  },
+  "manual_review_sample_size": 149,
+  "semantic_screening": {
+    "method": "Manual content screening by assistant, deterministic stratified sample up to 5 rows per aspect/sentiment cell, plus targeted inspection. No independent second annotator or original annotation guidelines consulted. Not an estimate of semantic label accuracy.",
+    "screened_sample_rows": 149,
+    "flagged_rows_total_including_targeted_examples": 13,
+    "flags_file": "manual_flags.csv",
+    "source_modified": false
+  },
+  "near_duplicates": {
+    "method": "TF-IDF character-within-word ngrams 3..5, lowercased, accent/punctuation insensitive; top-1 candidate per synthetic row within synthetic and across references; similarity is a screening signal, not proof of duplication or leakage",
+    "feature_count": 12713,
+    "threshold_counts": {
+      "0.85": {
+        "synthetic_rows_with_internal_neighbor": 35,
+        "synthetic_rows_with_reference_neighbor": 0
+      },
+      "0.9": {
+        "synthetic_rows_with_internal_neighbor": 10,
+        "synthetic_rows_with_reference_neighbor": 0
+      },
+      "0.95": {
+        "synthetic_rows_with_internal_neighbor": 6,
+        "synthetic_rows_with_reference_neighbor": 0
+      },
+      "0.98": {
+        "synthetic_rows_with_internal_neighbor": 2,
+        "synthetic_rows_with_reference_neighbor": 0
+      }
+    },
+    "reference_max_similarity": 0.8120230436325073,
+    "exported_candidate_pairs": 17
+  }
+}
