@@ -1,0 +1,84 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 7.956057346541445,
+    "train_acd_loss": 2.416582375642539,
+    "train_sc_loss": 5.5394749734319175,
+    "val_loss": 6.485862003691027,
+    "val_acd_loss": 2.479980212198867,
+    "val_sc_loss": 4.005881805459127,
+    "val_acd_f1": 78.4975,
+    "val_sc_f1": 64.0647,
+    "selection_value": 78.4975,
+    "epoch_seconds": 149.9280703337863,
+    "train_seconds": 147.95507591590285,
+    "dev_seconds": 1.9546647500246763,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 88.515,
+      "acd_per_aspect_positive_macro_f1": 78.4975,
+      "sc_flat_macro_with_absence_f1": 71.177,
+      "sc_gold_aspects_macro_f1": 72.171,
+      "sc_end_to_end_three_polarities_macro_f1": 64.0647
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 269,
+      "detected_per_aspect": {
+        "BATTERY": 448,
+        "CAMERA": 293,
+        "DESIGN": 151,
+        "FEATURES": 333,
+        "GENERAL": 746,
+        "PERFORMANCE": 578,
+        "PRICE": 285,
+        "SCREEN": 180,
+        "SER&ACC": 299,
+        "STORAGE": 28
+      },
+      "samples": 973,
+      "embedding_norm": 312.80926513671875,
+      "embedding_norm_ratio": 1.0099355669531727,
+      "lstm_input_norm": 23.04277229309082
+    }
+  },
+  {
+    "epoch": 2,
+    "train_loss": 3.5703483543794188,
+    "train_acd_loss": 1.3045488724332488,
+    "train_sc_loss": 2.2657994842717897,
+    "val_loss": 5.442406006486664,
+    "val_acd_loss": 1.9218518074835438,
+    "val_sc_loss": 3.5205542056190513,
+    "val_acd_f1": 81.0959,
+    "val_sc_f1": 67.9964,
+    "selection_value": 81.0959,
+    "epoch_seconds": 133.6877469168976,
+    "train_seconds": 131.60532499942929,
+    "dev_seconds": 2.070273833349347,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.6159,
+      "acd_per_aspect_positive_macro_f1": 81.0959,
+      "sc_flat_macro_with_absence_f1": 74.4546,
+      "sc_gold_aspects_macro_f1": 75.256,
+      "sc_end_to_end_three_polarities_macro_f1": 67.9964
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 262,
+      "detected_per_aspect": {
+        "BATTERY": 474,
+        "CAMERA": 299,
+        "DESIGN": 150,
+        "FEATURES": 374,
+        "GENERAL": 763,
+        "PERFORMANCE": 588,
+        "PRICE": 288,
+        "SCREEN": 158,
+        "SER&ACC": 292,
+        "STORAGE": 11
+      },
+      "samples": 973,
+      "embedding_norm": 315.54345703125,
+      "embedding_norm_ratio": 1.0187631751762067,
+      "lstm_input_norm": 27.044219970703125
+    }
+  }
+]

@@ -1,6 +1,14 @@
 {
-  "release_id": "baseline-padding-v2-ready-v1",
+  "release_id": "baseline-padding-v2-wd0-v1",
   "padding_semantics": "masked-v2",
+  "training_profile": "neural-wd0-v1",
+  "neural_training_defaults": {
+    "optimizer": "Adam",
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "run_tag": "augmented_v1_padding_v2_wd0"
+  },
   "legacy_checkpoint_semantics": "legacy-v1",
   "dataset_id": "augmented-v1",
   "rows": {
@@ -40,7 +48,7 @@
   },
   "annotation_policy": "Labels/comments preserved as supplied; no automatic semantic relabeling or row deletion.",
   "files": {
-    "README.md": "84fa5b3da321fd7419455c5020bc6923b83d569a0e230e4c0b28b6552d09c7e1",
+    "README.md": "0579ff326f52f113a3809a67130d083103d4ba8947df7d1f10957c7e73e87f38",
     "absa/__init__.py": "a780d4b15513e9ecb28b77b91fd4c163e39d8bf05ab6355f3300828ff3fac930",
     "absa/__main__.py": "0fa9ccdd9379c1a6fea2686571182ccd85620fc2c52e06df1b2de5524e63602d",
     "absa/app/__init__.py": "e90a1543d1d6f43ba127276b33153833d7f1a7cb8f769d1d39079dd1d1a0bde7",
@@ -58,7 +66,7 @@
     "absa/cli/evaluate_trained.py": "bdf1a6fbf42a03f18b5322ae7d18f34f8f43e16a7139322769c0809698855851",
     "absa/cli/evaluate_transformer.py": "b94613b21af4c89ee11b77ebfafce556c4a63c259cf5b0043c80a60ce5109242",
     "absa/cli/run_experiment01.py": "c18783cea9a1fc3ab7c17265e2294a32b5d02cae61f81607abc8ecfe111a4a0b",
-    "absa/cli/train_neural.py": "096b1a0ee0bac46b397815e1832389dff2aec22f6b44f6412bf3ed5fb6e3a0fb",
+    "absa/cli/train_neural.py": "dd73f9749f2f807994b9d272b8b12193d45ea612b6f2cc9507d0077f33a49ad9",
     "absa/cli/train_svm.py": "25e39768122939ef8cbe91ceb1ae8b8128ccc81a99d8062b15357192e833014b",
     "absa/cli/train_transformer.py": "61f55b38ec44a9715a00f7936de96b9f9f3d9faff2cb87b15e5e67290ccf444e",
     "absa/core/__init__.py": "e789a8c9d44cbc3489d37331c802262baf6c19296f705d41ebbd18d87198c6e0",
@@ -82,8 +90,9 @@
     "absa/paths.py": "e1d914bb619f65da6e55a500771b487b1d5b516054bb75c7bc663743a2a4c980",
     "absa/tools.py": "64de78677ef6ffaaa5a5b77677c78f897122b3743da2f101eea717e827218482",
     "absa/training/__init__.py": "adf044918eacef2e2f78f86500387014defd43565ed52dd3ab18645c07291de5",
+    "absa/training/config.py": "de34202c3cfd1ad5e826b6cff4c47865008d2d2a0707de924166211b8a32a46c",
     "absa/training/data.py": "1d1eb79581fec356a449af8b74938412004359a5c59e47cae9fd7100ac3c27ec",
-    "absa/training/engine.py": "fb1db799af72750d860612d6a14d57583808a47dc578947d7d21d517aa56020d",
+    "absa/training/engine.py": "93848aa7da0b614c6d85024c8d572056cdbfa5ae9a7bb2519a0f5d575282a649",
     "absa/training/models.py": "5b0d32fd80fdc4ad9141e68c346c4d7076982b22fa8841a5c3170fd007cc5caa",
     "absa/transformer_absa/__init__.py": "520c51befd125984cdc25ba69b358d801508f5023a0f0c0f1ba25c0301ca1d04",
     "absa/transformer_absa/audit.py": "afacfc8835cedcd7b26700e9edee9ab5dfb1032f6ed2938693651e064f2f4997",
@@ -103,10 +112,11 @@
     "data/tokenizers/bkai-vietnamese-bi-encoder/tokenizer_config.json": "e17ddc0fb2f6563c6d8986006aa971912c079e5b343a1998d9e469a8b5ff8de3",
     "data/tokenizers/bkai-vietnamese-bi-encoder/vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777",
     "docs/BASELINE_ARCHITECTURE_REVIEW.md": "6d348d82c7fe9f89db6966ee809fbf4545424202ac90c82662e37d663c7ec013",
-    "docs/BASELINE_PADDING_V2.md": "076b01e8e19886a4d58c1e89179b2c4784a87ab37071764af53e5d9f1d26f452",
-    "docs/TRAINING.md": "4052c72293617b8790da3aac7ed804db79a8be01cc57cb3f960773be3852f507",
+    "docs/BASELINE_PADDING_V2.md": "44f760e097428e84d38804a074b66fc46d349f42e923168b2897c156fb172f58",
+    "docs/TRAINING.md": "15744b2c6c415fe7997a9dfede8ddea8d7239fb8acdfc4ceeb3cbc877060ba71",
     "experiments/data_audits/synthetic_10k/manual_flags.csv": "a472f4c1f46e5b3b90294a637ef7cbf074fe331d8d1ce9228d8b9f1a9c5be4fd",
     "experiments/exp01_main/clean_test.csv": "df3b95628404ebdbb620cc99eeaaed2aaf242f23a1b37f23575c7ee781c3dc1f",
+    "experiments/pilots/neural_wd0_v1/validation.json": "c53d56cddae09dd1eb834ed015b4014725bd4b154d5cbca49533b5a647cb6bdc",
     "experiments/splits/augmented_v1/dev.csv": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d",
     "experiments/splits/augmented_v1/manifest.json": "7c2a257a574987f5696104fdf1bb3ccb17cf85acbfe3652ddb96c826a13fd809",
     "experiments/splits/augmented_v1/train.csv": "32a2d725a4f89f5acf41a9ee0c31bc1ed75c86fd9cd4b42e8c7fad37ef2f81dd",
@@ -121,13 +131,14 @@
     "tools/requirements/dev.txt": "b4c067261df6a4b5722fb65cbd69170358098ab47551113b481d16edfd22d385",
     "tools/requirements/training.txt": "a1f2dd0805a474ddacf476a5300dab5b51278fdeeeb062beed17c9efb2ea985a",
     "tools/requirements/transformers.txt": "e04f35708629be09167eb6b6dd096e285f6d6d267df962e3c00345c37cb6d550",
-    "tools/scripts/freeze_baseline_release.py": "563d63e0d3fd4602830f4b8deaba8b0b25e3b0c620c7f0fbb2c7b2e7e3f475d5",
+    "tools/scripts/freeze_baseline_release.py": "47b11956e942e1949ea8aad968a36807bb8a8ae3e6fb82e881a9cf031e7dce98",
     "tools/scripts/prepare_baseline_data.py": "e0a9538f817a04d0a78938367d99a4f045cd6ebe36d3683d1ff513240c8b3f4f",
-    "tools/scripts/train_baseline_group.py": "3f02e8e9b806f72a8d8021fbb1ab78b67dad620f1836a4c6c7aeb7525c9d502b",
-    "tools/scripts/verify_baseline_code.py": "6cc26e274e426ba442e6acd47ff82670ab997964ebaed36270e99fd441b2e620",
+    "tools/scripts/train_baseline_group.py": "6f37e6b4100696ef246533ff7aeb87a626c8a37f942dc5d11e1f35a091a01e48",
+    "tools/scripts/verify_baseline_code.py": "64e48efdde90cf15ea7dbcc7331305cefc7c51485ef6d2da02c1826c3ac69443",
     "tools/tests/test_inference.py": "0c23bdb917c41afd438d6ebd5bfb4365efc5984a85ce61edd432f7f25559be88",
+    "tools/tests/test_neural_learning.py": "69f49c991126df82c61dcce89a8dc7dff58bb7124319d2a1886949a47cbc2c98",
     "tools/tests/test_neural_padding.py": "135635163dd1272cb7a85ed2ac1ce95875f089410fe67344c7beacfa03586c23",
-    "tools/tests/test_shared_baseline_training.py": "0599601b459531e8078e05dc0cf03980371c67fe0cdcc55d9de2c513f95e18d2",
-    "tools/tests/test_training.py": "c6dff623c72996e51e378c245071c3c4b44bbd127be59b30bea327431ccf7705"
+    "tools/tests/test_shared_baseline_training.py": "154c62a7eeb9c14832ed220e575167eb6b5a141ac05e5fa90394b319ec5bdc36",
+    "tools/tests/test_training.py": "a5d1d0de36b915ef00402c77afd54a93220485560fb76af7a6f4efacff45c002"
   }
 }

@@ -3,10 +3,21 @@
 import argparse
 import hashlib
 import json
+import sys
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from absa.training.config import (  # noqa: E402
+    DEFAULT_BATCH_SIZE,
+    DEFAULT_LEARNING_RATE,
+    DEFAULT_RUN_TAG,
+    DEFAULT_WEIGHT_DECAY,
+    NEURAL_TRAINING_PROFILE,
+)
 
 
 def freeze(output, make_zip=True):
@@ -32,6 +43,7 @@ def freeze(output, make_zip=True):
         "tools/scripts/freeze_baseline_release.py",
         "tools/tests/test_neural_padding.py",
         "tools/tests/test_shared_baseline_training.py",
+        "tools/tests/test_neural_learning.py",
         "tools/tests/test_training.py",
         "tools/tests/test_inference.py",
         "tools/archive/optional_tools.zip",
@@ -44,6 +56,7 @@ def freeze(output, make_zip=True):
         "data/datasets/supplemental/Synthetic_10k.csv",
         "experiments/exp01_main/clean_test.csv",
         "experiments/data_audits/synthetic_10k/manual_flags.csv",
+        "experiments/pilots/neural_wd0_v1/validation.json",
     ]:
         path = ROOT / relative
         if not path.is_file():
@@ -54,8 +67,16 @@ def freeze(output, make_zip=True):
         (ROOT / "data/tokenizers/bkai-vietnamese-bi-encoder/manifest.json").read_text()
     )
     manifest = {
-        "release_id": "baseline-padding-v2-ready-v1",
+        "release_id": "baseline-padding-v2-wd0-v1",
         "padding_semantics": "masked-v2",
+        "training_profile": NEURAL_TRAINING_PROFILE,
+        "neural_training_defaults": dict(
+            optimizer="Adam",
+            batch_size=DEFAULT_BATCH_SIZE,
+            learning_rate=DEFAULT_LEARNING_RATE,
+            weight_decay=DEFAULT_WEIGHT_DECAY,
+            run_tag=DEFAULT_RUN_TAG,
+        ),
         "legacy_checkpoint_semantics": "legacy-v1",
         "dataset_id": dataset["dataset_id"],
         "rows": dataset["rows"],

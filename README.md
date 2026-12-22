@@ -71,6 +71,10 @@ khi pull và cài `tools/requirements/training.txt`, mỗi người chạy nhóm
 .venv/bin/python tools/scripts/train_baseline_group.py --group joint --device cpu
 ```
 
+Neural dùng Adam với `weight_decay=0` (profile `neural-wd0-v1`). Nếu SVM đã xong,
+chạy nhóm của bạn với `--group mine --skip-svm`; các run neural mới được lưu
+riêng với hậu tố `wd0`, giữ nguyên kết quả cũ.
+
 `mine` gồm SVM và hai LSTM; `joint` gồm hai Joint model. Các lệnh kiểm tra hash
 code/dữ liệu/tokenizer trước khi train và giữ kết quả của từng model riêng.
 

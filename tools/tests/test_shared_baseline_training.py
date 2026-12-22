@@ -129,6 +129,8 @@ def launcher_args(tmp_path, group="joint"):
         epochs=20,
         batch_size=8,
         learning_rate=0.001,
+        weight_decay=0.0,
+        skip_svm=False,
         device="cpu",
         allow_nondeterministic=False,
     )
@@ -154,6 +156,48 @@ def test_group_commands_assign_five_baselines_and_use_same_shared_inputs(tmp_pat
         if name != "SVM":
             assert command[command.index("--model") + 1] == name
             assert "--random-embeddings" in command
+            assert float(command[command.index("--weight-decay") + 1]) == 0.0
+        else:
+            assert "--weight-decay" not in command
+
+
+def test_skip_svm_preserves_completed_svm_and_still_trains_both_lstms(tmp_path):
+    args = launcher_args(tmp_path, "mine")
+    args.skip_svm = True
+    (tmp_path / "svm_test_seed42").mkdir()
+    (tmp_path / "svm_test_seed42/metadata.json").write_text("keep this completed SVM")
+    commands = launcher.commands_for(args)
+    assert [name for name, command in commands] == ["LSTM Raw", "LSTM + Attention"]
+    assert (tmp_path / "svm_test_seed42/metadata.json").read_text() == "keep this completed SVM"
+
+
+@pytest.mark.parametrize("model", inference.NEURAL_MODELS)
+def test_direct_neural_cli_uses_shared_wd0_recipe(model, monkeypatch, tmp_path):
+    from absa.cli import train_neural as cli
+
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "train_neural",
+            "--model",
+            model,
+            "--train",
+            "unused-train.csv",
+            "--dev",
+            "unused-dev.csv",
+            "--output",
+            str(tmp_path),
+            "--random-embeddings",
+        ],
+    )
+    with patch.object(cli, "train_neural") as train:
+        cli.main()
+    config = train.call_args.args[0]
+    assert config["weight_decay"] == 0.0
+    assert config["batch_size"] == 8
+    assert config["learning_rate"] == 0.001
+    assert config["training_profile"] == "neural-wd0-v1"
 
 
 def test_group_preflights_all_run_directories_before_any_model_starts(monkeypatch, tmp_path):
@@ -230,4 +274,8 @@ def test_prepared_repo_inputs_and_tokenizer_manifest_are_consistent():
         for result in methods.values()
     )
     loader = load_script("verify_baseline_code")
-    assert loader.verify(loader.DEFAULT_MANIFEST)["padding_semantics"] == "masked-v2"
+    manifest = loader.verify(loader.DEFAULT_MANIFEST)
+    assert manifest["padding_semantics"] == "masked-v2"
+    assert manifest["training_profile"] == "neural-wd0-v1"
+    assert manifest["neural_training_defaults"]["weight_decay"] == 0.0
+    assert manifest["neural_training_defaults"]["batch_size"] == 8

@@ -96,7 +96,7 @@ def trained_run(tmp_path_factory, request):
         epochs=2,
         batch_size=2,
         learning_rate=0.003,
-        weight_decay=0.01,
+        weight_decay=0.0,
         sentiment_weight=1,
         clip_norm=5,
         threshold=0.4,
@@ -136,7 +136,15 @@ def test_actual_logs_best_epoch_and_reproducible_weights(trained_run):
     repeated = torch.load(root / "second/best.pt", weights_only=True, map_location="cpu")
     assert saved["config"]["padding_semantics"] == "masked-v2"
     assert saved["config"]["pad_token_id"] == 1
+    assert saved["config"]["training_profile"] == "neural-wd0-v1"
+    assert saved["config"]["optimizer_config"]["weight_decay"] == 0.0
     assert "absa/models/padding.py" in saved["config"]["source_hashes"]
+    assert any(
+        Path(path).as_posix().endswith("absa/training/config.py")
+        for path in saved["config"]["source_hashes"]
+    )
+    assert "learning_diagnostics" in first[0]
+    assert first[0]["learning_diagnostics"]["embedding_norm_ratio"] > 0.9
     best = max(first, key=lambda r: r["selection_value"])
     assert saved["epoch"] == best["epoch"]
     assert saved["selection_value"] == best["selection_value"]

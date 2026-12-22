@@ -33,7 +33,8 @@ def main():
         parser.exit(1, f"{exc}\n")
     print(
         f"Verified {manifest['release_id']}: {len(manifest['files'])} files; "
-        f"neural padding={manifest['padding_semantics']}."
+        f"neural padding={manifest['padding_semantics']}; "
+        f"training profile={manifest.get('training_profile', 'historical')}.",
     )
 
 

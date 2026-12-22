@@ -1,0 +1,49 @@
+{
+  "release_id": "baseline-padding-v2-wd0-v1",
+  "targeted_tests_passed": 100,
+  "clean_snapshot_offline_checks": [
+    {
+      "command": [
+        "tools/scripts/verify_baseline_code.py"
+      ],
+      "result": "passed"
+    },
+    {
+      "command": [
+        "tools/scripts/train_baseline_group.py",
+        "--group",
+        "mine",
+        "--skip-svm",
+        "--dry-run"
+      ],
+      "result": "passed"
+    },
+    {
+      "command": [
+        "tools/scripts/train_baseline_group.py",
+        "--group",
+        "joint",
+        "--dry-run"
+      ],
+      "result": "passed"
+    },
+    {
+      "command": [
+        "-m",
+        "pytest",
+        "tools/tests/test_shared_baseline_training.py",
+        "tools/tests/test_neural_padding.py",
+        "tools/tests/test_neural_learning.py",
+        "-q",
+        "-k",
+        "not missing_checkpoint_version_and_original_serving_weights"
+      ],
+      "result": "passed"
+    }
+  ],
+  "svm_fitted_artifacts_unchanged": true,
+  "full_training_started": false,
+  "learning_trials": "experiments/pilots/neural_wd0_v1/validation.json",
+  "cpu_tested": true,
+  "mps_cuda_tested": false
+}

@@ -1,0 +1,46 @@
+{
+  "loss": 6.094482924685816,
+  "acd_loss": 2.1573809553148324,
+  "sc_loss": 3.9371020046559537,
+  "seconds": 1.4510307097807527,
+  "acd_flat_macro_f1": 90.8038,
+  "acd_per_aspect_positive_macro_f1": 81.1044,
+  "sc_flat_macro_with_absence_f1": 74.3517,
+  "sc_gold_aspects_macro_f1": 73.1445,
+  "sc_end_to_end_three_polarities_macro_f1": 67.7275,
+  "prediction_diagnostics": {
+    "unique_aspect_sets": 248,
+    "detected_per_aspect": {
+      "BATTERY": 465,
+      "CAMERA": 291,
+      "DESIGN": 125,
+      "FEATURES": 338,
+      "GENERAL": 669,
+      "PERFORMANCE": 580,
+      "PRICE": 255,
+      "SCREEN": 138,
+      "SER&ACC": 239,
+      "STORAGE": 10
+    },
+    "samples": 973
+  },
+  "model": "Joint Model Share",
+  "checkpoint": "experiments/pilots/neural_wd0_v1/joint_share/best.pt",
+  "checkpoint_sha256": "83fa2fd5960e8abe29f005a91469e9320b4fba23e205b088316f8a88880a6c45",
+  "epoch": 2,
+  "initialization": {
+    "kind": "seeded_random",
+    "caveat": "Random-embedding baseline; not a reproduction of the report's FastText initialization. No existing trained checkpoint was used."
+  },
+  "device": "cpu",
+  "selection_metric": "acd_per_aspect_positive_macro_f1",
+  "split": "dev",
+  "samples": 973,
+  "data": "/Users/khanhcao/github/ABSA/experiments/splits/augmented_v1/dev.csv",
+  "data_sha256": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d",
+  "final_test": false,
+  "source_samples": 973,
+  "excluded_source_row_positions": [],
+  "evaluation_kind": "full_disjoint_split",
+  "metric_definitions": "See evaluation.py; SC with absence, SC on gold aspects and three-polarity end-to-end scores are distinct."
+}

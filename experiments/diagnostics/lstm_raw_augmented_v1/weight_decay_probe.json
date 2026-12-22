@@ -1,0 +1,36 @@
+[
+  {
+    "weight_decay": 0.01,
+    "train_samples": 256,
+    "epochs": 10,
+    "optimizer_steps": 320,
+    "last_32_batch_loss_mean": 15.457316309213638,
+    "embedding_norm": 25.922788619995117,
+    "lstm_input_weight_norm": 2.231675386428833,
+    "subset_train_metrics": {
+      "acd_flat_macro_f1": 58.2681,
+      "acd_per_aspect_positive_macro_f1": 17.5067,
+      "sc_flat_macro_with_absence_f1": 26.8234,
+      "sc_gold_aspects_macro_f1": 16.711,
+      "sc_end_to_end_three_polarities_macro_f1": 10.6744
+    },
+    "scope": "controlled small-subset learning check, not full Dev/Test performance"
+  },
+  {
+    "weight_decay": 0.0,
+    "train_samples": 256,
+    "epochs": 10,
+    "optimizer_steps": 320,
+    "last_32_batch_loss_mean": 11.570985689759254,
+    "embedding_norm": 310.2751159667969,
+    "lstm_input_weight_norm": 18.312623977661133,
+    "subset_train_metrics": {
+      "acd_flat_macro_f1": 64.2142,
+      "acd_per_aspect_positive_macro_f1": 46.743,
+      "sc_flat_macro_with_absence_f1": 44.2518,
+      "sc_gold_aspects_macro_f1": 43.5953,
+      "sc_end_to_end_three_polarities_macro_f1": 32.7051
+    },
+    "scope": "controlled small-subset learning check, not full Dev/Test performance"
+  }
+]

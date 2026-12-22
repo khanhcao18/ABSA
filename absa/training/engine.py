@@ -17,6 +17,7 @@ from absa.core.evaluation import SENTIMENT_INDEX, scores
 from absa.models.padding import MASKED_PADDING
 from absa.models.svm import ASPECTS
 from absa.paths import resolve_path
+from training.config import DEFAULT_WEIGHT_DECAY, training_profile
 from training.data import encode_frame, ensure_disjoint, read_split, sha256, transform_for
 from training.models import (
     choose_device,
@@ -128,10 +129,19 @@ def run_pass(
     if not training:
         pred_cats, pred_sents, gold_cats, gold_sents = [np.concatenate(a) for a in collected]
         result.update(scores(gold_cats, gold_sents, pred_cats, pred_sents))
+        result["prediction_diagnostics"] = dict(
+            unique_aspect_sets=int(np.unique(pred_cats, axis=0).shape[0]),
+            detected_per_aspect={
+                aspect: int(pred_cats[:, i].sum()) for i, aspect in enumerate(ASPECTS)
+            },
+            samples=int(len(pred_cats)),
+        )
     return result
 
 
 def train_neural(config, tokenizer):
+    config.setdefault("weight_decay", DEFAULT_WEIGHT_DECAY)
+    config["training_profile"] = training_profile(config["weight_decay"])
     config.setdefault("padding_semantics", MASKED_PADDING)
     config.setdefault("pad_token_id", tokenizer.pad_token_id)
     if config["pad_token_id"] != tokenizer.pad_token_id:
@@ -193,6 +203,16 @@ def train_neural(config, tokenizer):
             for name in ("transformers", "scikit-learn", "pyvi", "pandas", "tqdm")
         },
         parameter_count=sum(p.numel() for p in model.parameters()),
+        optimizer_config=dict(
+            name="Adam",
+            learning_rate=config["learning_rate"],
+            weight_decay=config["weight_decay"],
+            weight_decay_semantics="L2 penalty on all trainable parameters; default disabled",
+        ),
+        initial_parameter_norms=dict(
+            embedding=float(embedding.weight.detach().norm().cpu()),
+            lstm_input=float(model.lstm.weight_ih_l0.detach().norm().cpu()),
+        ),
         effective_dropout={
             n: m.p for n, m in model.named_modules() if isinstance(m, torch.nn.Dropout)
         },
@@ -206,6 +226,7 @@ def train_neural(config, tokenizer):
                 Path(__file__),
                 Path(__file__).with_name("models.py"),
                 Path(__file__).with_name("data.py"),
+                Path(__file__).with_name("config.py"),
             ]
         },
         label_mapping={"aspects": module.aspect2idx, "sentiments": module.sentiment2idx},
@@ -297,6 +318,16 @@ def train_neural(config, tokenizer):
                     batch_writer,
                 )
                 selection = validated[config["selection_metric"]]
+                embedding_norm = float(embedding.weight.detach().norm().cpu())
+                lstm_input_norm = float(model.lstm.weight_ih_l0.detach().norm().cpu())
+                initial_norm = config["initial_parameter_norms"]["embedding"]
+                embedding_ratio = embedding_norm / initial_norm if initial_norm > 0 else None
+                health = dict(
+                    **validated["prediction_diagnostics"],
+                    embedding_norm=embedding_norm,
+                    embedding_norm_ratio=embedding_ratio,
+                    lstm_input_norm=lstm_input_norm,
+                )
                 row = dict(
                     epoch=epoch,
                     train_loss=trained["loss"],
@@ -312,7 +343,13 @@ def train_neural(config, tokenizer):
                     train_seconds=trained["seconds"],
                     dev_seconds=validated["seconds"],
                 )
-                history.append(dict(**row, dev_metrics={k: validated[k] for k in METRICS}))
+                history.append(
+                    dict(
+                        **row,
+                        dev_metrics={k: validated[k] for k in METRICS},
+                        learning_diagnostics=health,
+                    )
+                )
                 writer.writerow(row)
                 file.flush()
                 batches.flush()
@@ -350,6 +387,17 @@ def train_neural(config, tokenizer):
                     f"seconds={row['epoch_seconds']:.2f} best_{config['selection_metric']}={best:.3f}%",
                     flush=True,
                 )
+                print(
+                    f"Learning check: {health['unique_aspect_sets']} distinct Dev aspect sets; "
+                    f"embedding norm={embedding_norm:.4f}; lstm input norm={lstm_input_norm:.4f}.",
+                    flush=True,
+                )
+                if embedding_ratio is not None and embedding_ratio < 0.01:
+                    print(
+                        "Warning: embedding norm is below 1% of initialization. "
+                        "Check the optimizer/L2 setting before continuing a long run.",
+                        flush=True,
+                    )
         write_json(
             output / "status.json",
             dict(status="complete", epochs=len(history), test_evaluated=False),

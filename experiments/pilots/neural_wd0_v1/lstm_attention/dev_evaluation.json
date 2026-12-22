@@ -1,0 +1,46 @@
+{
+  "loss": 6.871778090713203,
+  "acd_loss": 2.2374690463584592,
+  "sc_loss": 4.63430900122867,
+  "seconds": 0.1729081254452467,
+  "acd_flat_macro_f1": 89.3488,
+  "acd_per_aspect_positive_macro_f1": 80.003,
+  "sc_flat_macro_with_absence_f1": 71.869,
+  "sc_gold_aspects_macro_f1": 72.6771,
+  "sc_end_to_end_three_polarities_macro_f1": 64.8174,
+  "prediction_diagnostics": {
+    "unique_aspect_sets": 219,
+    "detected_per_aspect": {
+      "BATTERY": 466,
+      "CAMERA": 311,
+      "DESIGN": 179,
+      "FEATURES": 337,
+      "GENERAL": 817,
+      "PERFORMANCE": 637,
+      "PRICE": 258,
+      "SCREEN": 136,
+      "SER&ACC": 224,
+      "STORAGE": 7
+    },
+    "samples": 973
+  },
+  "model": "LSTM + Attention",
+  "checkpoint": "experiments/pilots/neural_wd0_v1/lstm_attention/best.pt",
+  "checkpoint_sha256": "f51b4a9398cd444555cfc4a1e3d67f306a5204c88978409ecd4ba445be7c7600",
+  "epoch": 2,
+  "initialization": {
+    "kind": "seeded_random",
+    "caveat": "Random-embedding baseline; not a reproduction of the report's FastText initialization. No existing trained checkpoint was used."
+  },
+  "device": "cpu",
+  "selection_metric": "acd_per_aspect_positive_macro_f1",
+  "split": "dev",
+  "samples": 973,
+  "data": "/Users/khanhcao/github/ABSA/experiments/splits/augmented_v1/dev.csv",
+  "data_sha256": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d",
+  "final_test": false,
+  "source_samples": 973,
+  "excluded_source_row_positions": [],
+  "evaluation_kind": "full_disjoint_split",
+  "metric_definitions": "See evaluation.py; SC with absence, SC on gold aspects and three-polarity end-to-end scores are distinct."
+}

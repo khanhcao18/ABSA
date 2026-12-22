@@ -2,6 +2,12 @@
 
 ## Current padding update
 
+New neural training defaults also use **Adam with weight decay 0** under the
+`neural-wd0-v1` profile, batch 8 and learning rate 0.001. This replaces the old
+L2=0.01 reconstruction default, which collapsed random embeddings in the
+augmented-data LSTM run. Explicit `--weight-decay` remains available for separate
+experiments. The group launcher supports `--skip-svm` to retain a completed SVM.
+
 New neural runs use **masked-v2**: packed LSTM/BiLSTM sequences, masked pooling
 and attention, and the tokenizer's recorded padding ID. Layers, dimensions,
 heads, losses and default hyperparameters are unchanged. Historical checkpoints
@@ -34,7 +40,7 @@ No complete neural training runner or epoch-history/curve pipeline existed in th
 
 All four files contain **weights-only state_dicts**, with no epoch counter, optimizer state, seed, original split membership or training history. Numbers plausibly denote epoch counters, but the filenames alone cannot establish that. New checkpoints explicitly store their actual `epoch`, config, mappings, source hashes and Dev selection metrics; `epoch_0002.pt` means the second epoch of that recorded run.
 
-The original report specifies Adam, L2/weight decay 0.01, gradient clipping 5 and SC loss weight 1, and SVM C=10/gamma=0.01/RBF. Original learning-rate, batch-size/epoch choices and full training-run provenance cannot be recovered from the weights. The new defaults (LR 0.001, 20 epochs, batch size 32) are **documented reconstruction choices**, not recovered historical facts.
+The original report specifies Adam, L2/weight decay 0.01, gradient clipping 5 and SC loss weight 1, and SVM C=10/gamma=0.01/RBF. Original learning-rate, batch-size/epoch choices and full training-run provenance cannot be recovered from the weights. The initial reconstruction used LR 0.001, 20 epochs and batch size 32; the current shared profile uses batch 8 and L2=0 as described above. These are **documented reconstruction choices**, not recovered historical facts.
 
 LSTM Raw retains the original source's BiLSTM + mean pooling, which differs from the Conv1D + average/max pooling drawing in slide 24. The Attention code has no concatenated aspect embedding despite the theoretical ATAE discussion. This implementation preserves the existing architectures; it does not claim to resolve those source-material differences by renaming them.
 
@@ -136,7 +142,7 @@ Joint Model w/o Share:
   --learning-rate 0.001 --device cpu --seed 42
 ```
 
-Additional controls: `--weight-decay 0.01`, `--sentiment-weight 1`, `--clip-norm 5`, `--threshold`, `--selection-metric`, `--freeze-embeddings`, `--dropout`, `--threads`, `--save-every N`, embedding/Attention hidden dimensions, `--smoke` and `--quiet`. `--smoke` labels and bounds a run to at most 400 Train / 64 Dev reviews and three epochs. Use `--help` for all arguments.
+Additional controls: `--weight-decay 0` (current default), `--sentiment-weight 1`, `--clip-norm 5`, `--threshold`, `--selection-metric`, `--freeze-embeddings`, `--dropout`, `--threads`, `--save-every N`, embedding/Attention hidden dimensions, `--smoke` and `--quiet`. `--smoke` labels and bounds a run to at most 400 Train / 64 Dev reviews and three epochs. Use `--help` for all arguments.
 
 The forward loss is the original source's **sum of per-aspect mean BCEWithLogits losses plus the weighted sum of per-aspect sentiment CE losses**. SC loss ignores missing gold aspects (`-1`) and never treats absence as Neutral. Empty SC masks yield a differentiable zero loss instead of NaN. Epoch loss is the sample-weighted average of batch losses; this definition is stored with each run.
 

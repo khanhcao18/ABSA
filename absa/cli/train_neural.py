@@ -6,6 +6,12 @@ from pathlib import Path
 
 from absa.core.inference import NEURAL_MODELS, get_tokenizer
 from absa.models.padding import MASKED_PADDING
+from training.config import (
+    DEFAULT_BATCH_SIZE,
+    DEFAULT_LEARNING_RATE,
+    DEFAULT_WEIGHT_DECAY,
+    training_profile,
+)
 from training.engine import METRICS, train_neural
 
 
@@ -16,9 +22,14 @@ def main():
     parser.add_argument("--dev", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--epochs", type=int, default=20)
-    parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--learning-rate", type=float, default=0.001)
-    parser.add_argument("--weight-decay", type=float, default=0.01)
+    parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
+    parser.add_argument("--learning-rate", type=float, default=DEFAULT_LEARNING_RATE)
+    parser.add_argument(
+        "--weight-decay",
+        type=float,
+        default=DEFAULT_WEIGHT_DECAY,
+        help="Adam L2 penalty; default 0 avoids collapsing randomly initialized embeddings",
+    )
     parser.add_argument("--sentiment-weight", type=float, default=1)
     parser.add_argument("--clip-norm", type=float, default=5)
     parser.add_argument("--threshold", type=float)
@@ -88,6 +99,7 @@ def main():
         padding_semantics=MASKED_PADDING,
         pad_token_id=tokenizer.pad_token_id,
         preprocessing=NEURAL_MODELS[args.model].preprocessing,
+        training_profile=training_profile(args.weight_decay),
     )
     train_neural(config, tokenizer)
 

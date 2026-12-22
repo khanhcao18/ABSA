@@ -15,6 +15,13 @@ if str(ROOT) not in sys.path:
 
 from verify_baseline_code import DEFAULT_MANIFEST, verify  # noqa: E402
 
+from absa.training.config import (  # noqa: E402
+    DEFAULT_BATCH_SIZE,
+    DEFAULT_LEARNING_RATE,
+    DEFAULT_RUN_TAG,
+    DEFAULT_WEIGHT_DECAY,
+)
+
 GROUPS = {
     "mine": [("SVM", "svm"), ("LSTM Raw", "lstm_raw"), ("LSTM + Attention", "lstm_attention")],
     "joint": [
@@ -32,6 +39,8 @@ def commands_for(args):
         output_root = ROOT / output_root
     commands = []
     for name, slug in GROUPS[args.group]:
+        if name == "SVM" and args.skip_svm:
+            continue
         output = output_root / f"{slug}_{args.run_tag}_seed{args.seed}"
         if output.exists() and (not output.is_dir() or any(output.iterdir())):
             raise FileExistsError(f"Run already exists; select a new --run-tag: {output}")
@@ -61,6 +70,8 @@ def commands_for(args):
                 str(args.batch_size),
                 "--learning-rate",
                 str(args.learning_rate),
+                "--weight-decay",
+                str(args.weight_decay),
                 "--device",
                 args.device,
             ]
@@ -80,8 +91,9 @@ def main():
     )
     parser.add_argument("--device", choices=["cpu", "auto", "mps", "cuda"], default="cpu")
     parser.add_argument("--epochs", type=int, default=20)
-    parser.add_argument("--batch-size", type=int, default=8)
-    parser.add_argument("--learning-rate", type=float, default=0.001)
+    parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
+    parser.add_argument("--learning-rate", type=float, default=DEFAULT_LEARNING_RATE)
+    parser.add_argument("--weight-decay", type=float, default=DEFAULT_WEIGHT_DECAY)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument(
@@ -91,7 +103,12 @@ def main():
     )
     parser.add_argument("--allow-nondeterministic", action="store_true")
     parser.add_argument("--output-root", type=Path, default=Path("experiments/runs"))
-    parser.add_argument("--run-tag", default="augmented_v1_padding_v2")
+    parser.add_argument("--run-tag", default=DEFAULT_RUN_TAG)
+    parser.add_argument(
+        "--skip-svm",
+        action="store_true",
+        help="For group mine: preserve the completed SVM and train only the two LSTMs",
+    )
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -102,9 +119,13 @@ def main():
         min(args.epochs, args.batch_size, args.jobs) < 1
         or not math.isfinite(args.learning_rate)
         or args.learning_rate <= 0
+        or not math.isfinite(args.weight_decay)
+        or args.weight_decay < 0
         or not 0 <= args.seed < 2**32
     ):
         parser.error("Epochs, batch size, jobs and learning rate must be positive.")
+    if args.skip_svm and args.group != "mine":
+        parser.error("--skip-svm is only applicable to --group mine.")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.run_tag):
         parser.error("Use letters, digits, underscores or hyphens for --run-tag.")
     try:

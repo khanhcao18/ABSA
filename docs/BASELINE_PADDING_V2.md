@@ -21,6 +21,12 @@ Nếu đã có `.venv`, dùng lại môi trường đó và cập nhật require
 .venv/bin/python tools/scripts/train_baseline_group.py --group mine --device cpu
 ```
 
+Nếu SVM đã train xong, giữ nguyên model đó và chỉ chạy lại hai LSTM:
+
+```bash
+.venv/bin/python tools/scripts/train_baseline_group.py --group mine --skip-svm --device cpu
+```
+
 ## Bạn của bạn: hai Joint model
 
 ```bash
@@ -38,9 +44,26 @@ Chỉ kiểm tra và xem lệnh, chưa train:
 
 GPU NVIDIA: thay `--device cpu` bằng `--device cuda`. Mac MPS: dùng `--device mps --allow-nondeterministic` khi backend hỗ trợ packed LSTM. `--device auto` có backward probe và ghi lại fallback sang CPU nếu cần. CPU đã được kiểm tra; chưa có xác nhận chạy thực tế trên MPS/CUDA trong môi trường chuẩn bị này.
 
-Mặc định neural: 20 epoch, batch 8, learning rate 0,001, seed 42, embedding ngẫu nhiên có thể học; giữ loss, dropout, ngưỡng và tiêu chí chọn checkpoint mặc định của từng baseline. SVM: BoW 10.000 đặc trưng + 20 RBF SVC, C=10, gamma=0,01, bốn job. Nếu cần xác suất cho SVM, thêm `--probability` vào lệnh nhóm `mine`; bước ước lượng xác suất làm tăng thời gian fit.
+Mặc định neural **neural-wd0-v1**: Adam, **weight decay = 0**, 20 epoch, batch 8, learning rate 0,001, seed 42, embedding ngẫu nhiên có thể học. CLI `train-neural` và lệnh nhóm dùng cùng cấu hình mặc định. Giữ loss, dropout, ngưỡng và tiêu chí chọn checkpoint mặc định của từng baseline. SVM: BoW 10.000 đặc trưng + 20 RBF SVC, C=10, gamma=0,01, bốn job. Nếu cần xác suất cho SVM, thêm `--probability` vào lệnh nhóm `mine`; bước ước lượng xác suất làm tăng thời gian fit.
 
-Có thể đổi `--epochs`, `--batch-size`, `--learning-rate`, `--seed`, `--jobs`, `--output-root`. Dùng `--run-tag` riêng khi thay cấu hình hoặc chạy lại, ví dụ `--run-tag augmented_v1_padding_v2_trial2`. Launcher kiểm tra toàn bộ thư mục đầu ra trước khi bắt đầu và từ chối ghi đè run đã tồn tại.
+Bản trước giữ Adam L2 `weight_decay=0.01` từ baseline cũ; run LSTM Raw trên tập ghép bị co embedding và dự đoán gần như cố định. Bản này tắt L2 mặc định cho cả bốn neural model; không thay kiến trúc, không đổi sang AdamW và không sửa trọng số đã train. Thông tin profile, optimizer, norm trọng số và số bộ khía cạnh dự đoán khác nhau trên Dev được lưu theo từng epoch để phát hiện sớm tình trạng không học.
+
+Có thể đổi `--epochs`, `--batch-size`, `--learning-rate`, `--weight-decay`, `--seed`, `--jobs`, `--output-root`. Run-tag mặc định mới là `augmented_v1_padding_v2_wd0`, tách khỏi các run cũ dùng L2. Dùng `--run-tag` riêng khi thay cấu hình hoặc chạy lại. Launcher kiểm tra toàn bộ thư mục đầu ra trước khi bắt đầu và từ chối ghi đè run đã tồn tại.
+
+Nếu đang chạy lệnh cũ, dừng lệnh đó trước khi cập nhật và khởi chạy lại từ đầu bằng cấu hình mới. Không resume checkpoint đã bị co trọng số để xem như một lần train mới. SVM đã hoàn tất không cần train lại do thay đổi này. Kết quả kiểm tra cấu hình nằm trong `experiments/pilots/neural_wd0_v1/validation.json`; các thử nghiệm chỉ dùng Train/Dev, không đọc Test.
+
+## Kết quả kiểm tra cấu hình mới
+
+Hai epoch trên toàn bộ 16.813 Train và 973 Dev, CPU, kích thước baseline đầy đủ. Checkpoint được chọn theo Dev ACD macro F1 và đã nạp lại để đối chiếu kết quả:
+
+| Model | ACD macro F1 (%) | SC end-to-end macro F1 (%) |
+| --- | ---: | ---: |
+| LSTM Raw | 80,98 | 64,50 |
+| LSTM + Attention | 80,00 | 64,82 |
+| Joint Share | 81,10 | 67,73 |
+| Joint w/o Share | 81,10 | 68,00 |
+
+Raw dùng lần chạy thử hai epoch đã hoàn tất của người dùng, được kiểm tra lại config và checkpoint; ba model còn lại được chạy mới. Cả bốn đều dự đoán nhiều tổ hợp khía cạnh trên Dev, thay vì một đầu ra cố định. Đây là kiểm tra khả năng học của recipe, không phải kết quả cuối trên Test hoặc cam kết điểm sau 20 epoch.
 
 ## Dữ liệu đã chuẩn bị
 
@@ -76,7 +99,7 @@ Trọng số/run được `.gitignore` bỏ qua, nên gửi chúng bằng gói r
 
 ```bash
 .venv/bin/python -m pip install -r tools/requirements/dev.txt
-.venv/bin/python -m pytest tools/tests/test_shared_baseline_training.py tools/tests/test_neural_padding.py -q
+.venv/bin/python -m pytest tools/tests/test_shared_baseline_training.py tools/tests/test_neural_padding.py tools/tests/test_neural_learning.py -q
 ```
 
 Đánh giá ảnh hưởng của dữ liệu mới và sửa padding bằng các run có ghi phiên bản riêng; không ghi đè kết quả cũ. Khi ablation chỉ xét chia sẻ SC head, cần cùng dropout và cùng quy trình chọn ngưỡng trên Dev cho hai Joint.
