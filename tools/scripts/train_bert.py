@@ -1,6 +1,7 @@
 """Train your assigned BERT with the shared augmented-data recipe."""
 
 import argparse
+import codecs
 import math
 import os
 import re
@@ -145,13 +146,21 @@ def run_logged(command, stream, env):
         env=env,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
     ) as process:
-        for line in process.stdout:
-            print(line, end="", flush=True)
-            stream.write(line)
+        # Text-mode pipes normalize tqdm's carriage returns into newlines.
+        # Read available bytes without waiting for a whole line or full buffer.
+        decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+        for chunk in iter(lambda: process.stdout.read1(8192), b""):
+            text = decoder.decode(chunk)
+            sys.stdout.write(text)
+            sys.stdout.flush()
+            stream.write(text)
+            stream.flush()
+        tail = decoder.decode(b"", final=True)
+        if tail:
+            sys.stdout.write(tail)
+            sys.stdout.flush()
+            stream.write(tail)
             stream.flush()
         code = process.wait()
     if code:

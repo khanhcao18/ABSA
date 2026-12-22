@@ -153,6 +153,31 @@ def test_subprocess_failure_is_logged_and_propagated():
     assert "fixture output" in stream.getvalue()
 
 
+def test_progress_carriage_returns_survive_real_subprocess_relay(capsys):
+    payload = "\rprogress 10%\rprogress 20%\nTiếng Việt 😃\n"
+    command = [
+        sys.executable,
+        "-c",
+        f"import os\nos.write(1, bytes.fromhex('{payload.encode('utf-8').hex()}'))",
+    ]
+    stream = io.StringIO()
+    launcher.run_logged(command, stream, dict(os.environ))
+    assert capsys.readouterr().out.endswith(payload)
+    assert stream.getvalue().endswith(payload)
+
+
+def test_progress_relay_decodes_utf8_split_between_chunks(capsys):
+    payload = "\rđang train 😃\rđã xong\n"
+    stream = io.StringIO()
+    with patch.object(launcher.subprocess, "Popen") as popen:
+        process = popen.return_value.__enter__.return_value
+        process.stdout.read1.side_effect = [bytes([b]) for b in payload.encode("utf-8")] + [b""]
+        process.wait.return_value = 0
+        launcher.run_logged(["fixture"], stream, {})
+    assert capsys.readouterr().out.endswith(payload)
+    assert stream.getvalue().endswith(payload)
+
+
 def test_manifest_rejects_changed_bytes_and_wrong_row_counts(manifest_inputs):
     paths, manifest_path = manifest_inputs
     identity = validate_data_manifest(paths["train"], paths["dev"], manifest_path)

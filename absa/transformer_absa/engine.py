@@ -510,6 +510,7 @@ def _train(config, output, history, started):
                     )
                 )
                 progress.set_postfix(
+                    refresh=False,
                     loss=f"{float(loss.detach()):.4f}",
                     lr=f"{optimizer.param_groups[0]['lr']:.2g}",
                     updates=updates,

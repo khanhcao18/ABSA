@@ -1,0 +1,7 @@
+{
+  "status": "interrupted",
+  "error": "KeyboardInterrupt: ",
+  "completed_epochs": 0,
+  "test_evaluated": false,
+  "recovery": "No completed epoch checkpoint yet. Restart in a NEW directory; existing logs are preserved."
+}
