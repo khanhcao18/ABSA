@@ -1,0 +1,113 @@
+{
+  "model": "LSTM Raw",
+  "train": "/Users/khanhcao/github/ABSA/experiments/splits/augmented_v1/train.csv",
+  "dev": "/Users/khanhcao/github/ABSA/experiments/splits/augmented_v1/dev.csv",
+  "output": "/Users/khanhcao/github/ABSA/experiments/runs/lstm_raw_augmented_v1_padding_v2_wd0_lr3e4_es5_seed42",
+  "epochs": 20,
+  "batch_size": 8,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0,
+  "sentiment_weight": 1,
+  "clip_norm": 5,
+  "threshold": 0.4,
+  "selection_metric": "acd_per_aspect_positive_macro_f1",
+  "patience": 5,
+  "device": "cpu",
+  "seed": 42,
+  "threads": 1,
+  "embedding_dim": 150,
+  "hidden_dim": 128,
+  "random_embeddings": true,
+  "embedding_matrix": null,
+  "freeze_embeddings": false,
+  "dropout": null,
+  "save_every": 0,
+  "allow_nondeterministic": false,
+  "quiet": false,
+  "smoke": false,
+  "deterministic": true,
+  "vocab_size": 64001,
+  "max_tokens": 128,
+  "padding_semantics": "masked-v2",
+  "pad_token_id": 1,
+  "preprocessing": "neural-original-v1",
+  "training_profile": "neural-wd0-v1",
+  "initialization": {
+    "kind": "seeded_random",
+    "caveat": "Random-embedding baseline; not a reproduction of the report's FastText initialization. No existing trained checkpoint was used."
+  },
+  "actual_device": "cpu",
+  "train_samples": 16813,
+  "dev_samples": 973,
+  "datasets": {
+    "train": {
+      "path": "/Users/khanhcao/github/ABSA/experiments/splits/augmented_v1/train.csv",
+      "sha256": "32a2d725a4f89f5acf41a9ee0c31bc1ed75c86fd9cd4b42e8c7fad37ef2f81dd"
+    },
+    "dev": {
+      "path": "/Users/khanhcao/github/ABSA/experiments/splits/augmented_v1/dev.csv",
+      "sha256": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d"
+    }
+  },
+  "python": "3.11.18",
+  "torch": "2.15.0",
+  "numpy": "2.4.6",
+  "package_versions": {
+    "transformers": "4.57.6",
+    "scikit-learn": "1.6.0",
+    "pyvi": "0.1.1",
+    "pandas": "2.3.3",
+    "tqdm": "4.70.1"
+  },
+  "parameter_count": 9834310,
+  "optimizer_config": {
+    "name": "Adam",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0,
+    "weight_decay_semantics": "L2 penalty on all trainable parameters; default disabled"
+  },
+  "initial_parameter_norms": {
+    "embedding": 309.7319030761719,
+    "lstm_input": 14.09282112121582
+  },
+  "effective_dropout": {
+    "dropout_after_lstm": 0.5
+  },
+  "source_hashes": {
+    "/Users/khanhcao/github/ABSA/absa/models/lstm.py": "4a0a3b808c20d6a7d10d107ce1a8fba63b8d5c06aa7846f7c98d45759e847dcd",
+    "absa/models/utils.py": "31cf116bbb797cb680812084187495b892d93db94daa288aac69cf7085b1e142",
+    "absa/models/padding.py": "b005164a82a65f6e816e5adfb06d2a2daef7dcca44b3f8fb5deae0809f7ceec7",
+    "absa/core/preprocessing.py": "b26930b170b8a66bd0842a85ee2855e4fd7656ec0e703ffd5456471be56ee7ff",
+    "/Users/khanhcao/github/ABSA/absa/training/engine.py": "df97a647b4074f36bba166b4de1bb21039800545835f0ca279520367905e36d5",
+    "/Users/khanhcao/github/ABSA/absa/training/models.py": "5b0d32fd80fdc4ad9141e68c346c4d7076982b22fa8841a5c3170fd007cc5caa",
+    "/Users/khanhcao/github/ABSA/absa/training/data.py": "1d1eb79581fec356a449af8b74938412004359a5c59e47cae9fd7100ac3c27ec",
+    "/Users/khanhcao/github/ABSA/absa/training/config.py": "1984955bae520cec09ac18940364121773d237d017a38b06e77cfde766b6cc0a"
+  },
+  "label_mapping": {
+    "aspects": {
+      "CAMERA": 0,
+      "FEATURES": 1,
+      "BATTERY": 2,
+      "PERFORMANCE": 3,
+      "DESIGN": 4,
+      "GENERAL": 5,
+      "PRICE": 6,
+      "SCREEN": 7,
+      "SER&ACC": 8,
+      "STORAGE": 9
+    },
+    "sentiments": {
+      "Positive": 2,
+      "Neutral": 1,
+      "Negative": 0
+    }
+  },
+  "loss_definition": "Sum of per-aspect mean BCEWithLogits + sentiment_weight * sum of per-aspect CE over present gold aspects; epoch losses are batch losses weighted by batch sample count.",
+  "tokenizer_hashes": {
+    "added_tokens.json": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+    "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+    "special_tokens_map.json": "38d989b0fdad0fec0c67c14b1f3c8b68184022cf6d4adc5444526ced8653f738",
+    "tokenizer_config.json": "2d5d05bbce936e779e5cecc4e26d42418e9acfff3d159b55409f3de027f36a64",
+    "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+  }
+}

@@ -1,0 +1,4 @@
+-r training.txt
+sentencepiece==0.2.1
+psutil>=6,<8
+protobuf>=4,<7

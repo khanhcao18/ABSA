@@ -1,12 +1,16 @@
 """Portable resource accounting; sampled MPS allocations are not claimed as true peaks."""
 
 import platform
-import resource
 import sys
 from importlib.metadata import PackageNotFoundError, version
 
 import psutil
 import torch
+
+try:
+    import resource
+except ImportError:  # Windows has no resource module.
+    resource = None
 
 
 def hardware(device):
@@ -40,10 +44,16 @@ def hardware(device):
 
 
 def memory(device):
-    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    process_memory = psutil.Process().memory_info()
+    peak = None
+    if resource is not None:
+        raw_peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        peak = int(raw_peak if sys.platform == "darwin" else raw_peak * 1024)
+    else:
+        peak = getattr(process_memory, "peak_wset", None)
     result = dict(
-        process_rss_bytes=psutil.Process().memory_info().rss,
-        os_process_peak_rss_bytes=int(peak if sys.platform == "darwin" else peak * 1024),
+        process_rss_bytes=process_memory.rss,
+        os_process_peak_rss_bytes=peak,
     )
     if device.type == "mps":
         result.update(

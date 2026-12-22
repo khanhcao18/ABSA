@@ -1,0 +1,2 @@
+# Preserve committed bytes across OSes for code, dataset and tokenizer hash checks.
+* -text

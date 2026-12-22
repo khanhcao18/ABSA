@@ -19,6 +19,7 @@ from absa.training.config import (  # noqa: E402
     DEFAULT_WEIGHT_DECAY,
     NEURAL_TRAINING_PROFILE,
 )
+from absa.transformer_absa import config as bert_config  # noqa: E402
 
 
 def freeze(output, make_zip=True):
@@ -34,22 +35,27 @@ def freeze(output, make_zip=True):
     ]:
         files.update(p for p in ROOT.glob(pattern) if p.is_file())
     for relative in [
+        ".gitattributes",
         "main.py",
         "README.md",
         "pyproject.toml",
         "requirements.txt",
         "tools/scripts/verify_baseline_code.py",
         "tools/scripts/train_baseline_group.py",
+        "tools/scripts/train_bert.py",
         "tools/scripts/prepare_baseline_data.py",
         "tools/scripts/freeze_baseline_release.py",
         "tools/tests/test_neural_padding.py",
         "tools/tests/test_shared_baseline_training.py",
         "tools/tests/test_neural_learning.py",
         "tools/tests/test_training.py",
+        "tools/tests/test_transformer_absa.py",
+        "tools/tests/test_shared_bert_training.py",
         "tools/tests/test_inference.py",
         "tools/archive/optional_tools.zip",
         "tools/archive/source_snapshots.zip",
         "docs/TRAINING.md",
+        "docs/BERT_SHARED_TRAINING.md",
         "docs/BASELINE_PADDING_V2.md",
         "docs/BASELINE_ARCHITECTURE_REVIEW.md",
         "experiments/splits/derived_seed42/train.csv",
@@ -58,6 +64,8 @@ def freeze(output, make_zip=True):
         "experiments/exp01_main/clean_test.csv",
         "experiments/data_audits/synthetic_10k/manual_flags.csv",
         "experiments/pilots/neural_wd0_v1/validation.json",
+        "experiments/exp01b_sota/README.md",
+        "experiments/exp01b_sota/augmented_v1_training_inputs.json",
     ]:
         path = ROOT / relative
         if not path.is_file():
@@ -79,6 +87,19 @@ def freeze(output, make_zip=True):
             patience=DEFAULT_PATIENCE,
             selection_metric="acd_per_aspect_positive_macro_f1",
             run_tag=DEFAULT_RUN_TAG,
+        ),
+        "bert_training_defaults": dict(
+            models=list(bert_config.SHARED_MODELS),
+            learning_rate=bert_config.DEFAULT_LEARNING_RATE,
+            patience=bert_config.DEFAULT_PATIENCE,
+            epochs=bert_config.DEFAULT_EPOCHS,
+            run_tag=bert_config.DEFAULT_RUN_TAG,
+            selection_metric="Dev threshold-optimized pair_micro_f1",
+            optimizer="AdamW",
+            weight_decay=0.01,
+            batch_size=8,
+            gradient_accumulation_steps=2,
+            max_length=128,
         ),
         "legacy_checkpoint_semantics": "legacy-v1",
         "dataset_id": dataset["dataset_id"],

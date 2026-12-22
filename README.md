@@ -78,6 +78,17 @@ riêng với hậu tố `wd0`, giữ nguyên kết quả cũ.
 `mine` gồm SVM và hai LSTM; `joint` gồm hai Joint model. Các lệnh kiểm tra hash
 code/dữ liệu/tokenizer trước khi train và giữ kết quả của từng model riêng.
 
+Hai BERT dùng cùng Train/Dev mới, LR `3e-4`, tối đa 20 epoch, patience 5 theo
+Dev pair micro F1. Chia hai máy: bạn chạy PhoBERT, bạn của bạn chạy BamiBERT:
+
+```bash
+.venv/bin/python tools/scripts/train_bert.py --model phobert
+.venv/bin/python tools/scripts/train_bert.py --model bamibert
+```
+
+Cài thư viện và xem cấu hình/đường dẫn kết quả tại
+[hướng dẫn train BERT trên hai máy](docs/BERT_SHARED_TRAINING.md).
+
 ## Dữ liệu, trọng số và kết quả
 
 | Đường dẫn | Nội dung |

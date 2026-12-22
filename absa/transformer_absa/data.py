@@ -1,13 +1,36 @@
 """Canonical target tensors and preprocessing/input-equivalence leakage guards."""
 
 import hashlib
+import json
+from pathlib import Path
 
 import numpy as np
 import torch
 from torch.utils.data import TensorDataset, default_collate
 
 from absa.core.evaluation import targets
-from training.data import review_key
+from training.data import ensure_disjoint, read_split, review_key, sha256
+
+
+def validate_data_manifest(train, dev, manifest_path):
+    """Verify explicit, versioned Train/Dev inputs without reading Test."""
+    manifest = json.loads(Path(manifest_path).read_text())
+    identities = {}
+    frames = {}
+    for name, path in (("train", train), ("dev", dev)):
+        digest = sha256(path)
+        if digest != manifest["files"][f"{name}.csv"]:
+            raise ValueError(f"{name} does not match the supplied data manifest")
+        frames[name] = read_split(path)
+        if len(frames[name]) != manifest["rows"][name]:
+            raise ValueError(f"{name} row count does not match the supplied data manifest")
+        identities[name] = dict(sha256=digest, rows=len(frames[name]))
+    ensure_disjoint(frames["train"], frames["dev"])
+    return dict(
+        dataset_id=manifest["dataset_id"],
+        data_manifest_sha256=sha256(manifest_path),
+        split_hashes=identities,
+    )
 
 
 def dynamic_collate(batch):

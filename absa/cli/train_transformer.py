@@ -15,6 +15,10 @@ def main():
     parser.add_argument("--train", default="experiments/splits/derived_seed42/train.csv")
     parser.add_argument("--dev", default="experiments/splits/derived_seed42/dev.csv")
     parser.add_argument("--experiment-a", default="experiments/exp01_main")
+    parser.add_argument(
+        "--data-manifest",
+        help="Explicit versioned Train/Dev manifest; otherwise enforce historical Experiment 1A splits",
+    )
     parser.add_argument("--output", required=True)
     parser.add_argument("--epochs", type=int, default=5)
     parser.add_argument("--learning-rate", type=float, default=2e-5)

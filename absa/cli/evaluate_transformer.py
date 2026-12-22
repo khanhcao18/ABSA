@@ -13,6 +13,7 @@ from experiment01.metrics import measure
 from training.data import sha256
 from transformer_absa.common import fresh_directory, write_csv, write_json
 from transformer_absa.evaluation import (
+    audit_training_test_overlap,
     benchmark,
     frozen_frame,
     load_protocol,
@@ -38,15 +39,25 @@ def run(args):
     output = fresh_directory(args.output)
     predictor = TransformerPredictor(args.run, args.device, vncorenlp_dir=args.vncorenlp_dir)
     validate_predictor_protocol(predictor, protocol)
+    reference_paths = {}
     for split in ("train", "dev"):
         identity = predictor.config["datasets"][split]
         reference_path = getattr(args, split + "_reference", None) or identity["path"]
+        reference_paths[split] = reference_path
         if sha256(reference_path) != identity["sha256"]:
             raise ValueError(
                 "Training/reference split hash changed; relocate identical files with recorded paths or evaluate on the training machine"
             )
     data_path = path.parent / "clean_test.csv"
     frame, ids, positions = frozen_frame(path, protocol)
+    if predictor.config.get("data_manifest_sha256"):
+        audit = audit_training_test_overlap(predictor, reference_paths, frame)
+        write_json(output / "training_reference_audit.json", audit)
+        if audit["test_overlap_positions"]:
+            raise ValueError(
+                "New Train/Dev inputs overlap frozen Test. Prepare a new common evaluation "
+                "protocol before scoring; no rows were removed."
+            )
     texts = list(frame.comment)
 
     def prepare(values):
@@ -96,6 +107,11 @@ def run(args):
         latency_model_forward=timing["encoded_model_forward"],
         protocol_sha256=sha256(path),
         data_sha256=sha256(data_path),
+        training_dataset_id=predictor.config.get("dataset_id", "experiment1a-derived"),
+        training_data_manifest_sha256=predictor.config.get("data_manifest_sha256"),
+        training_split_hashes={
+            split: predictor.config["datasets"][split]["sha256"] for split in ("train", "dev")
+        },
     )
     write_json(output / "metrics.json", metrics)
     write_csv(output / "per_aspect.csv", per_aspect)

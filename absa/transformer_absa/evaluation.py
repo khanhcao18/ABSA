@@ -12,6 +12,7 @@ from absa.core.evaluation import SENTIMENT_INDEX
 from absa.models.svm import ASPECTS
 from training.data import read_split, sha256
 from transformer_absa.common import write_json
+from transformer_absa.data import input_keys, overlap_positions
 from transformer_absa.runtime import synchronize
 
 
@@ -65,6 +66,37 @@ def validate_predictor_protocol(predictor, protocol):
             raise ValueError(
                 f"Protocol mismatch: {name}; audit this configuration before evaluating Test"
             )
+
+
+def audit_training_test_overlap(predictor, reference_paths, test_frame):
+    """Certify new training inputs against frozen Test before scoring a new dataset version."""
+    reference_texts, reference_keys = [], []
+    identities = {}
+    for split, path in reference_paths.items():
+        digest = sha256(path)
+        if digest != predictor.config["datasets"][split]["sha256"]:
+            raise ValueError("Training/reference split hash changed")
+        frame = read_split(path)
+        texts = list(frame.comment)
+        reference_texts.extend(predictor.processor.process(texts))
+        reference_keys.extend(input_keys(predictor.inputs(texts)))
+        identities[split] = dict(sha256=digest, rows=len(frame))
+    texts = list(test_frame.comment)
+    overlaps = overlap_positions(
+        reference_texts,
+        predictor.processor.process(texts),
+        reference_keys,
+        input_keys(predictor.inputs(texts)),
+    )
+    return dict(
+        dataset_id=predictor.config["dataset_id"],
+        data_manifest_sha256=predictor.config["data_manifest_sha256"],
+        training_split_hashes=identities,
+        preprocessing_signature=predictor.config["preprocessing_signature"],
+        max_length=predictor.config["max_length"],
+        test_overlap_positions=overlaps,
+        status="blocked_train_test_overlap" if overlaps else "verified_reference_inputs",
+    )
 
 
 def write_predictions(

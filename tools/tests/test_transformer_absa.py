@@ -201,6 +201,125 @@ def test_real_tiny_training_checkpoint_reload_and_partial_accumulation(tiny_trai
     assert np.isfinite(output["aspect_scores"]).all()
 
 
+def write_training_manifest(config, tmp_path):
+    path = tmp_path / "manifest.json"
+    path.write_text(
+        json.dumps(
+            dict(
+                dataset_id="augmented-test-v1",
+                files={f"{s}.csv": sha256(config[s]) for s in ("train", "dev")},
+                rows={s: len(pd.read_csv(config[s])) for s in ("train", "dev")},
+            )
+        )
+    )
+    return path
+
+
+def test_versioned_training_manifest_allows_new_data_and_records_provenance(
+    tiny_training, tmp_path
+):
+    manifest = write_training_manifest(tiny_training, tmp_path)
+    historical = Path(tiny_training["experiment_a"]) / "dataset_audit.json"
+    historical_bytes = historical.read_bytes()
+    reference = json.loads(historical_bytes)
+    reference["split_hashes"]["train"]["sha256"] = "historical-train-hash"
+    historical.write_text(json.dumps(reference))
+    with pytest.raises(ValueError, match="frozen Experiment 1A"):
+        engine.validate_split_identity(tiny_training)
+    config = dict(
+        tiny_training,
+        output=str(tmp_path / "augmented"),
+        data_manifest=str(manifest),
+        learning_rate=3e-4,
+        patience=5,
+    )
+    history = engine.train(config)
+    assert len(history) == 2
+    output = Path(config["output"])
+    assert (output / "data_manifest.json").read_bytes() == manifest.read_bytes()
+    saved = torch.load(output / "best.pt", weights_only=True, map_location="cpu")
+    assert saved["config"]["learning_rate"] == 3e-4
+    assert saved["config"]["patience"] == 5
+    assert saved["config"]["dataset_id"] == "augmented-test-v1"
+    assert saved["config"]["data_manifest_sha256"] == sha256(manifest)
+    assert saved["config"]["actual_train_samples"] == 4
+    assert saved["config"]["actual_dev_samples"] == 2
+    assert historical.read_text() == json.dumps(reference)
+    predictor = TransformerPredictor(output)
+    from transformer_absa.evaluation import audit_training_test_overlap
+
+    paths = {s: config[s] for s in ("train", "dev")}
+    clean = pd.DataFrame({"comment": ["không kém"]})
+    assert audit_training_test_overlap(predictor, paths, clean)["test_overlap_positions"] == []
+    collision = pd.DataFrame({"comment": ["pin tốt"]})
+    assert audit_training_test_overlap(predictor, paths, collision)["test_overlap_positions"] == [0]
+
+
+def test_bert_patience_five_resets_on_pair_f1_improvement(tiny_training, tmp_path, monkeypatch):
+    scores = [0.1, 0.2, 0.2, 0.1, 0.2, 0.3, 0.3, 0.2, 0.2, 0.1, 0.2, 0.9]
+    original = engine.development
+    called = 0
+
+    def controlled_dev(*args, **kwargs):
+        nonlocal called
+        value = original(*args, **kwargs)
+        value["metrics"]["pair_micro_f1"] = scores[called]
+        called += 1
+        return value
+
+    monkeypatch.setattr(engine, "development", controlled_dev)
+    output = tmp_path / "early-stopping"
+    engine.train(
+        dict(
+            tiny_training,
+            output=str(output),
+            epochs=len(scores),
+            patience=5,
+            learning_rate=3e-4,
+            smoke=False,
+        )
+    )
+    assert called == 11
+    best = torch.load(output / "best.pt", weights_only=True, map_location="cpu")
+    last = torch.load(output / "last.pt", weights_only=True, map_location="cpu")
+    assert best["epoch"] == 6
+    assert last["epoch"] == 11
+    assert last["bad_epochs"] == 5
+    status = json.loads((output / "status.json").read_text())
+    assert status["early_stopped"] is True
+    assert status["completed_epochs"] == 11
+    assert status["test_evaluated"] is False
+
+
+def test_resume_rejects_changed_manifest_even_with_identical_csvs(
+    tiny_training, tmp_path, monkeypatch
+):
+    manifest = write_training_manifest(tiny_training, tmp_path)
+    original = engine.development
+    called = 0
+
+    def interrupt(*args, **kwargs):
+        nonlocal called
+        called += 1
+        if called == 2:
+            raise RuntimeError("intentional interruption")
+        return original(*args, **kwargs)
+
+    output = tmp_path / "interrupted-manifest"
+    config = dict(tiny_training, data_manifest=str(manifest))
+    with monkeypatch.context() as context:
+        context.setattr(engine, "development", interrupt)
+        with pytest.raises(RuntimeError, match="intentional interruption"):
+            engine.train(dict(config, output=str(output)))
+    changed = json.loads(manifest.read_text())
+    changed["dataset_id"] = "different-protocol"
+    manifest.write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match="Resume data manifest changed"):
+        engine.train(
+            dict(config, output=str(tmp_path / "wrong-resume"), resume=str(output / "last.pt"))
+        )
+
+
 @pytest.mark.parametrize("padding,workers", [(False, 0), (True, 0), (True, 2)])
 def test_interrupted_epoch_resume_matches_uninterrupted_weights(
     tiny_training, tmp_path, monkeypatch, padding, workers

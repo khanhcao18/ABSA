@@ -22,7 +22,7 @@ from experiment01.metrics import measure, select_threshold
 from training.data import read_split, sha256
 from training.models import choose_device, seed_everything
 from transformer_absa.common import MODELS, fresh_directory, write_csv, write_json
-from transformer_absa.data import dynamic_collate, encode, overlap_positions
+from transformer_absa.data import dynamic_collate, encode, overlap_positions, validate_data_manifest
 from transformer_absa.model import TransformerABSA
 from transformer_absa.preprocessing import TextProcessor
 from transformer_absa.runtime import hardware, memory, synchronize
@@ -137,6 +137,8 @@ def development(model, loader, device, sentiment_weight, default_threshold=0.5):
 
 
 def validate_split_identity(config):
+    if config.get("data_manifest"):
+        return validate_data_manifest(config["train"], config["dev"], config["data_manifest"])
     reference = json.loads((Path(config["experiment_a"]) / "dataset_audit.json").read_text())
     for split in ("train", "dev"):
         if sha256(config[split]) != reference["split_hashes"][split]["sha256"]:
@@ -176,7 +178,13 @@ def _train(config, output, history, started):
         raise ValueError(
             "This trainer is single-GPU. DDP/torchrun is not implemented; selecting two GPUs does not distribute training."
         )
-    validate_split_identity(config)
+    identity = validate_split_identity(config)
+    if config.get("data_manifest"):
+        config.update(
+            dataset_id=identity["dataset_id"],
+            data_manifest_sha256=identity["data_manifest_sha256"],
+        )
+        shutil.copyfile(config["data_manifest"], output / "data_manifest.json")
     train_frame, dev_frame = read_split(config["train"]), read_split(config["dev"])
     device = choose_device(config["device"])
     amp_enabled = config["precision"] == "fp16"
@@ -205,6 +213,8 @@ def _train(config, output, history, started):
                 "Run already reached its schedule/early-stop limit; do not resume a completed experiment"
             )
         original = resume["config"]
+        if original.get("data_manifest_sha256") != config.get("data_manifest_sha256"):
+            raise ValueError("Resume data manifest changed; keep the same versioned dataset")
         keys = [
             "model_name",
             "pretrained_model",

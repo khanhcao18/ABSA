@@ -1,5 +1,11 @@
 # Experiment 1B — commands and recovery
 
+**New augmented-data runs:** see [the shared BERT guide](../../docs/BERT_SHARED_TRAINING.md).
+Use `tools/scripts/train_bert.py --model phobert` on your machine and
+`--model bamibert` on your friend's machine. This uses 16,813 Train / 973 Dev,
+LR 3e-4, up to 20 epochs and patience 5. Commands below document the historical
+6,813-row, LR 2e-5 recipe and are retained for recovery of those existing runs.
+
 Run all local commands from the repository root. Full training is intentionally a manual step. No Transformer smoke score is a benchmark result.
 
 ## Verified starting point
