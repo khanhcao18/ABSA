@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "epochs": 12,
+  "requested_epochs": 20,
+  "early_stopped": true,
+  "selection_metric": "acd_per_aspect_positive_macro_f1",
+  "patience": 5,
+  "test_evaluated": false
+}

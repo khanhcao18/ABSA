@@ -1,5 +1,7 @@
 """A learnable input-dependent task catches functional-but-collapsed training."""
 
+import math
+
 import pytest
 import torch
 
@@ -37,7 +39,9 @@ def test_wd0_recipe_can_learn_two_distinct_aspects_from_token_content(key):
     model.eval()
     with torch.no_grad():
         initial_loss = float(forward(model, key, ids, mask, labels, 0.4)["loss"])
-    for _ in range(640):
+    # Preserve the original learning budget when the shared LR is reduced.
+    steps = math.ceil(640 * 1e-3 / DEFAULT_LEARNING_RATE)
+    for _ in range(steps):
         model.train()
         optimizer.zero_grad(set_to_none=True)
         output = forward(model, key, ids, mask, labels, 0.4)

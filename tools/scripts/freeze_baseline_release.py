@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
 from absa.training.config import (  # noqa: E402
     DEFAULT_BATCH_SIZE,
     DEFAULT_LEARNING_RATE,
+    DEFAULT_PATIENCE,
     DEFAULT_RUN_TAG,
     DEFAULT_WEIGHT_DECAY,
     NEURAL_TRAINING_PROFILE,
@@ -67,7 +68,7 @@ def freeze(output, make_zip=True):
         (ROOT / "data/tokenizers/bkai-vietnamese-bi-encoder/manifest.json").read_text()
     )
     manifest = {
-        "release_id": "baseline-padding-v2-wd0-v1",
+        "release_id": "baseline-padding-v2-wd0-lr3e4-es5-v1",
         "padding_semantics": "masked-v2",
         "training_profile": NEURAL_TRAINING_PROFILE,
         "neural_training_defaults": dict(
@@ -75,6 +76,8 @@ def freeze(output, make_zip=True):
             batch_size=DEFAULT_BATCH_SIZE,
             learning_rate=DEFAULT_LEARNING_RATE,
             weight_decay=DEFAULT_WEIGHT_DECAY,
+            patience=DEFAULT_PATIENCE,
+            selection_metric="acd_per_aspect_positive_macro_f1",
             run_tag=DEFAULT_RUN_TAG,
         ),
         "legacy_checkpoint_semantics": "legacy-v1",

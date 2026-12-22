@@ -3,14 +3,15 @@
 ## Current padding update
 
 New neural training defaults also use **Adam with weight decay 0** under the
-`neural-wd0-v1` profile, batch 8 and learning rate 0.001. This replaces the old
+`neural-wd0-v1` profile, batch 8 and learning rate **3e-4**. Early stopping
+monitors Dev ACD per-aspect positive macro F1 by default, with **patience 5**. This replaces the old
 L2=0.01 reconstruction default, which collapsed random embeddings in the
 augmented-data LSTM run. Explicit `--weight-decay` remains available for separate
 experiments. The group launcher supports `--skip-svm` to retain a completed SVM.
 
 New neural runs use **masked-v2**: packed LSTM/BiLSTM sequences, masked pooling
 and attention, and the tokenizer's recorded padding ID. Layers, dimensions,
-heads, losses and default hyperparameters are unchanged. Historical checkpoints
+heads and losses are unchanged; the current training defaults are listed above. Historical checkpoints
 without this metadata retain **legacy-v1** behavior when loaded. See
 [the shared baseline training guide](BASELINE_PADDING_V2.md) for the verified
 code snapshot and the split of work between the two training machines.
@@ -106,7 +107,7 @@ LSTM Raw:
   --dev experiments/splits/derived_seed42/dev.csv \
   --output experiments/runs/lstm_raw_seed42 \
   --random-embeddings --epochs 20 --batch-size 8 \
-  --learning-rate 0.001 --device cpu --seed 42
+  --learning-rate 3e-4 --patience 5 --device cpu --seed 42
 ```
 
 LSTM + Attention:
@@ -117,7 +118,7 @@ LSTM + Attention:
   --dev experiments/splits/derived_seed42/dev.csv \
   --output experiments/runs/lstm_attention_seed42 \
   --random-embeddings --epochs 20 --batch-size 8 \
-  --learning-rate 0.001 --device cpu --seed 42
+  --learning-rate 3e-4 --patience 5 --device cpu --seed 42
 ```
 
 Joint Model Share:
@@ -128,7 +129,7 @@ Joint Model Share:
   --dev experiments/splits/derived_seed42/dev.csv \
   --output experiments/runs/joint_share_seed42 \
   --random-embeddings --epochs 20 --batch-size 8 \
-  --learning-rate 0.001 --device cpu --seed 42
+  --learning-rate 3e-4 --patience 5 --device cpu --seed 42
 ```
 
 Joint Model w/o Share:
@@ -139,14 +140,14 @@ Joint Model w/o Share:
   --dev experiments/splits/derived_seed42/dev.csv \
   --output experiments/runs/joint_without_share_seed42 \
   --random-embeddings --epochs 20 --batch-size 8 \
-  --learning-rate 0.001 --device cpu --seed 42
+  --learning-rate 3e-4 --patience 5 --device cpu --seed 42
 ```
 
-Additional controls: `--weight-decay 0` (current default), `--sentiment-weight 1`, `--clip-norm 5`, `--threshold`, `--selection-metric`, `--freeze-embeddings`, `--dropout`, `--threads`, `--save-every N`, embedding/Attention hidden dimensions, `--smoke` and `--quiet`. `--smoke` labels and bounds a run to at most 400 Train / 64 Dev reviews and three epochs. Use `--help` for all arguments.
+Additional controls: `--patience N` (default 5; 0 disables early stopping), `--weight-decay 0` (current default), `--sentiment-weight 1`, `--clip-norm 5`, `--threshold`, `--selection-metric`, `--freeze-embeddings`, `--dropout`, `--threads`, `--save-every N`, embedding/Attention hidden dimensions, `--smoke` and `--quiet`. `--smoke` labels and bounds a run to at most 400 Train / 64 Dev reviews and three epochs. Use `--help` for all arguments.
 
 The forward loss is the original source's **sum of per-aspect mean BCEWithLogits losses plus the weighted sum of per-aspect sentiment CE losses**. SC loss ignores missing gold aspects (`-1`) and never treats absence as Neutral. Empty SC masks yield a differentiable zero loss instead of NaN. Epoch loss is the sample-weighted average of batch losses; this definition is stored with each run.
 
-Each batch performs zero_grad → forward → both losses → backward → finite-gradient check/clipping → Adam step. Development evaluation uses eval mode and no gradients. Test is not opened. Best selection defaults to **Dev per-aspect positive-class macro ACD F1**; `--selection-metric` can select any explicitly named metric in `absa/core/evaluation.py`. Choose the criterion and any detection threshold using Dev only, before final Test evaluation.
+Each batch performs zero_grad → forward → both losses → backward → finite-gradient check/clipping → Adam step. Development evaluation uses eval mode and no gradients. Test is not opened. Best selection defaults to **Dev per-aspect positive-class macro ACD F1**; `--selection-metric` can select any explicitly named metric in `absa/core/evaluation.py`. Early stopping monitors the same selection metric: five consecutive epochs without a strictly higher score stop the run. Equal scores count toward patience; a new best resets it. `best.pt` keeps the selected epoch and `last.pt` keeps the final executed epoch, including its optimizer state. Choose the criterion and any detection threshold using Dev only, before final Test evaluation.
 
 The two Joint implementations have different original dropout defaults (Share 0.5, w/o Share 0.2). For a controlled parameter-sharing ablation, pass the **same** dropout, initialization, data, seed and other hyperparameters to both, e.g. `--dropout 0.5`. Attention's existing dropout is on a projected attention output unused by its original forward; changing that module alone does not create the report's claimed LSTM dropout.
 
@@ -215,7 +216,7 @@ history.csv/json     # real epoch losses, Dev metrics, durations
 best.json            # selected epoch, metric and value
 best.pt              # selected model state, explicit epoch/config/Dev metrics
 last.pt              # last state plus Adam optimizer state
-status.json          # completion/failure, actual completed epochs, Test-not-evaluated flag
+status.json          # completion/failure, actual/requested epochs, early_stopped, patience, Test flag
 tokenizer/           # exact tokenizer snapshot
 ```
 

@@ -18,6 +18,7 @@ from verify_baseline_code import DEFAULT_MANIFEST, verify  # noqa: E402
 from absa.training.config import (  # noqa: E402
     DEFAULT_BATCH_SIZE,
     DEFAULT_LEARNING_RATE,
+    DEFAULT_PATIENCE,
     DEFAULT_RUN_TAG,
     DEFAULT_WEIGHT_DECAY,
 )
@@ -72,6 +73,8 @@ def commands_for(args):
                 str(args.learning_rate),
                 "--weight-decay",
                 str(args.weight_decay),
+                "--patience",
+                str(args.patience),
                 "--device",
                 args.device,
             ]
@@ -94,6 +97,12 @@ def main():
     parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
     parser.add_argument("--learning-rate", type=float, default=DEFAULT_LEARNING_RATE)
     parser.add_argument("--weight-decay", type=float, default=DEFAULT_WEIGHT_DECAY)
+    parser.add_argument(
+        "--patience",
+        type=int,
+        default=DEFAULT_PATIENCE,
+        help="Neural Dev ACD F1 early-stopping patience; 0 disables",
+    )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument(
@@ -115,6 +124,8 @@ def main():
         help="Verify shared files and show commands without starting training",
     )
     args = parser.parse_args()
+    if args.patience < 0:
+        parser.error("Patience must be nonnegative; 0 disables early stopping.")
     if (
         min(args.epochs, args.batch_size, args.jobs) < 1
         or not math.isfinite(args.learning_rate)

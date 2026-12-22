@@ -158,6 +158,64 @@ def test_actual_logs_best_epoch_and_reproducible_weights(trained_run):
     assert json.loads((root / "first/status.json").read_text())["test_evaluated"] is False
 
 
+@pytest.mark.parametrize(
+    "patience, acd_scores, stopped_epoch, best_epoch, early_stopped",
+    [
+        # Ties count as no improvement; epoch 6 resets patience. The later gain
+        # at epoch 12 must never be evaluated once five bad epochs have passed.
+        (5, [70, 71, 71, 70, 69, 72, 72, 71, 70, 69, 68, 90], 11, 6, True),
+        (0, [70, 71, 71, 70, 69, 72, 72, 71, 70, 69, 68, 90], 12, 12, False),
+        (5, [70, 71, 71, 70, 69], 5, 2, False),
+    ],
+)
+def test_early_stopping_uses_acd_and_preserves_best_and_last(
+    trained_run, monkeypatch, patience, acd_scores, stopped_epoch, best_epoch, early_stopped
+):
+    from training import engine
+
+    root, _, _ = trained_run
+    config = json.loads((root / "first/config.json").read_text())
+    output = root / f"early-stop-{patience}-{len(acd_scores)}"
+    config.update(
+        output=str(output), epochs=len(acd_scores), patience=patience, smoke=False, save_every=0
+    )
+    real_pass = engine.run_pass
+    evaluated_epochs = []
+
+    def controlled_dev(*args, **kwargs):
+        result = real_pass(*args, **kwargs)
+        optimizer, epoch = args[6:8]
+        if optimizer is None:
+            evaluated_epochs.append(epoch)
+            result["acd_per_aspect_positive_macro_f1"] = acd_scores[epoch - 1]
+            # Neither improving sentiment F1 nor decreasing loss should reset
+            # patience when the selected metric is ACD F1.
+            result["sc_end_to_end_three_polarities_macro_f1"] = 50 + epoch
+            result["loss"] = 20 - epoch
+        return result
+
+    monkeypatch.setattr(engine, "run_pass", controlled_dev)
+    history = engine.train_neural(config, get_tokenizer())
+    assert len(history) == stopped_epoch
+    assert evaluated_epochs == list(range(1, stopped_epoch + 1))
+    best = torch.load(output / "best.pt", weights_only=True, map_location="cpu")
+    last = torch.load(output / "last.pt", weights_only=True, map_location="cpu")
+    assert best["epoch"] == best_epoch
+    assert best["selection_value"] == acd_scores[best_epoch - 1]
+    assert best["config"]["patience"] == patience
+    assert json.loads((output / "best.json").read_text())["epoch"] == best_epoch
+    assert last["epoch"] == stopped_epoch
+    assert "optimizer_state_dict" in last
+    assert len(pd.read_csv(output / "history.csv")) == stopped_epoch
+    assert len(json.loads((output / "history.json").read_text())) == stopped_epoch
+    status = json.loads((output / "status.json").read_text())
+    assert status["status"] == "complete"
+    assert status["early_stopped"] is early_stopped
+    assert status["epochs"] == stopped_epoch
+    assert status["requested_epochs"] == len(acd_scores)
+    assert status["test_evaluated"] is False
+
+
 def test_checkpoint_can_be_evaluated_and_actual_curves_exported(trained_run):
     root, _, _ = trained_run
     args = argparse.Namespace(

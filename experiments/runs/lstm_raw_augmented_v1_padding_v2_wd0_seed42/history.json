@@ -1,0 +1,822 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 11.886737308162997,
+    "train_acd_loss": 4.766175664670192,
+    "train_sc_loss": 7.1205616464281904,
+    "val_loss": 7.912997750559667,
+    "val_acd_loss": 3.3419792669282544,
+    "val_sc_loss": 4.571018468439273,
+    "val_acd_f1": 65.7134,
+    "val_sc_f1": 55.7589,
+    "selection_value": 65.7134,
+    "epoch_seconds": 58.386436166241765,
+    "train_seconds": 58.055487582460046,
+    "dev_seconds": 0.31220054253935814,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 82.6548,
+      "acd_per_aspect_positive_macro_f1": 65.7134,
+      "sc_flat_macro_with_absence_f1": 64.1773,
+      "sc_gold_aspects_macro_f1": 62.9086,
+      "sc_end_to_end_three_polarities_macro_f1": 55.7589
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 138,
+      "detected_per_aspect": {
+        "BATTERY": 446,
+        "CAMERA": 275,
+        "DESIGN": 56,
+        "FEATURES": 226,
+        "GENERAL": 729,
+        "PERFORMANCE": 634,
+        "PRICE": 272,
+        "SCREEN": 76,
+        "SER&ACC": 206,
+        "STORAGE": 7
+      },
+      "samples": 973,
+      "embedding_norm": 313.1263122558594,
+      "embedding_norm_ratio": 1.0109591848497852,
+      "lstm_input_norm": 28.07601547241211
+    }
+  },
+  {
+    "epoch": 2,
+    "train_loss": 5.911412096928283,
+    "train_acd_loss": 2.0650961249756556,
+    "train_sc_loss": 3.846315964833961,
+    "val_loss": 6.2318514268175305,
+    "val_acd_loss": 2.247207269149106,
+    "val_sc_loss": 3.984644170410219,
+    "val_acd_f1": 80.979,
+    "val_sc_f1": 64.5046,
+    "selection_value": 80.979,
+    "epoch_seconds": 55.16722350008786,
+    "train_seconds": 54.77545041684061,
+    "dev_seconds": 0.3786188745871186,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 89.5634,
+      "acd_per_aspect_positive_macro_f1": 80.979,
+      "sc_flat_macro_with_absence_f1": 71.7636,
+      "sc_gold_aspects_macro_f1": 69.7209,
+      "sc_end_to_end_three_polarities_macro_f1": 64.5046
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 229,
+      "detected_per_aspect": {
+        "BATTERY": 455,
+        "CAMERA": 289,
+        "DESIGN": 134,
+        "FEATURES": 291,
+        "GENERAL": 729,
+        "PERFORMANCE": 541,
+        "PRICE": 256,
+        "SCREEN": 115,
+        "SER&ACC": 202,
+        "STORAGE": 9
+      },
+      "samples": 973,
+      "embedding_norm": 316.7004699707031,
+      "embedding_norm_ratio": 1.0224987055751162,
+      "lstm_input_norm": 35.423736572265625
+    }
+  },
+  {
+    "epoch": 3,
+    "train_loss": 3.368816932831827,
+    "train_acd_loss": 1.186996345828306,
+    "train_sc_loss": 2.181820584748804,
+    "val_loss": 5.945306236917902,
+    "val_acd_loss": 2.0903881122985086,
+    "val_sc_loss": 3.854918130010152,
+    "val_acd_f1": 81.986,
+    "val_sc_f1": 67.3504,
+    "selection_value": 81.986,
+    "epoch_seconds": 55.36492916662246,
+    "train_seconds": 55.03065491653979,
+    "dev_seconds": 0.3229763749986887,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.5288,
+      "acd_per_aspect_positive_macro_f1": 81.986,
+      "sc_flat_macro_with_absence_f1": 74.0154,
+      "sc_gold_aspects_macro_f1": 73.0708,
+      "sc_end_to_end_three_polarities_macro_f1": 67.3504
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 243,
+      "detected_per_aspect": {
+        "BATTERY": 460,
+        "CAMERA": 307,
+        "DESIGN": 123,
+        "FEATURES": 348,
+        "GENERAL": 685,
+        "PERFORMANCE": 559,
+        "PRICE": 298,
+        "SCREEN": 139,
+        "SER&ACC": 224,
+        "STORAGE": 9
+      },
+      "samples": 973,
+      "embedding_norm": 320.48944091796875,
+      "embedding_norm_ratio": 1.03473177200978,
+      "lstm_input_norm": 39.512855529785156
+    }
+  },
+  {
+    "epoch": 4,
+    "train_loss": 2.394860141644449,
+    "train_acd_loss": 0.899087709751786,
+    "train_sc_loss": 1.495772431218198,
+    "val_loss": 5.940321847811755,
+    "val_acd_loss": 2.1074883151274912,
+    "val_sc_loss": 3.832833532439229,
+    "val_acd_f1": 81.701,
+    "val_sc_f1": 68.5894,
+    "selection_value": 81.701,
+    "epoch_seconds": 55.34025483392179,
+    "train_seconds": 55.02828145772219,
+    "dev_seconds": 0.30115937534719706,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.8778,
+      "acd_per_aspect_positive_macro_f1": 81.701,
+      "sc_flat_macro_with_absence_f1": 75.0193,
+      "sc_gold_aspects_macro_f1": 73.7367,
+      "sc_end_to_end_three_polarities_macro_f1": 68.5894
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 236,
+      "detected_per_aspect": {
+        "BATTERY": 465,
+        "CAMERA": 291,
+        "DESIGN": 108,
+        "FEATURES": 329,
+        "GENERAL": 662,
+        "PERFORMANCE": 547,
+        "PRICE": 275,
+        "SCREEN": 136,
+        "SER&ACC": 249,
+        "STORAGE": 7
+      },
+      "samples": 973,
+      "embedding_norm": 324.2962646484375,
+      "embedding_norm_ratio": 1.0470224779159538,
+      "lstm_input_norm": 42.66991424560547
+    }
+  },
+  {
+    "epoch": 5,
+    "train_loss": 1.8086668418255396,
+    "train_acd_loss": 0.7376807082717185,
+    "train_sc_loss": 1.0709861330202757,
+    "val_loss": 6.435204329495562,
+    "val_acd_loss": 2.187289764310204,
+    "val_sc_loss": 4.247914568860876,
+    "val_acd_f1": 79.3508,
+    "val_sc_f1": 68.7974,
+    "selection_value": 79.3508,
+    "epoch_seconds": 54.22160229086876,
+    "train_seconds": 53.89427783433348,
+    "dev_seconds": 0.3164937496185303,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.7849,
+      "acd_per_aspect_positive_macro_f1": 79.3508,
+      "sc_flat_macro_with_absence_f1": 75.1497,
+      "sc_gold_aspects_macro_f1": 74.4151,
+      "sc_end_to_end_three_polarities_macro_f1": 68.7974
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 236,
+      "detected_per_aspect": {
+        "BATTERY": 466,
+        "CAMERA": 305,
+        "DESIGN": 126,
+        "FEATURES": 323,
+        "GENERAL": 691,
+        "PERFORMANCE": 564,
+        "PRICE": 296,
+        "SCREEN": 112,
+        "SER&ACC": 228,
+        "STORAGE": 5
+      },
+      "samples": 973,
+      "embedding_norm": 328.01171875,
+      "embedding_norm_ratio": 1.0590181879628093,
+      "lstm_input_norm": 45.18519592285156
+    }
+  },
+  {
+    "epoch": 6,
+    "train_loss": 1.4307798578947906,
+    "train_acd_loss": 0.6112902365327555,
+    "train_sc_loss": 0.8194896207727642,
+    "val_loss": 7.169638324984543,
+    "val_acd_loss": 2.382073700121716,
+    "val_sc_loss": 4.787564615428999,
+    "val_acd_f1": 83.1134,
+    "val_sc_f1": 68.4182,
+    "selection_value": 83.1134,
+    "epoch_seconds": 54.004744082689285,
+    "train_seconds": 53.66765941679478,
+    "dev_seconds": 0.32328512519598007,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.8339,
+      "acd_per_aspect_positive_macro_f1": 83.1134,
+      "sc_flat_macro_with_absence_f1": 74.8761,
+      "sc_gold_aspects_macro_f1": 73.8784,
+      "sc_end_to_end_three_polarities_macro_f1": 68.4182
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 237,
+      "detected_per_aspect": {
+        "BATTERY": 458,
+        "CAMERA": 287,
+        "DESIGN": 117,
+        "FEATURES": 347,
+        "GENERAL": 690,
+        "PERFORMANCE": 534,
+        "PRICE": 280,
+        "SCREEN": 124,
+        "SER&ACC": 259,
+        "STORAGE": 7
+      },
+      "samples": 973,
+      "embedding_norm": 331.57269287109375,
+      "embedding_norm_ratio": 1.0705151441553329,
+      "lstm_input_norm": 47.3969612121582
+    }
+  },
+  {
+    "epoch": 7,
+    "train_loss": 1.1424115479837982,
+    "train_acd_loss": 0.5184894471752174,
+    "train_sc_loss": 0.6239221004427653,
+    "val_loss": 7.890622832914786,
+    "val_acd_loss": 2.5396461222179134,
+    "val_sc_loss": 5.350976670756247,
+    "val_acd_f1": 80.6791,
+    "val_sc_f1": 68.0169,
+    "selection_value": 80.6791,
+    "epoch_seconds": 56.534187415614724,
+    "train_seconds": 56.180766250006855,
+    "dev_seconds": 0.3354570409283042,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.874,
+      "acd_per_aspect_positive_macro_f1": 80.6791,
+      "sc_flat_macro_with_absence_f1": 74.5767,
+      "sc_gold_aspects_macro_f1": 73.8435,
+      "sc_end_to_end_three_polarities_macro_f1": 68.0169
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 240,
+      "detected_per_aspect": {
+        "BATTERY": 460,
+        "CAMERA": 284,
+        "DESIGN": 117,
+        "FEATURES": 347,
+        "GENERAL": 693,
+        "PERFORMANCE": 557,
+        "PRICE": 297,
+        "SCREEN": 127,
+        "SER&ACC": 234,
+        "STORAGE": 7
+      },
+      "samples": 973,
+      "embedding_norm": 335.0323181152344,
+      "embedding_norm_ratio": 1.0816848855018995,
+      "lstm_input_norm": 49.402671813964844
+    }
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.9243813053361528,
+    "train_acd_loss": 0.4373313431324882,
+    "train_sc_loss": 0.4870499631042994,
+    "val_loss": 8.65969913027882,
+    "val_acd_loss": 2.7167254743938702,
+    "val_sc_loss": 5.942973663235985,
+    "val_acd_f1": 80.4607,
+    "val_sc_f1": 68.2572,
+    "selection_value": 80.4607,
+    "epoch_seconds": 53.92236562538892,
+    "train_seconds": 53.59567533340305,
+    "dev_seconds": 0.31582783348858356,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.7878,
+      "acd_per_aspect_positive_macro_f1": 80.4607,
+      "sc_flat_macro_with_absence_f1": 74.7476,
+      "sc_gold_aspects_macro_f1": 73.8451,
+      "sc_end_to_end_three_polarities_macro_f1": 68.2572
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 252,
+      "detected_per_aspect": {
+        "BATTERY": 478,
+        "CAMERA": 290,
+        "DESIGN": 141,
+        "FEATURES": 351,
+        "GENERAL": 666,
+        "PERFORMANCE": 538,
+        "PRICE": 277,
+        "SCREEN": 143,
+        "SER&ACC": 212,
+        "STORAGE": 9
+      },
+      "samples": 973,
+      "embedding_norm": 338.27288818359375,
+      "embedding_norm_ratio": 1.0921473856065864,
+      "lstm_input_norm": 51.28345489501953
+    }
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.7502073938501077,
+    "train_acd_loss": 0.3641444253087423,
+    "train_sc_loss": 0.3860629677452494,
+    "val_loss": 9.673737117222377,
+    "val_acd_loss": 3.023069220481159,
+    "val_sc_loss": 6.650667926279363,
+    "val_acd_f1": 79.506,
+    "val_sc_f1": 69.0013,
+    "selection_value": 79.506,
+    "epoch_seconds": 54.467364457435906,
+    "train_seconds": 54.14956787507981,
+    "dev_seconds": 0.3061189176514745,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.9056,
+      "acd_per_aspect_positive_macro_f1": 79.506,
+      "sc_flat_macro_with_absence_f1": 75.3417,
+      "sc_gold_aspects_macro_f1": 74.1933,
+      "sc_end_to_end_three_polarities_macro_f1": 69.0013
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 248,
+      "detected_per_aspect": {
+        "BATTERY": 468,
+        "CAMERA": 296,
+        "DESIGN": 128,
+        "FEATURES": 326,
+        "GENERAL": 632,
+        "PERFORMANCE": 531,
+        "PRICE": 278,
+        "SCREEN": 138,
+        "SER&ACC": 226,
+        "STORAGE": 7
+      },
+      "samples": 973,
+      "embedding_norm": 341.271728515625,
+      "embedding_norm_ratio": 1.1018294374141258,
+      "lstm_input_norm": 53.13846969604492
+    }
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.6186237317758497,
+    "train_acd_loss": 0.31727442988118915,
+    "train_sc_loss": 0.3013493008748252,
+    "val_loss": 10.477145736043525,
+    "val_acd_loss": 3.2712101108123686,
+    "val_sc_loss": 7.205935641219658,
+    "val_acd_f1": 81.7525,
+    "val_sc_f1": 67.3232,
+    "selection_value": 81.7525,
+    "epoch_seconds": 54.11015108320862,
+    "train_seconds": 53.79460954107344,
+    "dev_seconds": 0.3042017500847578,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.8316,
+      "acd_per_aspect_positive_macro_f1": 81.7525,
+      "sc_flat_macro_with_absence_f1": 74.0822,
+      "sc_gold_aspects_macro_f1": 72.2154,
+      "sc_end_to_end_three_polarities_macro_f1": 67.3232
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 241,
+      "detected_per_aspect": {
+        "BATTERY": 459,
+        "CAMERA": 293,
+        "DESIGN": 115,
+        "FEATURES": 309,
+        "GENERAL": 625,
+        "PERFORMANCE": 534,
+        "PRICE": 268,
+        "SCREEN": 124,
+        "SER&ACC": 251,
+        "STORAGE": 7
+      },
+      "samples": 973,
+      "embedding_norm": 344.1766357421875,
+      "embedding_norm_ratio": 1.111208216925412,
+      "lstm_input_norm": 54.599517822265625
+    }
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.5236035238000125,
+    "train_acd_loss": 0.2726947896781668,
+    "train_sc_loss": 0.2509087344487406,
+    "val_loss": 11.304366224471247,
+    "val_acd_loss": 3.43368344145223,
+    "val_sc_loss": 7.8706828225308305,
+    "val_acd_f1": 79.7039,
+    "val_sc_f1": 66.7215,
+    "selection_value": 79.7039,
+    "epoch_seconds": 53.496480542235076,
+    "train_seconds": 53.17181920912117,
+    "dev_seconds": 0.313339333049953,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.1457,
+      "acd_per_aspect_positive_macro_f1": 79.7039,
+      "sc_flat_macro_with_absence_f1": 73.4979,
+      "sc_gold_aspects_macro_f1": 72.5506,
+      "sc_end_to_end_three_polarities_macro_f1": 66.7215
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 247,
+      "detected_per_aspect": {
+        "BATTERY": 458,
+        "CAMERA": 288,
+        "DESIGN": 131,
+        "FEATURES": 336,
+        "GENERAL": 641,
+        "PERFORMANCE": 563,
+        "PRICE": 287,
+        "SCREEN": 127,
+        "SER&ACC": 255,
+        "STORAGE": 8
+      },
+      "samples": 973,
+      "embedding_norm": 346.93927001953125,
+      "embedding_norm_ratio": 1.120127654186818,
+      "lstm_input_norm": 55.973819732666016
+    }
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.44284000598614964,
+    "train_acd_loss": 0.23611111315405434,
+    "train_sc_loss": 0.20672889302376268,
+    "val_loss": 12.670073321029804,
+    "val_acd_loss": 3.7113884700900606,
+    "val_sc_loss": 8.958684879792557,
+    "val_acd_f1": 80.4448,
+    "val_sc_f1": 66.9336,
+    "selection_value": 80.4448,
+    "epoch_seconds": 55.096780584193766,
+    "train_seconds": 54.75830545928329,
+    "dev_seconds": 0.32710791658610106,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.5082,
+      "acd_per_aspect_positive_macro_f1": 80.4448,
+      "sc_flat_macro_with_absence_f1": 73.7296,
+      "sc_gold_aspects_macro_f1": 72.226,
+      "sc_end_to_end_three_polarities_macro_f1": 66.9336
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 251,
+      "detected_per_aspect": {
+        "BATTERY": 462,
+        "CAMERA": 287,
+        "DESIGN": 119,
+        "FEATURES": 318,
+        "GENERAL": 632,
+        "PERFORMANCE": 535,
+        "PRICE": 288,
+        "SCREEN": 125,
+        "SER&ACC": 257,
+        "STORAGE": 6
+      },
+      "samples": 973,
+      "embedding_norm": 349.56732177734375,
+      "embedding_norm_ratio": 1.1286125785091476,
+      "lstm_input_norm": 57.142173767089844
+    }
+  },
+  {
+    "epoch": 13,
+    "train_loss": 0.3885338571761845,
+    "train_acd_loss": 0.20576120236173293,
+    "train_sc_loss": 0.1827726544160279,
+    "val_loss": 13.370940936677625,
+    "val_acd_loss": 3.874930149972255,
+    "val_sc_loss": 9.496010771210766,
+    "val_acd_f1": 80.1397,
+    "val_sc_f1": 66.5633,
+    "selection_value": 80.1397,
+    "epoch_seconds": 68.86734241619706,
+    "train_seconds": 68.2554219160229,
+    "dev_seconds": 0.5959059176966548,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.5041,
+      "acd_per_aspect_positive_macro_f1": 80.1397,
+      "sc_flat_macro_with_absence_f1": 73.4422,
+      "sc_gold_aspects_macro_f1": 71.9307,
+      "sc_end_to_end_three_polarities_macro_f1": 66.5633
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 248,
+      "detected_per_aspect": {
+        "BATTERY": 470,
+        "CAMERA": 288,
+        "DESIGN": 141,
+        "FEATURES": 338,
+        "GENERAL": 649,
+        "PERFORMANCE": 550,
+        "PRICE": 280,
+        "SCREEN": 114,
+        "SER&ACC": 225,
+        "STORAGE": 11
+      },
+      "samples": 973,
+      "embedding_norm": 352.0829772949219,
+      "embedding_norm_ratio": 1.1367346204834916,
+      "lstm_input_norm": 58.35547637939453
+    }
+  },
+  {
+    "epoch": 14,
+    "train_loss": 0.35566473176217284,
+    "train_acd_loss": 0.18410268397366986,
+    "train_sc_loss": 0.17156204738956238,
+    "val_loss": 13.731554203876366,
+    "val_acd_loss": 4.00292626583809,
+    "val_sc_loss": 9.72862795281692,
+    "val_acd_f1": 80.5623,
+    "val_sc_f1": 65.8057,
+    "selection_value": 80.5623,
+    "epoch_seconds": 53.90553474985063,
+    "train_seconds": 53.574205834418535,
+    "dev_seconds": 0.32021541707217693,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.1857,
+      "acd_per_aspect_positive_macro_f1": 80.5623,
+      "sc_flat_macro_with_absence_f1": 72.8264,
+      "sc_gold_aspects_macro_f1": 71.2402,
+      "sc_end_to_end_three_polarities_macro_f1": 65.8057
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 251,
+      "detected_per_aspect": {
+        "BATTERY": 461,
+        "CAMERA": 287,
+        "DESIGN": 125,
+        "FEATURES": 359,
+        "GENERAL": 658,
+        "PERFORMANCE": 517,
+        "PRICE": 272,
+        "SCREEN": 141,
+        "SER&ACC": 230,
+        "STORAGE": 8
+      },
+      "samples": 973,
+      "embedding_norm": 354.5490417480469,
+      "embedding_norm_ratio": 1.1446965528147521,
+      "lstm_input_norm": 59.49118423461914
+    }
+  },
+  {
+    "epoch": 15,
+    "train_loss": 0.33648961563615,
+    "train_acd_loss": 0.16148023854424923,
+    "train_sc_loss": 0.17500937661157673,
+    "val_loss": 15.05755091644632,
+    "val_acd_loss": 4.257969799904269,
+    "val_sc_loss": 10.799581095836636,
+    "val_acd_f1": 79.9239,
+    "val_sc_f1": 66.6105,
+    "selection_value": 79.9239,
+    "epoch_seconds": 55.151272541843355,
+    "train_seconds": 54.83755704201758,
+    "dev_seconds": 0.3026406252756715,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.2662,
+      "acd_per_aspect_positive_macro_f1": 79.9239,
+      "sc_flat_macro_with_absence_f1": 73.4503,
+      "sc_gold_aspects_macro_f1": 71.9881,
+      "sc_end_to_end_three_polarities_macro_f1": 66.6105
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 255,
+      "detected_per_aspect": {
+        "BATTERY": 448,
+        "CAMERA": 291,
+        "DESIGN": 144,
+        "FEATURES": 309,
+        "GENERAL": 636,
+        "PERFORMANCE": 517,
+        "PRICE": 277,
+        "SCREEN": 135,
+        "SER&ACC": 263,
+        "STORAGE": 7
+      },
+      "samples": 973,
+      "embedding_norm": 356.8926696777344,
+      "embedding_norm_ratio": 1.1522631867533657,
+      "lstm_input_norm": 60.445533752441406
+    }
+  },
+  {
+    "epoch": 16,
+    "train_loss": 0.2834114214416745,
+    "train_acd_loss": 0.13832017902894683,
+    "train_sc_loss": 0.14509124191769518,
+    "val_loss": 15.03068226679991,
+    "val_acd_loss": 4.56541265147563,
+    "val_sc_loss": 10.46526968280066,
+    "val_acd_f1": 81.2117,
+    "val_sc_f1": 67.0429,
+    "selection_value": 81.2117,
+    "epoch_seconds": 56.95711166691035,
+    "train_seconds": 56.604090915992856,
+    "dev_seconds": 0.3418408753350377,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.2785,
+      "acd_per_aspect_positive_macro_f1": 81.2117,
+      "sc_flat_macro_with_absence_f1": 73.7865,
+      "sc_gold_aspects_macro_f1": 72.3034,
+      "sc_end_to_end_three_polarities_macro_f1": 67.0429
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 252,
+      "detected_per_aspect": {
+        "BATTERY": 453,
+        "CAMERA": 288,
+        "DESIGN": 128,
+        "FEATURES": 321,
+        "GENERAL": 625,
+        "PERFORMANCE": 517,
+        "PRICE": 273,
+        "SCREEN": 121,
+        "SER&ACC": 251,
+        "STORAGE": 10
+      },
+      "samples": 973,
+      "embedding_norm": 359.1119079589844,
+      "embedding_norm_ratio": 1.15942821644262,
+      "lstm_input_norm": 61.440711975097656
+    }
+  },
+  {
+    "epoch": 17,
+    "train_loss": 0.28923759960339507,
+    "train_acd_loss": 0.12676362376364864,
+    "train_sc_loss": 0.16247397593250312,
+    "val_loss": 16.012570929061717,
+    "val_acd_loss": 4.7300886480560775,
+    "val_sc_loss": 11.282482289214295,
+    "val_acd_f1": 81.0571,
+    "val_sc_f1": 67.1767,
+    "selection_value": 81.0571,
+    "epoch_seconds": 55.04903870820999,
+    "train_seconds": 54.70939337555319,
+    "dev_seconds": 0.32820437476038933,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.5221,
+      "acd_per_aspect_positive_macro_f1": 81.0571,
+      "sc_flat_macro_with_absence_f1": 73.927,
+      "sc_gold_aspects_macro_f1": 72.1561,
+      "sc_end_to_end_three_polarities_macro_f1": 67.1767
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 251,
+      "detected_per_aspect": {
+        "BATTERY": 455,
+        "CAMERA": 284,
+        "DESIGN": 140,
+        "FEATURES": 318,
+        "GENERAL": 632,
+        "PERFORMANCE": 510,
+        "PRICE": 273,
+        "SCREEN": 106,
+        "SER&ACC": 247,
+        "STORAGE": 11
+      },
+      "samples": 973,
+      "embedding_norm": 361.3669738769531,
+      "embedding_norm_ratio": 1.1667089191909388,
+      "lstm_input_norm": 62.349979400634766
+    }
+  },
+  {
+    "epoch": 18,
+    "train_loss": 0.23254396336766958,
+    "train_acd_loss": 0.11082180523444164,
+    "train_sc_loss": 0.12172215784912048,
+    "val_loss": 17.565311206453014,
+    "val_acd_loss": 5.061887998865172,
+    "val_sc_loss": 12.503423227466268,
+    "val_acd_f1": 80.3881,
+    "val_sc_f1": 65.9151,
+    "selection_value": 80.3881,
+    "epoch_seconds": 55.439045458100736,
+    "train_seconds": 55.09164833370596,
+    "dev_seconds": 0.334372291341424,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 89.9438,
+      "acd_per_aspect_positive_macro_f1": 80.3881,
+      "sc_flat_macro_with_absence_f1": 72.8646,
+      "sc_gold_aspects_macro_f1": 71.8595,
+      "sc_end_to_end_three_polarities_macro_f1": 65.9151
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 248,
+      "detected_per_aspect": {
+        "BATTERY": 448,
+        "CAMERA": 293,
+        "DESIGN": 132,
+        "FEATURES": 327,
+        "GENERAL": 660,
+        "PERFORMANCE": 545,
+        "PRICE": 277,
+        "SCREEN": 135,
+        "SER&ACC": 253,
+        "STORAGE": 12
+      },
+      "samples": 973,
+      "embedding_norm": 363.4466247558594,
+      "embedding_norm_ratio": 1.173423277183292,
+      "lstm_input_norm": 63.10598373413086
+    }
+  },
+  {
+    "epoch": 19,
+    "train_loss": 0.259110144040989,
+    "train_acd_loss": 0.10820121812619983,
+    "train_sc_loss": 0.1509089258403406,
+    "val_loss": 16.86495034079635,
+    "val_acd_loss": 5.339957606755695,
+    "val_sc_loss": 11.524992705877,
+    "val_acd_f1": 80.6994,
+    "val_sc_f1": 65.8782,
+    "selection_value": 80.6994,
+    "epoch_seconds": 54.06835212465376,
+    "train_seconds": 53.74032908398658,
+    "dev_seconds": 0.3020877502858639,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.0129,
+      "acd_per_aspect_positive_macro_f1": 80.6994,
+      "sc_flat_macro_with_absence_f1": 72.8621,
+      "sc_gold_aspects_macro_f1": 71.3132,
+      "sc_end_to_end_three_polarities_macro_f1": 65.8782
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 252,
+      "detected_per_aspect": {
+        "BATTERY": 459,
+        "CAMERA": 294,
+        "DESIGN": 138,
+        "FEATURES": 324,
+        "GENERAL": 646,
+        "PERFORMANCE": 519,
+        "PRICE": 283,
+        "SCREEN": 132,
+        "SER&ACC": 220,
+        "STORAGE": 11
+      },
+      "samples": 973,
+      "embedding_norm": 365.51849365234375,
+      "embedding_norm_ratio": 1.1801125102778074,
+      "lstm_input_norm": 63.91828536987305
+    }
+  },
+  {
+    "epoch": 20,
+    "train_loss": 0.21928721641224075,
+    "train_acd_loss": 0.09785183422856877,
+    "train_sc_loss": 0.12143538251561153,
+    "val_loss": 17.385177243772784,
+    "val_acd_loss": 5.555506211513116,
+    "val_sc_loss": 11.829671054802843,
+    "val_acd_f1": 79.7364,
+    "val_sc_f1": 66.5189,
+    "selection_value": 79.7364,
+    "epoch_seconds": 55.4624017495662,
+    "train_seconds": 55.14763900078833,
+    "dev_seconds": 0.3036042097955942,
+    "dev_metrics": {
+      "acd_flat_macro_f1": 90.0829,
+      "acd_per_aspect_positive_macro_f1": 79.7364,
+      "sc_flat_macro_with_absence_f1": 73.3507,
+      "sc_gold_aspects_macro_f1": 72.0734,
+      "sc_end_to_end_three_polarities_macro_f1": 66.5189
+    },
+    "learning_diagnostics": {
+      "unique_aspect_sets": 250,
+      "detected_per_aspect": {
+        "BATTERY": 450,
+        "CAMERA": 287,
+        "DESIGN": 129,
+        "FEATURES": 330,
+        "GENERAL": 665,
+        "PERFORMANCE": 534,
+        "PRICE": 283,
+        "SCREEN": 109,
+        "SER&ACC": 238,
+        "STORAGE": 12
+      },
+      "samples": 973,
+      "embedding_norm": 367.4823913574219,
+      "embedding_norm_ratio": 1.1864531477309508,
+      "lstm_input_norm": 64.75989532470703
+    }
+  }
+]

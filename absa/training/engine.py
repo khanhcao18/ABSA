@@ -17,7 +17,7 @@ from absa.core.evaluation import SENTIMENT_INDEX, scores
 from absa.models.padding import MASKED_PADDING
 from absa.models.svm import ASPECTS
 from absa.paths import resolve_path
-from training.config import DEFAULT_WEIGHT_DECAY, training_profile
+from training.config import DEFAULT_PATIENCE, DEFAULT_WEIGHT_DECAY, training_profile
 from training.data import encode_frame, ensure_disjoint, read_split, sha256, transform_for
 from training.models import (
     choose_device,
@@ -140,6 +140,9 @@ def run_pass(
 
 
 def train_neural(config, tokenizer):
+    config.setdefault("patience", DEFAULT_PATIENCE)
+    if not isinstance(config["patience"], int) or config["patience"] < 0:
+        raise ValueError("Patience must be a nonnegative integer; 0 disables early stopping.")
     config.setdefault("weight_decay", DEFAULT_WEIGHT_DECAY)
     config["training_profile"] = training_profile(config["weight_decay"])
     config.setdefault("padding_semantics", MASKED_PADDING)
@@ -253,6 +256,7 @@ def train_neural(config, tokenizer):
     )
     dev_loader = DataLoader(dev_data, batch_size=config["batch_size"], shuffle=False, num_workers=0)
     history, best = [], -math.inf
+    bad_epochs, early_stopped = 0, False
     batch_fields = [
         "epoch",
         "phase",
@@ -366,6 +370,7 @@ def train_neural(config, tokenizer):
                 )
                 if selection > best:
                     best = selection
+                    bad_epochs = 0
                     torch.save(checkpoint, output / "best.pt")
                     write_json(
                         output / "best.json",
@@ -375,6 +380,8 @@ def train_neural(config, tokenizer):
                             selection_value=selection,
                         ),
                     )
+                else:
+                    bad_epochs += 1
                 torch.save(
                     dict(**checkpoint, optimizer_state_dict=optimizer.state_dict()),
                     output / "last.pt",
@@ -398,9 +405,26 @@ def train_neural(config, tokenizer):
                         "Check the optimizer/L2 setting before continuing a long run.",
                         flush=True,
                     )
+                if config["patience"] > 0 and bad_epochs >= config["patience"]:
+                    early_stopped = True
+                    print(
+                        f"Early stopping at epoch {epoch}: Dev {config['selection_metric']} "
+                        f"did not improve for {bad_epochs} consecutive epochs. "
+                        f"Best={best:.3f}%; selected checkpoint: {output / 'best.pt'}.",
+                        flush=True,
+                    )
+                    break
         write_json(
             output / "status.json",
-            dict(status="complete", epochs=len(history), test_evaluated=False),
+            dict(
+                status="complete",
+                epochs=len(history),
+                requested_epochs=config["epochs"],
+                early_stopped=early_stopped,
+                selection_metric=config["selection_metric"],
+                patience=config["patience"],
+                test_evaluated=False,
+            ),
         )
     except Exception as exc:
         write_json(

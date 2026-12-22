@@ -9,6 +9,7 @@ from absa.models.padding import MASKED_PADDING
 from training.config import (
     DEFAULT_BATCH_SIZE,
     DEFAULT_LEARNING_RATE,
+    DEFAULT_PATIENCE,
     DEFAULT_WEIGHT_DECAY,
     training_profile,
 )
@@ -35,6 +36,12 @@ def main():
     parser.add_argument("--threshold", type=float)
     parser.add_argument(
         "--selection-metric", choices=METRICS, default="acd_per_aspect_positive_macro_f1"
+    )
+    parser.add_argument(
+        "--patience",
+        type=int,
+        default=DEFAULT_PATIENCE,
+        help="Stop after N consecutive epochs without a better Dev selection metric; 0 disables",
     )
     parser.add_argument("--device", choices=["auto", "cpu", "mps", "cuda"], default="auto")
     parser.add_argument("--seed", type=int, default=42)
@@ -75,6 +82,8 @@ def main():
         help="Label and bound this run to <=400 Train / 64 Dev reviews and <=3 epochs",
     )
     args = parser.parse_args()
+    if args.patience < 0:
+        parser.error("Patience must be nonnegative; 0 disables early stopping.")
     if min(args.epochs, args.batch_size, args.threads, args.hidden_dim) < 1 or args.save_every < 0:
         parser.error("Epochs, batch size, threads and hidden dimension must be positive.")
     if not all(math.isfinite(v) and v > 0 for v in (args.learning_rate, args.clip_norm)):
