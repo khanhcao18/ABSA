@@ -176,7 +176,32 @@ def build_app():
           <div class="brand-copy"><span class="brand-name">ABSA Studio</span><span class="brand-subtitle">Phân tích cảm xúc tiếng Việt</span></div>
         </div>
         <span class="topbar-note">Hiểu rõ từng khía cạnh</span></header>
-        <section class="hero"><div class="eyebrow">TỪ ĐÁNH GIÁ ĐẾN THẤU HIỂU</div><h1>Lắng nghe điều khách hàng<br><span>thực sự cảm nhận.</span></h1><p>Phân tích cảm xúc trong đánh giá điện thoại tiếng Việt.<br>Nhìn rõ điểm được yêu thích và những điều cần cải thiện.</p><div class="hero-tags"><span>10 khía cạnh sản phẩm</span><span>3 sắc thái cảm xúc</span><span>5 cấu hình mô hình</span></div></section>""")
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">TỪ ĐÁNH GIÁ ĐẾN THẤU HIỂU</div>
+            <h1>Lắng nghe điều khách hàng<br><span>thực sự cảm nhận.</span></h1>
+            <p>Phân tích cảm xúc trong đánh giá điện thoại tiếng Việt.<br>Nhìn rõ điểm được yêu thích và những điều cần cải thiện.</p>
+            <div class="hero-tags"><span>10 khía cạnh sản phẩm</span><span>3 sắc thái cảm xúc</span><span>5 cấu hình mô hình</span></div>
+          </div>
+          <div class="hero-visual" role="img" aria-label="Minh họa phân tích một đánh giá thành các khía cạnh: Camera tích cực, Pin tiêu cực, Hiệu năng trung tính.">
+            <div class="hero-scene" aria-hidden="true">
+              <svg class="hero-connections" viewBox="0 0 340 300" fill="none">
+                <path d="M160 82v16H55v66M82 192h22v-62h28M82 192h50M104 192v64h28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="104" cy="192" r="3" fill="currentColor"/>
+              </svg>
+              <div class="hero-review"><span class="hero-review-label">MỘT ĐÁNH GIÁ</span><span>“Camera đẹp, pin hơi yếu,<br>hiệu năng bình thường.”</span></div>
+              <div class="hero-hub">
+                <svg width="27" height="27" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-8l-5.5 3v-3H5A1.5 1.5 0 0 1 3.5 16V6A1.5 1.5 0 0 1 5 4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M8 13v-3m4 3V8m4 5V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="hero-aspect hero-aspect-camera"><span>Camera</span><span class="hero-polarity hero-polarity-positive">Tích cực</span></div>
+              <div class="hero-aspect hero-aspect-battery"><span>Pin</span><span class="hero-polarity hero-polarity-negative">Tiêu cực</span></div>
+              <div class="hero-aspect hero-aspect-performance"><span>Hiệu năng</span><span class="hero-polarity hero-polarity-neutral">Trung tính</span></div>
+            </div>
+          </div>
+        </section>""")
         with gr.Row(equal_height=False, elem_id="workspace"):
             with gr.Column(scale=5, min_width=300, elem_classes="input-panel"):
                 gr.Markdown(
