@@ -150,13 +150,13 @@ def test_svm_hash_rejected_before_unpickling(tmp_path):
             load_svm(str(tmp_path))
 
 
-def test_single_ui_handles_real_svm_probabilities_and_exports():
+def test_single_ui_uses_evaluated_svm_margins_and_exports():
     _, status, rows, details, original = infer_single_comment(REVIEWS[0], "SVM")
-    assert "xác suất ước lượng SVM" in status
+    assert "biên phân lớp" in status
     assert details["model"] == "SVM"
-    assert rows and all(0 <= row[2] <= 100 for row in rows)
-    assert all(row[3] is None or 0 <= row[3] <= 100 for row in rows)
-    assert details["score_method"] == "libsvm_platt_cv5"
+    assert rows and all(row[2] is None and row[3] is None for row in rows)
+    assert details["score_method"] == "signed_svc_decision_margin"
+    assert details["threshold"] == 0.12479898396631281
     path = export_single(details, original, "json")
     saved = json.loads(Path(path).read_text())
     assert len(saved) == 10 and saved[0]["review"] == REVIEWS[0]
@@ -178,7 +178,9 @@ def test_real_batch_preserves_blank_errors_all_models_and_distribution(tmp_path)
     exported = pd.read_csv(export_records(records), keep_default_na=False)
     assert len(exported) == len(records)
     svm_scores = exported.loc[(exported.model == "SVM") & (exported.error == ""), "aspect_score"]
-    assert pd.to_numeric(svm_scores).between(0, 1).all()
+    assert (svm_scores == "").all()
+    svm_margins = exported.loc[(exported.model == "SVM") & (exported.error == ""), "aspect_margin"]
+    assert pd.to_numeric(svm_margins).notna().all()
     decoded = json.loads(Path(export_records(records, "json")).read_text())
     assert len(decoded) == len(records)
     rows = comparison_rows(records)
@@ -232,10 +234,11 @@ def test_neutral_is_distinct_from_absent_and_conflicting_gold_labels_fail():
         parse_label("{CAMERA#Positive};{CAMERA#Negative};")
 
 
-def test_reported_scores_and_availability_are_not_claimed_as_checkpoint_accuracy():
-    assert REPORTED_RESULTS[-1] == ["Joint Model w/o Share", 93.4, 71.6]
-    assert len(performance_plot().data) == 2
-    dropdown, group, table, _, _ = refresh_availability("Joint Model Share")
+def test_served_run_scores_and_verified_availability():
+    assert REPORTED_RESULTS[-1] == ["Joint Model w/o Share", 87.9, 78.56, 76.96]
+    assert len(performance_plot().data) == 3
+    dropdown, group, table, _, slider, custom = refresh_availability("Joint Model Share")
+    assert not slider.interactive and custom.value is False
     assert dropdown.interactive and len(group.value) == 5
     assert len(table) == 5 and all(row[1] == "Khả dụng" for row in table)
 
@@ -266,4 +269,4 @@ def test_application_config_keeps_old_design_and_exposes_new_workflows():
     app = build_app()
     names = {d["api_name"] for d in app.config["dependencies"]}
     assert {"analyze", "compare", "batch", "export_batch", "export_single", "model_status"} <= names
-    assert app.config["title"] == "Lăng kính · Phân tích đánh giá"
+    assert app.config["title"] == "ABSA Studio · Phân tích đánh giá"

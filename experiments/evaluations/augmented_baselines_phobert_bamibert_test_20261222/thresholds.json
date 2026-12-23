@@ -1,0 +1,40 @@
+{
+  "split": "dev",
+  "selections": {
+    "SVM": {
+      "threshold": 0.12479898396631281,
+      "pair_micro_f1": 0.6811037373384562,
+      "acd_micro_f1": 0.8543485853999302
+    },
+    "LSTM Raw": {
+      "threshold": 0.4705685961246491,
+      "pair_micro_f1": 0.7282699019444906,
+      "acd_micro_f1": 0.8632208741897955
+    },
+    "LSTM + Attention": {
+      "threshold": 0.5035674035549165,
+      "pair_micro_f1": 0.7513513513513513,
+      "acd_micro_f1": 0.8753378378378378
+    },
+    "Joint Share": {
+      "threshold": 0.4839707550406458,
+      "pair_micro_f1": 0.7894299484793086,
+      "acd_micro_f1": 0.8977895961442579
+    },
+    "Joint w/o Share": {
+      "threshold": 0.5630205959081651,
+      "pair_micro_f1": 0.7881003822502909,
+      "acd_micro_f1": 0.8954628552434768
+    },
+    "PhoBERT": {
+      "threshold": 0.652882143855095,
+      "pair_micro_f1": 0.8522519528003989,
+      "acd_micro_f1": 0.9233837460528502
+    },
+    "BamiBERT": {
+      "threshold": 0.670827913880349,
+      "pair_micro_f1": 0.8598969586172511,
+      "acd_micro_f1": 0.9267076616253948
+    }
+  }
+}

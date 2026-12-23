@@ -1,0 +1,82 @@
+{
+  "dataset_id": "augmented-v1",
+  "rows": {
+    "old_train": 6813,
+    "synthetic": 10000,
+    "train": 16813,
+    "dev": 973
+  },
+  "inputs": {
+    "old_train": {
+      "path": "experiments/splits/derived_seed42/train.csv",
+      "sha256": "aa08a56b8b721d01f216902d97d8208a4a4970bc25fc4f2150b585721ce3671c"
+    },
+    "synthetic": {
+      "path": "data/datasets/supplemental/Synthetic_10k.csv",
+      "sha256": "f50a0f98f7511243ceda44ad7466a0c1a88a9c1f5ff435352b9876214b891779"
+    },
+    "dev": {
+      "path": "experiments/splits/derived_seed42/dev.csv",
+      "sha256": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d"
+    }
+  },
+  "files": {
+    "train.csv": "32a2d725a4f89f5acf41a9ee0c31bc1ed75c86fd9cd4b42e8c7fad37ef2f81dd",
+    "dev.csv": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d"
+  },
+  "annotation_policy": "Labels/comments preserved as supplied; no automatic semantic relabeling or row deletion.",
+  "provenance": "Merged index is unique and sequential; source/source_index identify the input review.",
+  "label_counts": {
+    "BATTERY#Negative": 2076,
+    "BATTERY#Neutral": 1297,
+    "BATTERY#Positive": 2771,
+    "CAMERA#Negative": 1558,
+    "CAMERA#Neutral": 1244,
+    "CAMERA#Positive": 2068,
+    "DESIGN#Negative": 1274,
+    "DESIGN#Neutral": 1069,
+    "DESIGN#Positive": 1893,
+    "FEATURES#Negative": 2449,
+    "FEATURES#Neutral": 1177,
+    "FEATURES#Positive": 1684,
+    "GENERAL#Negative": 1838,
+    "GENERAL#Neutral": 1261,
+    "GENERAL#Positive": 4159,
+    "PERFORMANCE#Negative": 2313,
+    "PERFORMANCE#Neutral": 1334,
+    "PERFORMANCE#Positive": 2962,
+    "PRICE#Negative": 1266,
+    "PRICE#Neutral": 2000,
+    "PRICE#Positive": 1528,
+    "SCREEN#Negative": 1326,
+    "SCREEN#Neutral": 1044,
+    "SCREEN#Positive": 1458,
+    "SER&ACC#Negative": 1436,
+    "SER&ACC#Neutral": 1094,
+    "SER&ACC#Positive": 2212,
+    "STORAGE#Negative": 1020,
+    "STORAGE#Neutral": 1010,
+    "STORAGE#Positive": 1050
+  },
+  "overlap_checks": {
+    "dev": {
+      "normalized": "disjoint",
+      "neural": "disjoint",
+      "attention": "disjoint",
+      "svm": "disjoint"
+    },
+    "clean_test_reference": {
+      "normalized": "disjoint",
+      "neural": "disjoint",
+      "attention": "disjoint",
+      "svm": "disjoint"
+    }
+  },
+  "semantic_review": "Synthetic annotation questions remain documented in experiments/data_audits/synthetic_10k/manual_flags.csv; inclusion does not assert human-verified labels.",
+  "dev_policy": "Byte-identical copy of the existing Dev holdout; no source Test or Dev rows are merged into Train.",
+  "test_reference": {
+    "path": "experiments/exp01_main/clean_test.csv",
+    "sha256": "df3b95628404ebdbb620cc99eeaaed2aaf242f23a1b37f23575c7ee781c3dc1f",
+    "rows": 2217
+  }
+}

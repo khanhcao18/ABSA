@@ -10,7 +10,7 @@ from uuid import uuid4
 import pandas as pd
 import plotly.graph_objects as go
 
-from absa.core.inference import (
+from absa.core.serving import (
     ASPECT_LABELS,
     MODELS,
     Prediction,
@@ -33,6 +33,7 @@ COLUMNS = [
     "sentiment",
     "sentiment_label",
     "aspect_score",
+    "aspect_margin",
     "sentiment_score",
     "elapsed_seconds",
     "threshold",
@@ -68,6 +69,7 @@ def prediction_records(result: Prediction, review, review_id=1):
             sentiment=row["sentiment"],
             sentiment_label=row["sentiment_label"],
             aspect_score=row["aspect_score"],
+            aspect_margin=row.get("aspect_margin"),
             sentiment_score=row["sentiment_score"],
             elapsed_seconds=round(result.elapsed, 6),
             threshold=result.threshold,
@@ -99,7 +101,7 @@ def compare_records(review, models=None, review_id=1):
         except Exception as exc:
             # Retain successful models and expose one clear error per failed model.
             LOGGER.info("Model unavailable during comparison: %s (%s)", key, type(exc).__name__)
-            from absa.core.inference import InferenceError
+            from absa.core.serving import InferenceError
 
             message = (
                 str(exc)
@@ -146,7 +148,9 @@ def comparison_status(records):
         row.get("score_method") for row in records if row["model"] == "SVM" and not row.get("error")
     }
     svm_note = (
-        "SVM: xác suất ước lượng Platt scaling, nhãn theo SVC.predict. "
+        "SVM: ngưỡng Dev trên biên phân lớp; không cung cấp xác suất. "
+        if "signed_svc_decision_margin" in svm_methods
+        else "SVM: xác suất ước lượng Platt scaling, nhãn theo SVC.predict. "
         if "libsvm_platt_cv5" in svm_methods
         else "SVM gốc không cung cấp xác suất. "
         if None in svm_methods
@@ -219,23 +223,30 @@ def distribution_plot(records):
     frame = distribution_frame(records)
     figure = go.Figure()
     colors = {
-        "Positive": "#059669",
-        "Negative": "#e11d48",
         "Neutral": "#64748b",
+        "Negative": "#e11d48",
+        "Positive": "#059669",
         "Unassigned": "#d97706",
     }
-    # A separate trace per model/polarity keeps model identities visible in the legend.
+    shown_sentiments = set()
     for model in frame["model"].unique():
-        for sentiment, color in colors.items():
+        for rank, (sentiment, color) in enumerate(colors.items()):
             subset = frame[(frame.model == model) & (frame.sentiment == sentiment)]
+            if subset.empty:
+                continue
             figure.add_bar(
-                name=f"{model} / {sentiment}",
+                name=sentiment,
                 x=subset.aspect.tolist(),
                 y=subset["count"].tolist(),
                 marker_color=color,
-                legendgroup=model,
+                legendgroup=sentiment,
+                legendrank=rank,
+                showlegend=sentiment not in shown_sentiments,
                 offsetgroup=model,
+                meta=model,
+                hovertemplate="%{meta}<br>%{x}<br>%{fullData.name}: %{y}<extra></extra>",
             )
+            shown_sentiments.add(sentiment)
     figure.update_layout(
         barmode="stack",
         title="Phân bố cảm xúc theo khía cạnh và mô hình",

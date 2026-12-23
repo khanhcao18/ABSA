@@ -1,0 +1,12 @@
+{
+  "method": "Independent CSV + regular-expression parser; distinct target aspects and gold sentiment strings",
+  "counts": {
+    "B": 907,
+    "C": 983,
+    "ZERO_ASPECT": 37,
+    "A": 290
+  },
+  "zero_aspect_label_counts": {
+    "{OTHERS};": 37
+  }
+}

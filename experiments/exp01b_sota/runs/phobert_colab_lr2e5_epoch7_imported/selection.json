@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "8ca4dba8470c896ca3ba5afbe776b33e4707fe3c0c4e73a6160c1adfd8a7b7e8",
+  "checkpoint_epoch": 7,
+  "threshold": 0.652882143855095,
+  "selection_confirmed_by_user": true,
+  "selection_basis": "Available checkpoint accepted using recorded Dev metrics",
+  "dev_metrics": {
+    "acd_micro_precision": 0.9210875331564987,
+    "acd_micro_recall": 0.9256914361879374,
+    "acd_micro_f1": 0.9233837460528502,
+    "acd_macro_f1": 0.8906532559508923,
+    "sc_gold_macro_f1": 0.8663064262609669,
+    "pair_micro_precision": 0.850132625994695,
+    "pair_micro_recall": 0.8543818727090969,
+    "pair_micro_f1": 0.8522519528003989,
+    "review_exact_match_accuracy": 0.5323741007194245,
+    "gold_pairs": 3001,
+    "predicted_pairs": 3016,
+    "true_positive_pairs": 2564,
+    "unresolved_predicted_pairs": 0,
+    "sc_gold_accuracy": 0.9156947684105298
+  },
+  "test_used_for_selection": false,
+  "test_evaluated": false,
+  "source_training_status_missing": true,
+  "recorded_at": "2026-12-22T15:18:27.678082+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "tool": "VnCoreNLP 1.2; wseg only",
+  "source": "https://github.com/vncorenlp/VnCoreNLP",
+  "assets": {
+    "VnCoreNLP-1.2.jar": {
+      "url": "https://raw.githubusercontent.com/vncorenlp/VnCoreNLP/master/VnCoreNLP-1.2.jar",
+      "sha256": "9e2811cdbc2ddfc71d04be5dc36e185c88dcd1ad4d5d69e4ff2e1369dccf7793",
+      "bytes": 27412703
+    },
+    "models/wordsegmenter/vi-vocab": {
+      "url": "https://raw.githubusercontent.com/vncorenlp/VnCoreNLP/master/models/wordsegmenter/vi-vocab",
+      "sha256": "0a47c5b55bbce163029d37730a67b9479740388695c29c106c112b815613eaa5",
+      "bytes": 526544
+    },
+    "models/wordsegmenter/wordsegmenter.rdr": {
+      "url": "https://raw.githubusercontent.com/vncorenlp/VnCoreNLP/master/models/wordsegmenter/wordsegmenter.rdr",
+      "sha256": "9e62f96bd93e37a24f364238e8d8ae986fa5dad6dbc9f4eae622ab3651b7fa06",
+      "bytes": 128508
+    }
+  }
+}

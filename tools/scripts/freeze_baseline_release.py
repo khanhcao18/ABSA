@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import json
 import sys
 import zipfile
@@ -28,6 +29,7 @@ def freeze(output, make_zip=True):
     for pattern in [
         "absa/**/*.py",
         "absa/**/*.css",
+        "absa/app/*.json",
         "absa/app/examples/*.csv",
         "tools/requirements/*.txt",
         "data/tokenizers/bkai-vietnamese-bi-encoder/*",
@@ -43,6 +45,9 @@ def freeze(output, make_zip=True):
         "tools/scripts/verify_baseline_code.py",
         "tools/scripts/train_baseline_group.py",
         "tools/scripts/train_bert.py",
+        "tools/scripts/build_phobert_colab.py",
+        "tools/notebooks/PhoBERT_Colab.ipynb",
+        "tools/notebooks/phobert_colab_runtime.py",
         "tools/scripts/prepare_baseline_data.py",
         "tools/scripts/freeze_baseline_release.py",
         "tools/tests/test_neural_padding.py",
@@ -51,11 +56,16 @@ def freeze(output, make_zip=True):
         "tools/tests/test_training.py",
         "tools/tests/test_transformer_absa.py",
         "tools/tests/test_shared_bert_training.py",
+        "tools/tests/test_phobert_colab.py",
         "tools/tests/test_inference.py",
+        "tools/tests/test_serving_baselines.py",
+        "tools/tests/test_app.py",
+        "tools/tests/test_workflows.py",
         "tools/archive/optional_tools.zip",
         "tools/archive/source_snapshots.zip",
         "docs/TRAINING.md",
         "docs/BERT_SHARED_TRAINING.md",
+        "docs/WEB_BASELINES.md",
         "docs/BASELINE_PADDING_V2.md",
         "docs/BASELINE_ARCHITECTURE_REVIEW.md",
         "experiments/splits/derived_seed42/train.csv",
@@ -125,13 +135,20 @@ def freeze(output, make_zip=True):
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     if make_zip:
         archive = output / "baseline-padding-v2-ready.zip"
-        with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as z:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as z:
             for path in sorted(files):
                 z.write(path, "ABSA/" + path.relative_to(ROOT).as_posix())
             z.write(manifest_path, "ABSA/experiments/baseline_padding_v2/code_manifest.json")
-        with zipfile.ZipFile(archive) as z:
+        payload = buffer.getvalue()
+        with zipfile.ZipFile(io.BytesIO(payload)) as z:
             if z.testzip() is not None:
                 raise ValueError("Generated training snapshot ZIP failed its integrity check.")
+        temporary = archive.with_suffix(".zip.tmp")
+        temporary.write_bytes(payload)
+        if temporary.read_bytes() != payload:
+            raise OSError("Written training snapshot differs from the verified ZIP payload.")
+        temporary.replace(archive)
     return manifest
 
 

@@ -1,0 +1,7 @@
+{
+  "status": "interrupted",
+  "error": "KeyboardInterrupt: ",
+  "completed_epochs": 5,
+  "test_evaluated": false,
+  "recovery": "Resume last.pt into a NEW output directory with the same schedule."
+}

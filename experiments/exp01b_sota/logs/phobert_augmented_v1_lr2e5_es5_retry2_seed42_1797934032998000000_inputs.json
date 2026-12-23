@@ -1,0 +1,26 @@
+{
+  "dataset_id": "augmented-v1",
+  "data_manifest_sha256": "7c2a257a574987f5696104fdf1bb3ccb17cf85acbfe3652ddb96c826a13fd809",
+  "split_hashes": {
+    "train": {
+      "sha256": "32a2d725a4f89f5acf41a9ee0c31bc1ed75c86fd9cd4b42e8c7fad37ef2f81dd",
+      "rows": 16813
+    },
+    "dev": {
+      "sha256": "416411bafef6bd9506d2c92615a9677b255d8e87c92746147130dcf82c4bae8d",
+      "rows": 973
+    }
+  },
+  "models": {
+    "phobert": {
+      "identifier": "vinai/phobert-base-v2",
+      "revision": "86cd7fd4c148980922ac11a2cf5e257f2ba639e1",
+      "max_length": 128,
+      "preprocessing_signature": "6392ab2ad0201d831c67e36a223e600d83187c8e85777d63fe8bc2818303ed7a",
+      "train_dev_overlap_positions": []
+    }
+  },
+  "test_loaded": false,
+  "encoder_weights_loaded": false,
+  "status": "verified_training_inputs"
+}

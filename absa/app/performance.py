@@ -1,28 +1,34 @@
-"""Published project results, kept separate from measured checkpoint diagnostics."""
+"""Verified metrics for the served runs, separate from legacy diagnostics."""
 
 import json
 
 import plotly.graph_objects as go
 
+from absa.core.serving import MANIFEST
 from absa.paths import ROOT
 
 REPORTED_RESULTS = [
-    ["SVM", 75.20, 55.20],
-    ["LSTM Raw", 78.15, 60.22],
-    ["LSTM + Attention", 87.79, 70.58],
-    ["Joint Model Share", 91.10, 69.35],
-    ["Joint Model w/o Share", 93.40, 71.60],
+    [key]
+    + [
+        round(record["metrics"][metric] * 100, 2)
+        for metric in ("acd_micro_f1", "sc_gold_macro_f1", "pair_micro_f1")
+    ]
+    for key, record in MANIFEST["models"].items()
 ]
 SOURCE_NOTE = (
-    "**Kết quả thực nghiệm được báo cáo** — Group26_Report (1).pdf, mục 4.4, "
-    "bảng 3, trang 13; AIIII.pptx, slide 39. Đây không phải điểm vừa đo bởi app. "
-    "Chưa xác minh các checkpoint hiện tại tái lập được những điểm này."
+    "**Kết quả Test của 5 baseline đang phục vụ:** cùng 2.217 review UIT-ViSFD. "
+    "Checkpoint, tokenizer, tiền xử lý và ngưỡng Dev khớp bản đánh giá đã lưu. "
+    "SC Gold Macro F1 tính cảm xúc trên các khía cạnh thật; Pair Micro F1 yêu cầu đúng cả khía cạnh và cảm xúc."
 )
 
 
 def performance_plot():
     figure = go.Figure()
-    for index, name, color in [(1, "ACD F1 (%)", "#0d9488"), (2, "SC F1 (%)", "#475569")]:
+    for index, name, color in [
+        (1, "ACD Micro F1 (%)", "#0d9488"),
+        (2, "SC Gold Macro F1 (%)", "#475569"),
+        (3, "Pair Micro F1 (%)", "#b48445"),
+    ]:
         values = [row[index] for row in REPORTED_RESULTS]
         figure.add_bar(
             name=name,
@@ -36,8 +42,8 @@ def performance_plot():
         barmode="group",
         template="plotly_white",
         height=430,
-        title="Kết quả được báo cáo: ACD và SC",
-        yaxis=dict(title="Macro F1 (%)", range=[0, 105]),
+        title="5 baseline mới trên cùng tập Test",
+        yaxis=dict(title="F1 (%)", range=[0, 105]),
         margin=dict(l=45, r=15, t=55, b=95),
         legend=dict(orientation="h"),
     )

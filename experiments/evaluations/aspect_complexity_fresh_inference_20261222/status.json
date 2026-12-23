@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "models": 7,
+  "samples": 2217,
+  "fresh_inference": true,
+  "group_counts": {
+    "A": 290,
+    "B": 907,
+    "C": 983
+  },
+  "zero_aspect_reviews": 37
+}

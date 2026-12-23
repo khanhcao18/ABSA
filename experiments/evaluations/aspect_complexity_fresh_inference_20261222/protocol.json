@@ -1,0 +1,16 @@
+{
+  "source_evaluation": "/Users/khanhcao/github/ABSA/experiments/evaluations/augmented_baselines_phobert_bamibert_test_20261222",
+  "source_benchmark_sha256": "ceff127d3d0c7e11b216e9d5d20d031c2c996985d79f61e05ff406c23f4a19a6",
+  "thresholds_sha256": "d264912108d029c15bb7a5151661f4bf91890c304b4d9fba8f8c2e88387497e3",
+  "test_protocol_sha256": "6b2d3afb1d5d0b734463a4d2b2a1b846d68b33d1e77d78e742a6cf64ba4132a2",
+  "source_test_sha256": "df3b95628404ebdbb620cc99eeaaed2aaf242f23a1b37f23575c7ee781c3dc1f",
+  "script_sha256": "4b4f460e338d5c5d22abff8c289253b76f2b01750be6d602d31aa8185b95fc55",
+  "started_utc": "2026-12-22T16:31:43.613573+00:00",
+  "completed_utc": "2026-12-22T16:34:35.433742+00:00",
+  "device": "cpu",
+  "threads": 1,
+  "batch_size": 8,
+  "inference": "Every saved model runs fresh on the full frozen Test, then predictions are scored by gold group",
+  "groups_counted_from": "Frozen Test CSV gold labels",
+  "subgroup_threshold_retuning": false
+}

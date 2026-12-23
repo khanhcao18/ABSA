@@ -27,6 +27,14 @@ python3.11 -m venv .venv
 
 Nếu đã có `.venv`, chỉ cần chạy lệnh cuối. `python main.py` vẫn hoạt động.
 
+Web dùng **5 baseline với trọng số mới đã đánh giá**: SVM, hai LSTM và hai Joint.
+Các run, tokenizer, tiền xử lý, padding `masked-v2` và ngưỡng Dev được cố định trong
+`absa/app/baselines.json`. Mặc định phân tích đơn, so sánh và CSV dùng cùng ngưỡng
+Dev; chỉ đổi ngưỡng neural khi bật **Dùng ngưỡng tùy chỉnh**. SVM dùng biên phân lớp,
+không hiển thị xác suất. Xem [cấu hình web và kiểm tra đối chiếu](docs/WEB_BASELINES.md).
+
+Sau khi cập nhật code, khởi động lại app để nạp bộ trọng số và cấu hình mới.
+
 ## Đọc code
 
 | Thư mục | Nội dung |

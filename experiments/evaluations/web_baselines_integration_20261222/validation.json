@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:7860",
+  "release_id": "augmented-v1-evaluated-baselines-20261222",
+  "registry_sha256": "20a8ae8522f5998141f89587def26e329dafa1607b5f44bb53475767f28f0fc8",
+  "live_http_analyze": [
+    {
+      "model": "SVM",
+      "threshold": 0.12479898396631281,
+      "detected": 3,
+      "error": false
+    },
+    {
+      "model": "LSTM Raw",
+      "threshold": 0.4705685961246491,
+      "detected": 3,
+      "error": false
+    },
+    {
+      "model": "LSTM + Attention",
+      "threshold": 0.5035674035549165,
+      "detected": 3,
+      "error": false
+    },
+    {
+      "model": "Joint Model Share",
+      "threshold": 0.4839707550406458,
+      "detected": 3,
+      "error": false
+    },
+    {
+      "model": "Joint Model w/o Share",
+      "threshold": 0.5630205959081651,
+      "detected": 3,
+      "error": false
+    }
+  ],
+  "default_thresholds_not_rounded_by_slider": true,
+  "explicit_neural_custom_threshold_verified": true,
+  "all_five_available": true,
+  "compare_verified": true,
+  "csv_batch_verified": true,
+  "svm_margin_not_probability": true,
+  "source_evaluation": "experiments/evaluations/augmented_baselines_phobert_bamibert_test_20261222"
+}

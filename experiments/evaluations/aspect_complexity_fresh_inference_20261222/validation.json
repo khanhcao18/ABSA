@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "fresh_inference_all_models": true,
+  "previous_predictions_used_for_figure": false,
+  "same_test_ids": true,
+  "counts_from_csv": true,
+  "independent_metric_recomputation": true,
+  "thresholds_frozen": true,
+  "model_comparisons": [
+    {
+      "model": "SVM",
+      "fresh_inference": true,
+      "aspect_score_max_absolute_difference": 0.0,
+      "aspect_decisions_identical": true,
+      "sentiment_decisions_identical": true,
+      "checkpoint_sha256": null,
+      "prediction_file_sha256": "22cb6f53fadc9fe6dfb27d6c80abe8cae746e5a3b7ee787ae63fd2cf1336b105"
+    },
+    {
+      "model": "LSTM Raw",
+      "fresh_inference": true,
+      "aspect_score_max_absolute_difference": 2.980232238769531e-07,
+      "aspect_decisions_identical": true,
+      "sentiment_decisions_identical": true,
+      "checkpoint_sha256": "598e74d70f621d44847ff1ca2a6b5a426161504e57d581f7e000b8bc3bbcba62",
+      "prediction_file_sha256": "63cfd526ce0589dce65fa9a5d8970dae168f144226a2b473a642cc0af2b4bba6"
+    },
+    {
+      "model": "LSTM + Attention",
+      "fresh_inference": true,
+      "aspect_score_max_absolute_difference": 2.980232238769531e-07,
+      "aspect_decisions_identical": true,
+      "sentiment_decisions_identical": true,
+      "checkpoint_sha256": "c9b42d5726d46af8368a8d7af8370c497b9d8563edbad7f7d79557ebcb726170",
+      "prediction_file_sha256": "7c0d7ba469e48a59e80750faa52a498c0a5b4f9a60d05fff6c405e998e9b6e5b"
+    },
+    {
+      "model": "Joint Share",
+      "fresh_inference": true,
+      "aspect_score_max_absolute_difference": 1.7881393432617188e-07,
+      "aspect_decisions_identical": true,
+      "sentiment_decisions_identical": true,
+      "checkpoint_sha256": "242631af3a76ec331d1b7290cad92456efb7e66bd6fa3f4eb5e0e942ee4e3a35",
+      "prediction_file_sha256": "daf867af4bb512ac7522671bc4e918d289c751e284749041aa224598524cdfbe"
+    },
+    {
+      "model": "Joint w/o Share",
+      "fresh_inference": true,
+      "aspect_score_max_absolute_difference": 1.7881393432617188e-07,
+      "aspect_decisions_identical": true,
+      "sentiment_decisions_identical": true,
+      "checkpoint_sha256": "236ed6cafdbb03ddc5aa8c6718d36c4349e47815ede12c87b284306bfe9c8b86",
+      "prediction_file_sha256": "ada2bf05f074d2f84dfe5a027aa8c58d6e313125ab3268c437a1a7914b079471"
+    },
+    {
+      "model": "PhoBERT",
+      "fresh_inference": true,
+      "aspect_score_max_absolute_difference": 1.1920928955078125e-07,
+      "aspect_decisions_identical": true,
+      "sentiment_decisions_identical": true,
+      "checkpoint_sha256": "8ca4dba8470c896ca3ba5afbe776b33e4707fe3c0c4e73a6160c1adfd8a7b7e8",
+      "prediction_file_sha256": "9b5a622f0ac015afdf3b987af0a516e5500d64676e598fb491cf518d3d291ca3"
+    },
+    {
+      "model": "BamiBERT",
+      "fresh_inference": true,
+      "aspect_score_max_absolute_difference": 0.0,
+      "aspect_decisions_identical": true,
+      "sentiment_decisions_identical": true,
+      "checkpoint_sha256": "c0b7428e52f42c47c1041f223ec977074d1b1f7c9f923e68e3c4259611b7921d",
+      "prediction_file_sha256": "54a685259e4ba7deb92dfac16e2236d14a035e5a620e9f4470f987b06e89b8af"
+    }
+  ],
+  "independent_raw_csv_recount_verified": true,
+  "independent_group_recount_sha256": "91d5b1a45aa28353b89a587d964ad6416aa297e7f2d805248abda8b6a63aa687"
+}

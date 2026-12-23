@@ -1,0 +1,26 @@
+{
+  "SVM": {
+    "text_overlap_positions": [],
+    "token_overlap_positions": []
+  },
+  "LSTM Raw": {
+    "text_overlap_positions": [],
+    "token_overlap_positions": []
+  },
+  "LSTM + Attention": {
+    "text_overlap_positions": [],
+    "token_overlap_positions": []
+  },
+  "Joint Share": {
+    "text_overlap_positions": [],
+    "token_overlap_positions": []
+  },
+  "Joint w/o Share": {
+    "text_overlap_positions": [],
+    "token_overlap_positions": []
+  },
+  "PhoBERT": {
+    "text_overlap_positions": [],
+    "token_overlap_positions": []
+  }
+}

@@ -3,6 +3,23 @@
 Bạn train **PhoBERT**, bạn của bạn train **BamiBERT**. Mỗi model dùng toàn bộ
 Train chung 16.813 dòng và Dev 973 dòng; hai máy không chia đôi dữ liệu.
 
+## PhoBERT trên Colab GPU khi Mac train lâu/nóng
+
+Dùng [PhoBERT_Colab.ipynb](../tools/notebooks/PhoBERT_Colab.ipynb): upload một file
+này vào Google Colab, chọn GPU runtime và chạy các ô từ trên xuống. Notebook nhúng
+mã nguồn cùng Train/Dev, không cần clone repo hay upload thêm CSV. Cấu hình Colab
+là **LR 2e-5, tối đa 20 epoch, patience 5**; khác LR mặc định 3e-4 của launcher local.
+
+Notebook kiểm tra GPU, chuẩn bị Java/VnCoreNLP, yêu cầu token Hugging Face được ẩn,
+chạy smoke 32 Train / 8 Dev rồi train đầy đủ. Checkpoint và log nằm trong
+`MyDrive/ABSA_PhoBERT/`. Khi phiên ngắt, chạy lại cùng notebook và RUN_NAME để
+resume từ epoch đã lưu; không đổi precision/batch/recipe khi resume. Chỉ có code
+và Train/Dev trong bundle, không có trọng số pretrained hoặc review/nhãn Test.
+
+Tạo lại notebook sau khi sửa mã nguồn hoặc dữ liệu bằng
+`.venv/bin/python tools/scripts/build_phobert_colab.py`. Notebook được phân phối
+với output trống; việc chạy GPU thật được thực hiện trong tài khoản Colab của bạn.
+
 ## Cài đặt sau khi pull
 
 Chạy từ thư mục gốc `ABSA`. Dùng Python 3.11, có thể dùng lại `.venv` hiện tại.

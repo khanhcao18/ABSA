@@ -10,7 +10,7 @@ from absa.app.analysis_tools import (
     process_batch,
 )
 from absa.app.performance import REPORTED_RESULTS, SOURCE_NOTE, measured_results, performance_plot
-from absa.core.inference import MODELS, model_status
+from absa.core.serving import MODELS, model_status
 
 
 def batch_callback(filepath, text_column, models):
@@ -37,9 +37,10 @@ def refresh_availability(current):
         table,
         spec.description if spec else "Không có mô hình khả dụng; xem tình trạng bên dưới.",
         gr.Slider(
-            value=spec.threshold if spec and spec.threshold else 0.4,
-            interactive=bool(spec and spec.threshold is not None),
+            value=spec.threshold if spec else 0.4,
+            interactive=False,
         ),
+        gr.Checkbox(value=False, interactive=bool(spec and key != "SVM")),
     )
 
 
@@ -91,25 +92,28 @@ def add_sections():
             with gr.Tab("Model Performance"):
                 gr.Markdown("### Hiệu năng mô hình\n" + SOURCE_NOTE)
                 gr.Dataframe(
-                    headers=["Model", "ACD F1 (%)", "SC F1 (%)"],
+                    headers=[
+                        "Model",
+                        "ACD Micro F1 (%)",
+                        "SC Gold Macro F1 (%)",
+                        "Pair Micro F1 (%)",
+                    ],
                     value=REPORTED_RESULTS,
                     interactive=False,
-                    datatype=["str", "number", "number"],
+                    datatype=["str", "number", "number", "number"],
                 )
-                gr.Plot(value=performance_plot(), label="So sánh kết quả báo cáo")
+                gr.Plot(value=performance_plot(), label="Kết quả Test của trọng số đang sử dụng")
                 gr.Markdown(
-                    "**Theo báo cáo, Joint Model w/o Share đứng đầu cả hai chỉ số:** "
-                    "ACD F1 **93,40%**, SC F1 **71,60%**.\n\n"
+                    "**Joint Model Share có điểm cao nhất trong 5 baseline mới:** "
+                    "ACD Micro F1 **88,46%**, SC Gold Macro F1 **78,98%**, Pair Micro F1 **77,65%**.\n\n"
                     "**Share:** một mạng phân loại cảm xúc nhận biểu diễn riêng của từng khía cạnh, "
                     "dùng chung tham số giữa các khía cạnh. **w/o Share:** mỗi khía cạnh có mạng "
-                    "phân loại cảm xúc riêng. Hai bản còn khác dropout trong code; bảng điểm chưa "
+                    "phân loại cảm xúc riêng. Bảng điểm chưa "
                     "chứng minh riêng việc bỏ chia sẻ là nguyên nhân cải thiện."
                 )
                 for spec in MODELS.values():
                     gr.Markdown(f"**{spec.label}:** {spec.description}")
-                with gr.Accordion(
-                    "Kết quả đo checkpoint hiện có & giới hạn phương pháp", open=False
-                ):
+                with gr.Accordion("Kết quả chẩn đoán checkpoint cũ", open=False):
                     measured, note = measured_results()
                     gr.Markdown(note)
                     gr.Dataframe(
@@ -125,7 +129,7 @@ def add_sections():
                         interactive=False,
                     )
                     gr.Markdown(
-                        "**Những điểm chưa thể xác minh:** thiếu Dev.csv gốc và hồ sơ huấn luyện "
+                        "**Chỉ áp dụng cho checkpoint cũ, không dùng cho dự đoán hiện tại:** thiếu Dev.csv gốc và hồ sơ huấn luyện "
                         "đầy đủ; LSTM gốc thiếu Conv1D và pooling kép trong sơ đồ slide 24; "
                         "Attention trong code dùng query chung thay vì aspect embedding "
                         "trong phần lý thuyết ATAE. Chi tiết, checksum và pipeline nằm trong docs/MODEL_AUDIT.md."

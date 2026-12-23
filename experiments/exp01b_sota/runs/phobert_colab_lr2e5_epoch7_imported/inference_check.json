@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "checkpoint_epoch": 7,
+  "device": "cpu",
+  "samples": 3,
+  "preprocessing_signature": "6392ab2ad0201d831c67e36a223e600d83187c8e85777d63fe8bc2818303ed7a",
+  "elapsed_seconds": 0.47084550000727177,
+  "checks": [
+    "strict_model_reload",
+    "tokenizer_hashes",
+    "vncorenlp_signature",
+    "finite_predictions",
+    "output_shapes"
+  ],
+  "records": [
+    {
+      "text": "Camera chụp đẹp nhưng pin nhanh hết.",
+      "predictions": [
+        {
+          "aspect": "BATTERY",
+          "sentiment": "Negative",
+          "aspect_score": 0.9729545712471008
+        },
+        {
+          "aspect": "CAMERA",
+          "sentiment": "Positive",
+          "aspect_score": 0.9703292846679688
+        }
+      ]
+    },
+    {
+      "text": "Máy chạy mượt, giá hợp lý.",
+      "predictions": [
+        {
+          "aspect": "PERFORMANCE",
+          "sentiment": "Positive",
+          "aspect_score": 0.980089545249939
+        },
+        {
+          "aspect": "PRICE",
+          "sentiment": "Positive",
+          "aspect_score": 0.9788423180580139
+        }
+      ]
+    },
+    {
+      "text": "Màn hình bị ám vàng và cảm ứng chậm.",
+      "predictions": [
+        {
+          "aspect": "FEATURES",
+          "sentiment": "Negative",
+          "aspect_score": 0.9640675187110901
+        },
+        {
+          "aspect": "SCREEN",
+          "sentiment": "Negative",
+          "aspect_score": 0.9739058017730713
+        }
+      ]
+    }
+  ],
+  "test_evaluated": false
+}

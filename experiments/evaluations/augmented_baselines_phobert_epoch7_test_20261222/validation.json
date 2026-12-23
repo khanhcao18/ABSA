@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "models": 6,
+  "samples": 2217,
+  "gold_pairs": 6695,
+  "same_sample_ids": true,
+  "same_gold_labels": true,
+  "independent_metric_recomputation": true,
+  "frozen_dev_thresholds_verified": true,
+  "script_sha256": "b07d2778008834273b2d598d09bb819a200a2f44c709678b590d5f21dfb76849",
+  "figures_modified": false
+}

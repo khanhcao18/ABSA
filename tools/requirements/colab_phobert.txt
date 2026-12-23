@@ -1,0 +1,13 @@
+# Keep Colab's preinstalled CUDA-enabled torch. No app/Gradio packages are needed.
+transformers>=4.56,<5
+numpy>=1.26,<3
+pandas>=2.2,<3
+scikit-learn==1.6.0
+pyvi>=0.1.1,<0.2
+tqdm>=4.66,<5
+matplotlib>=3.9,<4
+regex
+sentencepiece==0.2.1
+py_vncorenlp==0.1.4
+psutil>=6,<8
+protobuf>=4,<7

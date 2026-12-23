@@ -81,4 +81,4 @@ def test_build_ui_without_starting_server_or_loading_models():
         app = build_app()
     assert isinstance(app, gr.Blocks)
     assert app.enable_queue
-    assert app.config["title"] == "Lăng kính · Phân tích đánh giá"
+    assert app.config["title"] == "ABSA Studio · Phân tích đánh giá"

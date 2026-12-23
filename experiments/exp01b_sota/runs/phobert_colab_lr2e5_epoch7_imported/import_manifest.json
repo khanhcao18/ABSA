@@ -1,0 +1,203 @@
+{
+  "status": "verified_import",
+  "source_status_missing": true,
+  "checkpoint_epoch": 7,
+  "dev_metrics": {
+    "acd_micro_precision": 0.9210875331564987,
+    "acd_micro_recall": 0.9256914361879374,
+    "acd_micro_f1": 0.9233837460528502,
+    "acd_macro_f1": 0.8906532559508923,
+    "sc_gold_macro_f1": 0.8663064262609669,
+    "pair_micro_precision": 0.850132625994695,
+    "pair_micro_recall": 0.8543818727090969,
+    "pair_micro_f1": 0.8522519528003989,
+    "review_exact_match_accuracy": 0.5323741007194245,
+    "gold_pairs": 3001,
+    "predicted_pairs": 3016,
+    "true_positive_pairs": 2564,
+    "unresolved_predicted_pairs": 0,
+    "sc_gold_accuracy": 0.9156947684105298
+  },
+  "threshold": 0.652882143855095,
+  "config_preserved": true,
+  "source_folders": [
+    "/Users/khanhcao/Downloads/train",
+    "/Users/khanhcao/Downloads/train 2",
+    "/Users/khanhcao/Downloads/vncorenlp"
+  ],
+  "original_files_preserved": true,
+  "files": [
+    {
+      "path": "best.json",
+      "source": "/Users/khanhcao/Downloads/train/best.json",
+      "sha256": "5d693d8bc66378d2bf2a4467971da40d8445351b16f181af5391b9e6114c09e1",
+      "bytes": 94
+    },
+    {
+      "path": "config.json",
+      "source": "/Users/khanhcao/Downloads/train/config.json",
+      "sha256": "e7b2bd91f0d5ee22b17df56ee0158e8a9c29d57cd50e6da32cc5354ec83b5da3",
+      "bytes": 6804
+    },
+    {
+      "path": "data_manifest.json",
+      "source": "/Users/khanhcao/Downloads/train/data_manifest.json",
+      "sha256": "7c2a257a574987f5696104fdf1bb3ccb17cf85acbfe3652ddb96c826a13fd809",
+      "bytes": 2765
+    },
+    {
+      "path": "dev_thresholds/epoch_0001.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0001.json",
+      "sha256": "0df5018ce061865a4077de5e89eed8b2015fc682817c7c7eda12a1cbf6825e39",
+      "bytes": 13096
+    },
+    {
+      "path": "dev_thresholds/epoch_0002.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0002.json",
+      "sha256": "49babfab62634a317e5d92312e20157336b4a31cc9018b8ba63c06195a70d08a",
+      "bytes": 13104
+    },
+    {
+      "path": "dev_thresholds/epoch_0003.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0003.json",
+      "sha256": "ad28b15e15944aa0ad5ccbdce46febfbaa5c812e21d632753ad783635a3c8b0f",
+      "bytes": 13100
+    },
+    {
+      "path": "dev_thresholds/epoch_0004.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0004.json",
+      "sha256": "f117a1525766066529e300a96b0a4ac4711ec3d06da3b902ec53470e8629df06",
+      "bytes": 13105
+    },
+    {
+      "path": "dev_thresholds/epoch_0005.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0005.json",
+      "sha256": "e703b4107496648a91d5d509663f2ee8cc60e9006d866455e94102bcfe76d9ea",
+      "bytes": 13156
+    },
+    {
+      "path": "dev_thresholds/epoch_0006.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0006.json",
+      "sha256": "e908382286ffce36aa7df505d86c9e33a33ed3e53db931165b4141af5f597bb2",
+      "bytes": 13156
+    },
+    {
+      "path": "dev_thresholds/epoch_0007.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0007.json",
+      "sha256": "161242cce71d1a5872317a67828ad4d32d7e3b95689a1511499fcaaafab84ce4",
+      "bytes": 13146
+    },
+    {
+      "path": "dev_thresholds/epoch_0008.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0008.json",
+      "sha256": "e4eef2d5a3a866c1e84459facc8047e1babaee2f02aa9019ba4e361c03f60946",
+      "bytes": 13179
+    },
+    {
+      "path": "dev_thresholds/epoch_0009.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0009.json",
+      "sha256": "eb8e05501b738a9c01eb26217537591a5396610508913067f83c6b2f7edf0ec6",
+      "bytes": 13188
+    },
+    {
+      "path": "dev_thresholds/epoch_0010.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0010.json",
+      "sha256": "22776aab61f5a9bb68abb88f4b5d33fe89817c89fb5575878755e09351130da1",
+      "bytes": 13188
+    },
+    {
+      "path": "dev_thresholds/epoch_0011.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0011.json",
+      "sha256": "a7ed5a69e21202117f74273ae63b4fd5d284cd73adf7040fe52e340f8a439ee9",
+      "bytes": 13190
+    },
+    {
+      "path": "dev_thresholds/epoch_0012.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0012.json",
+      "sha256": "27d628e89685f3e522a1039f2148edeaaf144930be9963663eca42c5b0515525",
+      "bytes": 13199
+    },
+    {
+      "path": "dev_thresholds/epoch_0013.json",
+      "source": "/Users/khanhcao/Downloads/train/dev_thresholds/epoch_0013.json",
+      "sha256": "aeae1065e992586fa50cd343cecce8a927b1700caab219a6569fca9aa69dc2ae",
+      "bytes": 13185
+    },
+    {
+      "path": "encoder/config.json",
+      "source": "/Users/khanhcao/Downloads/train/encoder/config.json",
+      "sha256": "9dc73f3a457990dedd8ea4e98af76494feef6f7ecf821d7283873057238ef7cf",
+      "bytes": 672
+    },
+    {
+      "path": "history.csv",
+      "source": "/Users/khanhcao/Downloads/train/history.csv",
+      "sha256": "31ccccbe22f601ae3fa94d6c83531eecfedfbbd516c052c7d42d9a13221da13e",
+      "bytes": 1987
+    },
+    {
+      "path": "history.json",
+      "source": "/Users/khanhcao/Downloads/train/history.json",
+      "sha256": "d3296d124d44cbd8915ef485a3aab717eddee41f78cf0375c1fa6004b20f4e12",
+      "bytes": 4132
+    },
+    {
+      "path": "last.pt",
+      "source": "/Users/khanhcao/Downloads/train/last.pt",
+      "sha256": "98de52c1d5d7453da0c274b2a007d2a003c32ba07815179695207b4df532f355",
+      "bytes": 1613477482
+    },
+    {
+      "path": "tokenizer/added_tokens.json",
+      "source": "/Users/khanhcao/Downloads/train/tokenizer/added_tokens.json",
+      "sha256": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+      "bytes": 22
+    },
+    {
+      "path": "tokenizer/bpe.codes",
+      "source": "/Users/khanhcao/Downloads/train/tokenizer/bpe.codes",
+      "sha256": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+      "bytes": 1135173
+    },
+    {
+      "path": "tokenizer/special_tokens_map.json",
+      "source": "/Users/khanhcao/Downloads/train/tokenizer/special_tokens_map.json",
+      "sha256": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+      "bytes": 167
+    },
+    {
+      "path": "tokenizer/tokenizer_config.json",
+      "source": "/Users/khanhcao/Downloads/train/tokenizer/tokenizer_config.json",
+      "sha256": "1ab8f3d8190e83c58f68a33888cb62e8e535e99c33383f4c4e0e8531abb08051",
+      "bytes": 1203
+    },
+    {
+      "path": "tokenizer/vocab.txt",
+      "source": "/Users/khanhcao/Downloads/train/tokenizer/vocab.txt",
+      "sha256": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777",
+      "bytes": 895321
+    },
+    {
+      "path": "best.pt",
+      "source": "/Users/khanhcao/Downloads/train 2/best.pt",
+      "sha256": "8ca4dba8470c896ca3ba5afbe776b33e4707fe3c0c4e73a6160c1adfd8a7b7e8",
+      "bytes": 537815744
+    }
+  ],
+  "tokenizer_hashes_verified": true,
+  "preprocessing_assets_verified": true,
+  "train_dev_hashes_verified": true,
+  "model_weights_finite": true,
+  "requested_screenshot_epoch": 15,
+  "checkpoint_matches_screenshot": false,
+  "final_checkpoint_choice_pending": false,
+  "test_evaluated": false,
+  "local_paths": {
+    "vncorenlp": "/Users/khanhcao/github/ABSA/experiments/exp01b_sota/runs/phobert_colab_lr2e5_epoch7_imported/vncorenlp",
+    "train_reference": "/Users/khanhcao/github/ABSA/experiments/splits/augmented_v1/train.csv",
+    "dev_reference": "/Users/khanhcao/github/ABSA/experiments/splits/augmented_v1/dev.csv"
+  },
+  "selected_checkpoint": "best.pt",
+  "selected_checkpoint_epoch": 7,
+  "selection_record": "selection.json"
+}
